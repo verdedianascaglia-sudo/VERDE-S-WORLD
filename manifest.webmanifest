@@ -1,13 +1,12 @@
 {
-  "name": "Verde's World – La mia piccola scuola magica",
+  "name": "VERDE'S WORLD – La mia piccola scuola magica",
   "short_name": "Verde's World",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#38235f",
-  "theme_color": "#38235f",
-  "description": "Gioco educativo offline per italiano, polacco, inglese e logica.",
+  "orientation": "any",
+  "background_color": "#24183f",
+  "theme_color": "#291c4b",
   "icons": [
     {
       "src": "icons/icon-192.png",

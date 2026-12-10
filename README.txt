@@ -1,29 +1,17 @@
-VERDE'S WORLD – pacchetto PWA iniziale
+VERDE'S WORLD – VERSIONE 1.0 CANDIDATA
+Contenuto: PWA installabile, 4 mondi, 1.600 esercizi (400 per area), avatar/icona personalizzati con la fotografia fornita, progressi locali, ripasso errori, area genitore, backup JSON, cache offline.
 
-CONTENUTO
-- index.html: applicazione educativa interattiva.
-- manifest.webmanifest: configurazione installazione.
-- sw.js: cache offline.
-- icons/: icone dell'app.
+INSTALLAZIONE
+1. Estrai l'intera cartella su un computer.
+2. Pubblica il contenuto della cartella su un hosting statico HTTPS (ad es. Netlify o GitHub Pages). Non basta aprire index.html come file locale.
+3. Sul Samsung Galaxy Tab apri l'indirizzo HTTPS con Chrome.
+4. Attendi il caricamento completo e l'eventuale richiesta di installazione; menu Chrome > Installa app / Aggiungi a schermata Home.
+5. Avvia l'app una volta mentre sei online, poi attiva la modalità aereo e prova a navigare tra i mondi e avviare esercizi.
+6. In Area genitore esporta periodicamente il backup JSON.
 
-FUNZIONI IN QUESTA VERSIONE
-- Quattro mondi e missioni demo in italiano, polacco, inglese e logica.
-- Correzione immediata e spiegazioni.
-- Ripetizione adattiva degli errori (prima implementazione).
-- Stelle, conteggio missioni e progressi per argomento.
-- Audio tramite sintesi vocale del browser, se la voce è disponibile.
-- Area genitore con PIN iniziale 1234, statistiche, modifica PIN ed esportazione dati.
-- Salvataggio locale sul dispositivo.
-
-INSTALLAZIONE COME APP ANDROID
-Per installare una PWA con icona e modalità app su Samsung, i file devono essere pubblicati su un indirizzo HTTPS.
-1. Caricare TUTTO il contenuto della cartella su un hosting statico HTTPS (ad esempio GitHub Pages o Netlify).
-2. Aprire l'indirizzo con Chrome sul Samsung Galaxy Tab.
-3. Menu ⋮ > “Installa app” oppure “Aggiungi a schermata Home”.
-4. Confermare. Aprire l'icona Verde's World.
-5. Dopo la prima apertura online, verificare offline attivando la modalità aereo.
-
-IMPORTANTE
-Questa è una prima versione funzionante di base, non il prodotto completo da 1.200 esercizi. Gli esercizi inclusi sono un campione iniziale da testare; il database completo, la validazione linguistica di tutti i contenuti, audio/dettati vocali più evoluti, animazioni e test approfonditi su tablet sono fasi successive.
-I progressi sono salvati nel localStorage del browser/app e possono essere persi cancellando i dati del browser. Esportarli periodicamente dall'area genitore.
-Il PIN iniziale 1234 è una protezione semplice dell'interfaccia, non una sicurezza crittografica.
+DATI E LIMITI DA CONOSCERE
+- I progressi vengono salvati nel localStorage del browser/app sul tablet. Se si cancellano i dati di Chrome/app, i progressi possono andare persi: usare il backup.
+- Il PIN iniziale è 1234: cambiarlo. È una protezione dell'interfaccia, non una protezione crittografica.
+- L'audio usa le voci TTS presenti nel browser/Android. Non include registrazioni di doppiatori; disponibilità offline e qualità delle voci dipendono dal tablet e dai pacchetti vocali installati.
+- Questa è una versione candidata da verificare sul Samsung reale: la cache offline va provata sul dispositivo e sull'hosting HTTPS definitivo.
+- Gli esercizi sono generati e organizzati in archivio statico; si consiglia una revisione didattica con insegnante madrelingua per il polacco e l'inglese prima di definirli materiale scolastico certificato.
