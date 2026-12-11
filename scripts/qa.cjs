@@ -129,7 +129,7 @@ const cachePaths = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]).filter(p =>
 for (const p of cachePaths) if (!fs.existsSync(path.join(root, p))) fail.push('precache-missing:' + p);
 if (!index.includes('theme.css')) fail.push('theme-css-not-linked');
 if (!index.includes('stories.js')) fail.push('stories-js-not-linked');
-if ((index.match(/src=\"\.\/icons\/icon-512\.webp\"/g) || []).length < 2 || !index.includes('alt=\"Foto di Verde\"')) fail.push('verde-photo-not-in-app-or-verified-icon-source');
+if ((index.match(/class=\"verde-portrait\"/g) || []).length !== 2 || (index.match(/src=\"\.\/assets\/verde-photo\.webp\"/g) || []).length !== 2 || !index.includes('alt=\"Foto di Verde\"')) fail.push('verde-photo-not-in-app-or-direct-asset-source');
 if (!fs.existsSync(path.join(root, 'assets/verde-photo.webp')) || !fs.existsSync(path.join(root, 'icons/icon-192.webp')) || !fs.existsSync(path.join(root, 'icons/icon-512.webp'))) fail.push('verde-photo-or-install-icons-missing');
 if (!fs.existsSync(path.join(root, 'assets/verde-avatar.svg')) || !fs.existsSync(path.join(root, 'icons/icon.svg'))) fail.push('privacy-safe-svg-assets-missing');
 if (!index.includes('connectionStatus')) fail.push('connection-status-ui-missing');
