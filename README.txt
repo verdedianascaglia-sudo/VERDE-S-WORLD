@@ -4,7 +4,7 @@ VERDE'S WORLD — STATO ATTUALE (11 DICEMBRE 2026)
 - Revisione PL/EN: scheda pronta per 800 quesiti in docs/PL-EN-EDITORIAL-REVIEW.csv; la revisione indipendente madrelingua non è ancora certificata.
 - Revisione pedagogica: scheda pronta per 1.600 quesiti in docs/PEDAGOGICAL-REVIEW-1600.csv; valutazione esterna ancora aperta.
 - Privacy Git: branch ricostruito senza cronologia raster raggiungibile dai riferimenti correnti; vecchi blob ancora recuperabili tramite SHA. Repository pubblico: richiedere purga a GitHub Support e renderlo temporaneamente privato prima di ulteriore diffusione. Vedere docs/FORENSIC-HISTORY-REWRITE-2026-12-11.md.
-- Android: wrapper Capacitor 9 e workflow per APK debug. Non è un APK release firmato né un AAB. Vedere docs/ANDROID-BUILD.md.
+- Android: wrapper Capacitor 9 e workflow per APK debug. APK debug di test generato: run Actions `48742486336` (artefatto valido per 14 giorni). Non è un APK release firmato né un AAB e non è ancora stato installato sul tablet. Vedere docs/ANDROID-BUILD.md.
 - Autenticazione: PIN PWA non è autenticazione forte. Vedere docs/LOCAL-PARENT-AUTH-ARCHITECTURE.md.
 - PR #1: aperta e draft, non unita. Nessun deploy Pages eseguito.
 
