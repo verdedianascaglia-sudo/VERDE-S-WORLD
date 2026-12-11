@@ -151,15 +151,15 @@ if (!index.includes('Il PIN limita l’accesso casuale a questa schermata')) fai
 if (!changePinBody.includes('p!==newPinConfirm.value')) fail.push('pin-change-confirmation-check-missing');
 if (!index.includes('id="question" aria-live="polite"')) fail.push('question-live-announcement-missing');
 if (!index.includes('id="feedback" class="feedback hidden" role="status" aria-live="polite"')) fail.push('feedback-live-announcement-missing');
-if (!index.includes('alt="Mascotte illustrata di VERDE’S WORLD"')) fail.push('mascot-alt-text-missing');
+if (!index.includes('alt="Foto di Verde"')) fail.push('verde-photo-alt-text-missing');
 if (!index.includes('formatVersion:1')) fail.push('versioned-backup-export-missing');
 const storySpeechStart = index.indexOf('function speakStory()');
 const storySpeechEnd = index.indexOf('function startStoryQuiz()', storySpeechStart);
 const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechStart ? index.slice(storySpeechStart, storySpeechEnd) : '';
 if (!storySpeechBody.includes('La lettura vocale non è disponibile in questo browser.') || !storySpeechBody.includes('voice-unavailable')) fail.push('story-tts-fallback-missing');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
-if (!index.includes('recommendedLevel(id)+" di 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v7")) fail.push('service-worker-cache-version-not-bumped');
+if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
+if (!sw.includes("verdes-world-shell-v8")) fail.push('service-worker-cache-version-not-bumped');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
 
