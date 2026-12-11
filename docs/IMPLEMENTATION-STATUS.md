@@ -1,3 +1,16 @@
+## Ricontrollo pre-installazione — 11 dicembre 2026, 09:36 CET
+
+- Rivista la configurazione Capacitor e la procedura di staging: l'APK include i file web locali (HTML, CSS, banca, storie, service worker e icone). Il primo avvio dei contenuti inclusi non dovrebbe richiedere Internet; TTS può dipendere dalle voci installate o dalla rete.
+- Corretta la guida Galaxy Tab per distinguere APK Capacitor e PWA Chrome, chiarendo backup preventivo, firma debug e test offline.
+- Corretto un difetto nel gate editoriale: il controllo delle parole straniere nelle spiegazioni di logica usava due backslash prima della b invece dei confini di parola regex; il controllo non intercettava i termini. La regex è stata corretta nel commit 30e99c3454d67c4b374f5ca257aedfb727bcb364.
+- Quality gate e smoke test sul commit della correzione: run 48755247315 e 48755235728, entrambi i job PASS.
+- APK di prova invariato: run 48754201480, commit contenuti d200f12f913ceadd41211134e1e2d730cdd8d0e2, artefatto 4.332.101 byte. Build Gradle e upload PASS; emulatore ancora in corso, nessun PASS emulatore dichiarato.
+- Coda semantica corrente: 116 candidati in 8 famiglie; non sono duplicati confermati.
+- Restano aperti: revisione madrelingua PL/EN, revisione pedagogica e semantica completa, test fisico Galaxy Tab, autenticazione nativa e release firmata/AAB.
+- La foto non è un blocco per la prova, come confermato dall'utente.
+
+---
+
 ## Stato aggiornato del ciclo — 11 dicembre 2026, 10:28 CET
 
 - **Contenuti:** altri 10 esercizi sono stati riscritti negli ultimi due lotti, mantenendo gli ID `brain-0233`, `brain-0235`, `brain-0237`, `brain-0239`, `brain-0241`, `brain-0206`, `brain-0208`, `brain-0210`, `brain-0212`, `brain-0214`. Sono state alternate divisione, moltiplicazione, distribuzione su scaffali/tavoli, misure e problemi a gruppi; soluzioni, distrattori e spiegazioni sono stati controllati.
