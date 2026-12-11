@@ -2,13 +2,13 @@
 
 ## Esito della ricognizione
 
-La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 116 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
+La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 106 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
 
 | Famiglia | Record | Contenuto osservato | Valutazione preliminare |
 |---|---:|---|---|
 | BRAIN-TEMPLATE-01 | 24 | Addizioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-25 | 2 | Proprietà dei multipli (5 e 3) | Obiettivi distinti; non sostituire per sola somiglianza |
-| BRAIN-TEMPLATE-27 | 42 | Sequenze numeriche con incrementi variabili | Famiglia prioritaria: verificare distribuzione, strategie e progressione; variare una parte dei quesiti se il percorso risulta monotono |
+| BRAIN-TEMPLATE-27 | 32 | Sequenze numeriche con incrementi variabili | Famiglia prioritaria: verificare distribuzione, strategie e progressione; variare una parte dei quesiti se il percorso risulta monotono |
 | BRAIN-TEMPLATE-79 | 2 | Pattern numerici con multipli | Contenuto affine alle sequenze, ma non duplicato testuale |
 | BRAIN-TEMPLATE-81 | 31 | Sottrazioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-112 | 3 | Tabelline dell'8 | Ripasso mirato di fatti moltiplicativi; mantenere varietà di strategie |
@@ -59,3 +59,8 @@ Cinque esercizi della famiglia `BRAIN-TEMPLATE-122` sono stati riscritti conserv
 ### Quinto lotto di diversificazione — divisione in parti uguali
 
 Cinque record della famiglia `BRAIN-TEMPLATE-115` sono stati riscritti conservando gli ID: `brain-0206` (libri distribuiti su scaffali), `brain-0208` (punti per partita), `brain-0210` (condivisione di conchiglie), `brain-0212` (misura di segmenti di nastro) e `brain-0214` (matite distribuite ai tavoli). La famiglia ora include contesti, unità di misura e formulazioni differenti; sono stati ricontrollati divisioni, opzioni e spiegazioni. La coda scende da 121 a 116 candidati in 8 famiglie. La revisione semantica indipendente resta necessaria.
+
+
+### Sesto lotto di diversificazione — sequenze numeriche
+
+Dieci esercizi della famiglia `BRAIN-TEMPLATE-27` sono stati riscritti conservando gli ID: `brain-0054` (incrementi alternati), `brain-0055` (conteggio decrescente), `brain-0056` (numeri quadrati), `brain-0058` (progressione contestualizzata), `brain-0059` (raddoppio), `brain-0060` (differenze dispari crescenti), `brain-0061` (salti regolari in un contesto spaziale), `brain-0062` (successione additiva tipo Fibonacci), `brain-0063` (sottrazioni con quantità crescenti) e `brain-0065` (differenze progressive). Per ciascuno sono state ricontrollate regola, risultato e quattro opzioni. La coda è stata aggiornata rimuovendo i dieci record modificati e ricalcolando le dimensioni effettive dei cluster: da 116 a 106 candidati in 8 famiglie; la famiglia delle sequenze passa da 42 a 32 record. I candidati residui richiedono comunque valutazione semantica indipendente.
