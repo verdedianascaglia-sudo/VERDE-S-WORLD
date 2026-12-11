@@ -202,6 +202,7 @@ for (const s of stories) {
   }
 }
 if (stories.length < 15 || Object.values(storyLanguageCounts).some(n => n < 5)) fail.push('story-library-needs-five-stories-per-language');
+if (stories.some(s => s.id === 'st_it_2' && s.paragraphs.some(p => p.includes('«aveva» più fame') || p.includes('«ava» fame')))) fail.push('italian-h-missing-example-is-invalid');
 for (const s of stories) {
   if (!s.id || storyIds.has(s.id) || !['it','pl','en'].includes(s.lang) || !s.title || !Array.isArray(s.paragraphs) || !s.paragraphs.length || !Array.isArray(s.quiz) || !s.quiz.length) fail.push('story-invalid:' + (s.id || 'unknown'));
   storyIds.add(s.id);
