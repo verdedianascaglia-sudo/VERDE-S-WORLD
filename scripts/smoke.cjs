@@ -127,6 +127,7 @@ for(const story of STORIES){
   completedStories.push(story.id);
 }
 globalThis.__smokeResult.stories={count:completedStories.length,allCompleted:true,languages:[...new Set(STORIES.map(story=>story.lang))]};
+if(storiesProgress.textContent!=='📖 Storie lette '+STORIES.length+'/'+STORIES.length) throw new Error('Home reading progress did not update after completing all stories');
 `, context, {filename:'app-smoke.js'});
 
 if(index.includes('PIN iniziale: 1234') || index.includes('entra con PIN 1234')) throw new Error('Known default parent PIN is still exposed in the UI');
