@@ -32,6 +32,7 @@ on:
       - 'sw.js'
       - 'assets/**'
       - 'icons/**'
+      - 'scripts/**'
       - '.github/workflows/deploy-pages.yml'
 
 permissions:
