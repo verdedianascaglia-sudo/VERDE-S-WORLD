@@ -184,12 +184,12 @@ window.STORIES = [
     paragraphs: [
       'W poniedziałek rano Zosia zauważyła, że przy furtce nie ma małego mosiężnego dzwonka. Zwykle dzwonił cicho, kiedy ktoś wchodził do ogrodu.',
       'Dziewczynka poszła za śladami na miękkiej ziemi. Najpierw zobaczyła kilka piórek pod ławką, potem małe wgłębienia obok doniczki. Na końcu usłyszała delikatne brzęczenie wśród liści porzeczki.',
-      'Pod krzewem siedział kos. Dzwonek zaczepił się o jego luźną wstążkę, gdy ptak zbierał gałązki do gniazda. Zosia ostrożnie uwolniła wstążkę i zawiesiła dzwonek z powrotem. Kos odleciał, a ogród znów cicho zadźwięczał.'
+      'Pod krzewem siedział kos. Wstążka od dzwonka zaplątała się w gałązki, które kos zbierał do gniazda. Zosia ostrożnie uwolniła wstążkę i zawiesiła dzwonek z powrotem. Kos odleciał, a ogród znów cicho zadźwięczał.'
     ],
     quiz: [
       { q: 'Czego brakowało przy furtce?', a: 'Małego mosiężnego dzwonka', o: ['Małego mosiężnego dzwonka', 'Czerwonej doniczki', 'Drewnianej ławki'], ex: 'Zosia zauważyła, że przy furtce nie ma małego mosiężnego dzwonka.' },
       { q: 'Gdzie Zosia usłyszała brzęczenie?', a: 'Wśród liści porzeczki', o: ['Wśród liści porzeczki', 'Pod ławką', 'Na dachu domu'], ex: 'Na końcu usłyszała delikatne brzęczenie wśród liści porzeczki.' },
-      { q: 'Dlaczego dzwonek znalazł się przy kosie?', a: 'Zaczepił się o luźną wstążkę', o: ['Kos schował go w gnieździe', 'Zaczepił się o luźną wstążkę', 'Wiatr strącił go z furtki'], ex: 'Dzwonek zaczepił się o luźną wstążkę, gdy kos zbierał gałązki.' }
+      { q: 'Dlaczego dzwonek znalazł się przy kosie?', a: 'Wstążka od dzwonka zaplątała się w gałązki', o: ['Kos schował go w gnieździe', 'Wstążka od dzwonka zaplątała się w gałązki', 'Wiatr strącił go z furtki'], ex: 'Wstążka od dzwonka zaplątała się w gałązki, które kos zbierał do gniazda.' }
     ]
   },
   {
