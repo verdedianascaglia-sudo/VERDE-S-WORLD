@@ -69,10 +69,13 @@ for(const area of areas){
     startLesson(topic);
     if(!questions.length) throw new Error('Mission cannot start for '+area+'/'+topic+' at the initial progress level');
     if(questions.some(q=>Number(q.level||1)>lessonLevel)) throw new Error('Lesson level does not match selected questions for '+area+'/'+topic);
-    const firstMissionIds=questions.map(q=>q.id);
-    startLesson(topic);
-    const secondMissionIds=questions.map(q=>q.id);
-    if(firstMissionIds.some(id=>secondMissionIds.includes(id))) throw new Error('Immediate repeat found in consecutive missions for '+area+'/'+topic);
+    let previousMissionIds=questions.map(q=>q.id);
+    for(let replay=2;replay<=5;replay++){
+      startLesson(topic);
+      const currentMissionIds=questions.map(q=>q.id);
+      if(previousMissionIds.some(id=>currentMissionIds.includes(id))) throw new Error('Immediate repeat found on replay '+replay+' for '+area+'/'+topic);
+      previousMissionIds=currentMissionIds;
+    }
     if(area==='it'&&topic==='Lessico e vocabolario'&&BANK.it.filter(q=>topicCategory(q,'it')===topic).length<30) throw new Error('Italian vocabulary mission was not properly consolidated');
   }
 }
