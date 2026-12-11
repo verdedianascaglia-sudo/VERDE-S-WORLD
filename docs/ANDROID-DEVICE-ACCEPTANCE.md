@@ -55,3 +55,10 @@ Registrare esito PASS/FAIL/BLOCKED, data, dispositivo, versione, commit, note e 
 - Run `48745168330`: build Gradle e generazione APK PASS; step emulatore FAIL per timeout di avvio (`emulator-5554` non trovato). È un problema di avvio dell'ambiente CI, non un errore di compilazione dell'app.
 - Run successivo `48746761316`: APK debug compilato e artefatto caricato; lo step emulatore risultava ancora in corso all'ultima verifica. Nessun PASS emulatore viene dichiarato fino alla conclusione del run.
 - Artefatto debug: 4.331.594 byte, disponibile fino al 25 dicembre 2026. Non è firmato per distribuzione.
+
+
+## Stato build dopo l'ultimo lotto di contenuti
+
+- Quality gate successivo alla diversificazione: run `48748363526`, entrambi i job PASS sul commit `4d7780913daf02fbd10edc4643b7e2fb1b6dc4e6`.
+- Build Android sul commit contenente la nuova banca: run `48748247658`. All'ultima verifica lo step Gradle `assembleDebug` era ancora in corso; artefatto e test emulatore non risultavano ancora disponibili per quel run.
+- Il precedente APK debug già caricato resta un artefatto di test del commit precedente, non una release e non prova l'installazione della banca aggiornata.
