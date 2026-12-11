@@ -9,12 +9,13 @@ Nel branch `work/verde-world-rebuild` la cronologia contiene tre commit relativi
 
 Il branch corrente usa una mascotte SVG illustrata. La rimozione dai file correnti **non cancella i blob dai commit precedenti**. Se il repository è pubblico, gli oggetti storici potrebbero essere recuperabili tramite la cronologia o riferimenti Git.
 
-## Stato della bonifica
-- Asset raster personale nel tree corrente: non previsto; il gate QA controlla i riferimenti noti.
-- Presenza storica: confermata dai commit sopra.
-- Ispezione completa di tutti i blob e di tutti i riferimenti Git: non ancora conclusa.
-- Riscrittura della cronologia: non eseguita.
-- Revoca/invalidazione di eventuali copie o fork: non verificabile da questo repository.
+## Stato della bonifica — aggiornamento 11 dicembre 2026
+- Il repository è attualmente **pubblico**.
+- Riferimenti enumerati: branch `main`, `work/verde-world-rebuild`, `refs/pull/1/head`, `refs/pull/1/merge`; nessun tag.
+- Il branch di lavoro è stato ricostruito con uno snapshot pulito e force-with-lease. La PR punta al nuovo head; il merge ref sintetico è stato rigenerato. I tree di `main`, del branch corrente e del merge ref non contengono file raster.
+- I vecchi commit e blob, tuttavia, sono ancora leggibili tramite SHA diretti nell'API GitHub dopo il rewrite. Gli oggetti non sono più raggiungibili dai riferimenti elencati, ma non risultano ancora eliminati fisicamente dal server.
+- **Bonifica parziale, non completa.** Rendere temporaneamente privato il repository dalle impostazioni GitHub e contattare GitHub Support per la purga degli oggetti/cached URLs storici.
+- Fork, cloni e copie già scaricate non sono revocabili da questo repository.
 
 ## Condizioni prima di rendere pubblico il rilascio
 1. Verificare la visibilità attuale del repository e l'accessibilità dei blob storici.
