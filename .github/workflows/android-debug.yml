@@ -35,6 +35,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Configure Gradle dependency cache
+        uses: gradle/actions/setup-gradle@v4
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
@@ -49,7 +51,12 @@ jobs:
         run: npx cap sync android
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon --stacktrace assembleDebug; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then echo "Gradle build failed (attempt $attempt); retrying after dependency-service backoff."; sleep 25; fi
+          done
+          exit 1
       - name: Install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
