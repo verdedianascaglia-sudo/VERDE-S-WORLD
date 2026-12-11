@@ -27,7 +27,7 @@ window.STORIES = [
     icon: '🔍',
     paragraphs: [
       'Nel paese di Grammatica successe una cosa buffa: tutte le lettere H erano scappate a fare una passeggiata nel prato!',
-      'Senza la H, il povero cane non «aveva» più fame, ma «ava» fame, e le formiche diventavano «formice»! Anche la parola «ghiaccio» sembrava tutta storta.',
+      'Senza la H, il cane non «ha» più fame, ma «a» fame, e le formiche diventano «formice»! Anche la parola «ghiaccio» sembrava tutta storta.',
       'Verde prese il suo retino magico e riportò ogni H al suo posto: davanti a «ho, hai, ha, hanno» e dentro «chi, che, ghi, ghe». Tutto tornò finalmente chiaro!'
     ],
     quiz: [
