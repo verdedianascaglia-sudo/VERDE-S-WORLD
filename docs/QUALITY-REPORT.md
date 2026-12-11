@@ -371,7 +371,7 @@ Il conteggio storico dei lotti era stato sovrastimato in alcune note cumulative.
 
 - Aggiunte etichette ai campi PIN, descrizioni alternative della mascotte e annunci live per domanda, feedback e risultato.
 - Il gate controlla ora riduzione del movimento, focus da tastiera e principali etichette/annunci accessibili.
-- Il PIN resta in chiaro nello storage locale e nel backup JSON: la protezione è solo a livello di interfaccia. Il backup contiene quindi anche il PIN e va custodito privatamente.
+- Il PIN resta in chiaro nello storage locale del browser, quindi la protezione è solo a livello di interfaccia. L'esportazione JSON esclude il PIN e l'importazione ignora l'eventuale campo PIN, preservando quello già configurato sul dispositivo.
 - La cronologia Git precedente può contenere la foto personale rimossa dal tree corrente; questa cronologia non è stata riscritta.
 
 ## Revisione delle spiegazioni — lotto 24 e conteggio cumulativo verificato
