@@ -34,7 +34,8 @@ Registrare esito PASS/FAIL/BLOCKED, data, dispositivo, versione, commit, note e 
 
 ## Stato corrente
 - PWA: configurata nel repository.
-- APK/AAB: non generato.
+- APK debug: generato tramite Capacitor CI; workflow esteso con installazione e avvio in emulatore Android API 35.
+- APK release/AAB: non generato.
 - Installazione reale su Samsung Galaxy Tab: non eseguita.
 - TalkBack e verifica delle voci offline: non eseguiti.
 - I test simulati in CI non sostituiscono questo protocollo.
