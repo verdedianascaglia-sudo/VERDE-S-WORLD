@@ -126,7 +126,7 @@ for (const area of ['pl','en','brain']) {
     if(!correctButton) throw new Error('Correct answer missing in '+area+'/'+topic+'/'+i);
     correctButton.onclick();checkAnswer();nextQuestion();
   }
-  if((state.sessions||0)!==before+1||qi!==questions.length||![UI[area==='brain'?'en':area].perfect,UI[area==='brain'?'en':area].completed].includes(resultTitle.textContent)) throw new Error('Mission did not reach its completion state in '+area+'/'+topic);
+  if((state.sessions||0)!==before+1||qi!==questions.length||![UI[area==='brain'?'it':area].perfect,UI[area==='brain'?'it':area].completed].includes(resultTitle.textContent)) throw new Error('Mission did not reach its completion state in '+area+'/'+topic);
 }
 openWorld('pl');
 if(document.documentElement.lang!=='pl'||worldBack.textContent!=='← Wszystkie światy'||missionHeading.textContent!=='🗺️ Wybierz misję'||listenBtn.textContent!=='🔊 Słuchaj'||checkBtn.textContent!=='Sprawdź') throw new Error('Polish interface is not fully localized');
