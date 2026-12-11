@@ -159,7 +159,7 @@ Sono state aggiornate 36 spiegazioni: italiano (`it-0190`–`it-0198`), polacco 
 - Aggiunte etichette esplicite ai campi PIN, testo alternativo coerente per la mascotte illustrata e annunci live per domanda, feedback e risultato.
 - Il gate automatico ora verifica il supporto a `prefers-reduced-motion`, indicatori di focus da tastiera e le etichette/annunci principali.
 - Il tema aveva già una regola di riduzione delle animazioni e uno stile `:focus-visible`; ora questi requisiti sono anche controllati dalla CI.
-- Limite di sicurezza da non sottovalutare: il PIN è conservato in chiaro nello stato locale e nel backup JSON. È una barriera dell'interfaccia, non un'autenticazione sicura né una protezione contro chi può usare gli strumenti del browser. Conservare il backup in un luogo privato e cambiare il PIN iniziale.
+- Limite di sicurezza da non sottovalutare: il PIN resta conservato in chiaro nello stato locale del browser, ma l'esportazione JSON lo esclude e l'importazione non può sovrascrivere il PIN già configurato. È una barriera dell'interfaccia, non un'autenticazione sicura né una protezione contro chi può usare gli strumenti del browser.
 - La mascotte è generica; la foto personale può comunque essere presente nella cronologia Git precedente. Non pubblicare il repository senza una decisione consapevole su tale cronologia.
 
 ## Revisione spiegazioni — lotto 24 e conteggio cumulativo
@@ -354,8 +354,8 @@ Completata una revisione aggiuntiva di 36 spiegazioni negli intervalli 370–378
 ## Privacy backup — PIN locale escluso dall'esportazione
 
 - L'esportazione JSON non include più il PIN dell'Area genitore.
-- Quando si importa un backup privo del PIN, l'app conserva quello già impostato sul dispositivo. I backup precedenti che contengono il campo PIN restano importabili per compatibilità.
-- Lo smoke test verifica che il PIN non compaia nel backup, che un vecchio backup con PIN venga importato e che un backup nuovo senza PIN preservi il PIN locale.
+- Quando si importa un backup privo del PIN, l'app conserva quello già impostato sul dispositivo. I backup precedenti che contengono il campo PIN restano importabili per compatibilità, ma il campo PIN viene ignorato: il PIN locale non viene trasferito né sovrascritto.
+- Lo smoke test verifica che il PIN non compaia nel backup e che l'importazione di file con o senza un campo PIN preservi sempre il PIN locale.
 - Limite residuo: il PIN resta memorizzato in chiaro nel localStorage del browser. È un blocco di interfaccia per uso familiare, non una barriera di sicurezza contro accesso tecnico al dispositivo.
 
 
