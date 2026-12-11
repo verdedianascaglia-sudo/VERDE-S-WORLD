@@ -35,3 +35,12 @@ Non è stato introdotto un falso livello di sicurezza nel wrapper Capacitor gene
 ## Correzione difensiva del ripristino backup — 11 dicembre 2026
 
 Il ripristino ora conserva sempre il PIN già configurato sul dispositivo, ignorando qualsiasi campo `pin` eventualmente inserito in un JSON importato. Il PIN non è trasferibile tramite backup: un file di progressi non deve poter sostituire le credenziali locali. Lo smoke test è stato aggiornato per includere un backup ostile con un PIN differente e verificare che il PIN del dispositivo resti invariato. Questa misura evita la sovrascrittura tramite import, ma non trasforma il PIN client-side in autenticazione forte: rimangono i limiti descritti sopra.
+
+
+## Correzione backup e controlli — 11 dicembre 2026
+
+- Import backup: ora mantiene sempre il PIN locale, ignorando un eventuale campo `pin` nel JSON. Smoke test aggiornato e PASS, incluso tentativo con backup che contiene un PIN differente.
+- Smoke test PASS: 6 storie completabili, persistenza progressi, setup PIN iniziale, backup valido/non valido/troppo grande e service worker offline.
+- Gate contenuti PASS: PL 400/400 ed EN 400/400 scansionati, zero marker di contaminazione; 148 controlli aritmetici, zero discrepanze.
+- Coda semantica PASS: 136 record in 8 famiglie, nessun ID mancante o obsoleto; i ripetitivi non sono automaticamente classificati come duplicati.
+- Build Android: precedente errore dovuto a HTTP 429 di Maven Central. Workflow aggiornato con cache Gradle e retry; run `48746170940` ancora in fase di setup SDK. Nessun test emulatore dichiarato completato.
