@@ -2,7 +2,7 @@ name: VERDE'S WORLD Android debug package
 on:
   workflow_dispatch:
   push:
-    branches: ['work/**']
+    branches: ['main', 'work/**']
     paths:
       - 'index.html'
       - 'bank.js'
@@ -80,9 +80,12 @@ jobs:
           disable-animations: true
           script: |
             set -eu
-            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+            APK="$GITHUB_WORKSPACE/android/app/build/outputs/apk/debug/app-debug.apk"
+            echo "Emulator working directory: $PWD"
+            echo "Checking APK at: $APK"
+            ls -lah "$(dirname "$APK")"
             test -s "$APK"
-            trap 'adb logcat -d -t 3000 > android-emulator-logcat.txt || true' EXIT
+            trap 'adb logcat -d -t 3000 > "$GITHUB_WORKSPACE/android-emulator-logcat.txt" || true' EXIT
             adb install -r "$APK"
             adb shell am force-stop com.verdesworld.app || true
             adb shell am start -W -n com.verdesworld.app/com.verdesworld.app.MainActivity | tee android-launch-result.txt
@@ -91,7 +94,7 @@ jobs:
             adb shell pidof com.verdesworld.app
             adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -F 'com.verdesworld.app'
             adb shell dumpsys package com.verdesworld.app | grep -E 'versionName|versionCode|firstInstallTime'
-            adb logcat -d -t 3000 > android-emulator-logcat.txt
+            adb logcat -d -t 3000 > "$GITHUB_WORKSPACE/android-emulator-logcat.txt"
       - name: Upload emulator diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v7
