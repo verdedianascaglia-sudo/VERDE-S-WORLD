@@ -39,3 +39,17 @@ Installare l'APK debug solo su un dispositivo di test. Eseguire il protocollo in
 - Run Android `48745168330`: generazione e sincronizzazione del progetto Capacitor completate; build APK ancora in esecuzione all'ultima verifica. Installazione/avvio in emulatore non ancora iniziati; nessun PASS emulator attribuito.
 - Il run Android precedente `48743998944` non ha fornito un esito conclusivo del test emulatore al momento della verifica.
 - La firma release richiede una chiave custodita fuori dal repository e segreti Actions configurati dal proprietario. Procedura e prerequisiti in `docs/ANDROID-RELEASE-SIGNING.md`.
+
+
+## Aggiornamento QA — 11 dicembre 2026
+
+Sul commit `50cb9cda708d713767517c9a36f493d7d8fc65c4` entrambi i job di qualità sono PASS:
+- smoke test: tutte le 6 storie completate, progressi salvati, PIN di primo utilizzo e backup verificati; import di backup malformati o sovradimensionati non altera i progressi; test offline del service worker superato (shell precached, navigation fallback, richieste cross-origin ignorate, cache di altre app preservate);
+- gate strutturale: 1.600 esercizi; 136 record in 8 famiglie candidati semanticamente ripetitivi, coda senza ID mancanti o obsoleti;
+- controlli contenuti: 400 esercizi PL e 400 EN scansionati, zero marker di contaminazione linguistica; 148 controlli aritmetici, zero discrepanze.
+
+La correzione di import che conserva il PIN locale è inclusa e il test relativo è passato. I test sono automatici e non sostituiscono revisione madrelingua, pedagogica o prova fisica.
+
+## Stabilizzazione build Android
+
+Una build precedente è fallita per risposte HTTP 429 (rate limit) da Maven Central, non per un errore di compilazione del codice dell'app. Il workflow è stato aggiornato con cache delle dipendenze Gradle e tre tentativi con attesa progressiva per gli errori transitori. Il nuovo run `48746170940` è ancora in fase di configurazione Android SDK; il test emulatore non ha ancora un esito. Un run precedente aveva compilato l'APK ma il test emulator non era terminato: non lo considero PASS.
