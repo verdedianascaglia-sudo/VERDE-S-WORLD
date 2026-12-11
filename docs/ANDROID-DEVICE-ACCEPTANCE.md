@@ -39,3 +39,12 @@ Registrare esito PASS/FAIL/BLOCKED, data, dispositivo, versione, commit, note e 
 - Installazione reale su Samsung Galaxy Tab: non eseguita.
 - TalkBack e verifica delle voci offline: non eseguiti.
 - I test simulati in CI non sostituiscono questo protocollo.
+
+
+## Artefatto debug per collaudo manuale
+
+- Run: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48746761316
+- Artefatto: `verdes-world-android-debug`, 4.331.594 byte.
+- SHA-256: `cafa7ad6f8c6cc85d31a24a2f03ea91d8b8d74b3adc446aca8d57a7d5a40bb91`.
+- Scadenza: 25 dicembre 2026.
+- È una build debug. Prima di distribuirla, verificare installazione e funzionamento su dispositivo di prova; non è una release firmata per pubblicazione.
