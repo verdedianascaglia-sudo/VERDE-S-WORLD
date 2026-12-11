@@ -12,8 +12,12 @@ Il workflow:
 3. genera il progetto Android;
 4. sincronizza gli asset;
 5. esegue `assembleDebug`;
-6. installa e avvia l'APK in un emulatore Android API 35 (smoke test di avvio, non collaudo UI completo);
-7. pubblica l'APK debug come artefatto GitHub Actions per 14 giorni.
+6. installa e avvia l'APK in un emulatore Android API 35; verifica che il processo resti attivo e raccoglie logcat in caso di errore;
+7. pubblica l'APK debug come artefatto GitHub Actions per 14 giorni, solo dopo il completamento del controllo emulator;
+8. se il test emulatore fallisce, carica un artefatto diagnostico separato (logcat), quando disponibile.
+
+## Stato della verifica del 11 dicembre 2026
+Il run `48742486336` ha completato la compilazione APK, ma il suo job registrato contiene solo gli step fino all'upload dell'APK: non include l'esecuzione dell'emulatore. Non va quindi usato come prova del test Android API 35. Il workflow è stato aggiornato nel commit `c8df3b7b660bef6dd38ccf365b1798a5046ae2cf` per rendere esplicita la verifica del processo e conservare log diagnostici. Il nuovo esito deve essere letto dal successivo run Actions e non è anticipabile.
 
 Il workflow si attiva manualmente o quando cambiano file applicativi sul branch `work/**`.
 
