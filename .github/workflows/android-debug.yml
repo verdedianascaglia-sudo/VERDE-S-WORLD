@@ -85,10 +85,7 @@ jobs:
             sleep 5
             adb logcat -d -t 1200 > android-emulator-logcat.txt
             adb shell dumpsys package com.verdesworld.app | grep -E 'versionName|versionCode|firstInstallTime'
-            adb shell dumpsys activity activities | grep -F 'com.verdesworld.app' || {
-              echo 'Launch request completed, but the app activity was not visible in the emulator activity dump.'
-              exit 1
-            }
+            adb shell dumpsys activity activities | grep -F 'com.verdesworld.app'
       - name: Upload emulator diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v4
