@@ -2,18 +2,22 @@
 
 ## Esito della ricognizione
 
-La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 146 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
+La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 141 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
 
 | Famiglia | Record | Contenuto osservato | Valutazione preliminare |
 |---|---:|---|---|
 | BRAIN-TEMPLATE-01 | 24 | Addizioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-25 | 2 | Proprietà dei multipli (5 e 3) | Obiettivi distinti; non sostituire per sola somiglianza |
-| BRAIN-TEMPLATE-27 | 52 | Sequenze numeriche con incrementi variabili | Famiglia prioritaria: verificare distribuzione, strategie e progressione; variare una parte dei quesiti se il percorso risulta monotono |
+| BRAIN-TEMPLATE-27 | 47 | Sequenze numeriche con incrementi variabili | Famiglia prioritaria: verificare distribuzione, strategie e progressione; variare una parte dei quesiti se il percorso risulta monotono |
 | BRAIN-TEMPLATE-79 | 2 | Pattern numerici con multipli | Contenuto affine alle sequenze, ma non duplicato testuale |
 | BRAIN-TEMPLATE-81 | 31 | Sottrazioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-112 | 3 | Tabelline dell'8 | Ripasso mirato di fatti moltiplicativi; mantenere varietà di strategie |
 | BRAIN-TEMPLATE-115 | 7 | Divisione in parti uguali con adesivi | Stessa struttura di condivisione; variare contesti o richiedere ragionamento aggiuntivo |
 | BRAIN-TEMPLATE-122 | 25 | Gruppi uguali descritti come sacchetti di biglie | Famiglia prioritaria: ridurre la ripetizione del contesto e alternare rappresentazioni e problemi inversi |
+
+## Aggiornamento dopo diversificazione
+
+Cinque esercizi della famiglia delle sequenze sono stati riscritti con gli stessi ID (`brain-0039`, `brain-0044`, `brain-0045`, `brain-0046`, `brain-0047`): pattern alternato, conteggio all'indietro, termine mancante, alternanza di incrementi e due sequenze intrecciate. Le risposte sono state ricontrollate rispetto alle opzioni (quattro opzioni distinte e una sola risposta corretta). La coda automatica è stata rigenerata: 141 record candidati restano da valutare; la riduzione di cinque candidati non certifica l'intera famiglia come semanticamente distinta.
 
 ## Decisioni di triage
 
