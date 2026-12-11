@@ -2,7 +2,7 @@
 
 ## Esito della ricognizione
 
-La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 136 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
+La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 131 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
 
 | Famiglia | Record | Contenuto osservato | Valutazione preliminare |
 |---|---:|---|---|
@@ -13,11 +13,11 @@ La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 136 record distribuiti in 8 fa
 | BRAIN-TEMPLATE-81 | 31 | Sottrazioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-112 | 3 | Tabelline dell'8 | Ripasso mirato di fatti moltiplicativi; mantenere varietà di strategie |
 | BRAIN-TEMPLATE-115 | 7 | Divisione in parti uguali con adesivi | Stessa struttura di condivisione; variare contesti o richiedere ragionamento aggiuntivo |
-| BRAIN-TEMPLATE-122 | 25 | Gruppi uguali descritti come sacchetti di biglie | Famiglia prioritaria: ridurre la ripetizione del contesto e alternare rappresentazioni e problemi inversi |
+| BRAIN-TEMPLATE-122 | 20 | Gruppi uguali descritti come sacchetti di biglie | Famiglia prioritaria: ridurre la ripetizione del contesto e alternare rappresentazioni e problemi inversi |
 
 ## Aggiornamento dopo diversificazione
 
-Cinque esercizi della famiglia delle sequenze sono stati riscritti con gli stessi ID (`brain-0039`, `brain-0044`, `brain-0045`, `brain-0046`, `brain-0047`): pattern alternato, conteggio all'indietro, termine mancante, alternanza di incrementi e due sequenze intrecciate. Le risposte sono state ricontrollate rispetto alle opzioni (quattro opzioni distinte e una sola risposta corretta). La coda automatica è stata rigenerata: 136 record candidati restano da valutare; la riduzione di cinque candidati non certifica l'intera famiglia come semanticamente distinta.
+Cinque esercizi della famiglia delle sequenze sono stati riscritti con gli stessi ID (`brain-0039`, `brain-0044`, `brain-0045`, `brain-0046`, `brain-0047`): pattern alternato, conteggio all'indietro, termine mancante, alternanza di incrementi e due sequenze intrecciate. Le risposte sono state ricontrollate rispetto alle opzioni (quattro opzioni distinte e una sola risposta corretta). La coda automatica è stata rigenerata: 131 record candidati restano da valutare; la riduzione di cinque candidati non certifica l'intera famiglia come semanticamente distinta.
 
 ## Decisioni di triage
 
@@ -38,4 +38,9 @@ Questa è una ricognizione strutturale della coda corrente, non una revisione pe
 
 ### Second diversification batch
 
-Altri cinque esercizi della famiglia delle sequenze sono stati riscritti, conservando gli ID: `brain-0048` (incrementi alternati), `brain-0049` (termine mancante), `brain-0051` (due sequenze intrecciate), `brain-0052` (numeri quadrati) e `brain-0053` (regola alternata raddoppia/aggiungi uno). Per tutti sono state verificate manualmente la regola, la risposta e le quattro opzioni. La coda scende da 141 a 136 record; restano da valutare semanticamente e didatticamente.
+Altri cinque esercizi della famiglia delle sequenze sono stati riscritti, conservando gli ID: `brain-0048` (incrementi alternati), `brain-0049` (termine mancante), `brain-0051` (due sequenze intrecciate), `brain-0052` (numeri quadrati) e `brain-0053` (regola alternata raddoppia/aggiungi uno). Per tutti sono state verificate manualmente la regola, la risposta e le quattro opzioni. La coda scende da 141 a 131 record; restano da valutare semanticamente e didatticamente.
+
+
+### Diversificazione dei problemi a gruppi uguali
+
+Cinque problemi della famiglia delle biglie sono stati trasformati in contesti distinti, mantenendo gli ID: biscotti distribuiti su piatti (`brain-0213`), posti in file di teatro (`brain-0215`), matite in confezioni (`brain-0217`), fiori in vasi (`brain-0219`) e conchiglie raccolte da bambini (`brain-0221`). La struttura matematica resta la moltiplicazione come gruppi uguali; cambiano contesto e formulazione. Risposte e distrattori sono stati verificati. La coda scende da 136 a 131 record, non certificati come duplicati.
