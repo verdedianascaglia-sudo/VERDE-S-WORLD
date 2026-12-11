@@ -181,7 +181,7 @@ const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechSta
 if (!storySpeechBody.includes('alert(l.speechUnavailable)') || !storySpeechBody.includes('voice-unavailable') || !storySpeechBody.includes('alert(l.voiceUnavailable)')) fail.push('story-tts-fallback-missing');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v42")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v43")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(l.speechUnavailable)') || !index.includes('alert(l.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
