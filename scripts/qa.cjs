@@ -129,7 +129,8 @@ const cachePaths = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]).filter(p =>
 for (const p of cachePaths) if (!fs.existsSync(path.join(root, p))) fail.push('precache-missing:' + p);
 if (!index.includes('theme.css')) fail.push('theme-css-not-linked');
 if (!index.includes('stories.js')) fail.push('stories-js-not-linked');
-if (index.includes('assets/verde-avatar.webp') || index.includes('icons/icon-192.webp')) fail.push('personal-raster-photo-reference-remains');
+if (!index.includes('assets/verde-photo.webp') || !index.includes('alt=\"Foto di Verde\"')) fail.push('verde-photo-not-in-app');
+if (!fs.existsSync(path.join(root, 'assets/verde-photo.webp')) || !fs.existsSync(path.join(root, 'icons/icon-192.webp')) || !fs.existsSync(path.join(root, 'icons/icon-512.webp'))) fail.push('verde-photo-or-install-icons-missing');
 if (!fs.existsSync(path.join(root, 'assets/verde-avatar.svg')) || !fs.existsSync(path.join(root, 'icons/icon.svg'))) fail.push('privacy-safe-svg-assets-missing');
 if (!index.includes('connectionStatus')) fail.push('connection-status-ui-missing');
 const theme = read('theme.css');
