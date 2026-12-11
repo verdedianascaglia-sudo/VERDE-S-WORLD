@@ -63,7 +63,7 @@ AGGIORNAMENTO — DIVERSIFICAZIONE LOGICA (11 DICEMBRE 2026)
 - Sostituiti 21 esercizi ripetitivi di divisione con attività distinte di orientamento, classificazione, inferenza, geometria, frazioni, misure, calendario, pattern e dati.
 - Banca invariata: 1.600 esercizi, 400 per area.
 - CI run `48733056561` sul commit `d06d2eaf3fa5620effdfb1a5586203a547c26e12`: entrambi i job superati, incluso il test che il PIN predefinito non apra l'area genitore.
-- La scansione template/risposta nell'area logica è scesa da 51 gruppi/139 record a 42 gruppi/102 record; i gruppi rimanenti sono candidati da revisione, non duplicati confermati.
+- La scansione dei template nell'area logica segnala ora 96 record in 8 famiglie da rivedere; sono candidati euristici, non duplicati confermati.
 
 AGGIORNAMENTO SICUREZZA — CONFIGURAZIONE PIN PERSONALE
 - Eliminato il PIN predefinito visibile `1234`; al primo accesso viene richiesto di creare e confermare un PIN personale.
@@ -456,4 +456,11 @@ AGGIORNAMENTO — DIVERSIFICAZIONE LOGICA E RISCONTRO SUL TABLET (11 DICEMBRE 20
 - Banca invariata a 1.600 esercizi; candidati euristici di ripetizione nell'area logica ridotti da 106 a 96, senza considerarli duplicati confermati.
 - L'utente ha provato la PWA sul Samsung Galaxy Tab e riferisce che sembra funzionare. Il collaudo pratico è quindi iniziato; offline, backup e ripristino sul tablet devono ancora essere confermati.
 - Run Android 48820251860: build APK e upload dell'artefatto completati; installazione e avvio nell'emulatore ancora in corso all'ultima verifica. Nessun PASS emulatore attribuito.
-- Cache PWA: service worker v33, aggiornamento per includere le nuove missioni logiche e forzare il refresh dei contenuti installati.
+- Cache PWA: service worker v36, aggiornato per includere le ultime revisioni di logica, polacco e inglese.
+
+
+AGGIORNAMENTO — REVISIONE LINGUISTICA PL/EN
+- Polacco: riformulate le 18 consegne iniziali di ortografia con la domanda naturale «Jak zapisujemy wyraz…?»; corretta inoltre la coerenza narrativa e del quiz nella storia del dzwonek.
+- Inglese: rese più naturali le domande su colori e rapporti familiari.
+- Controlli automatici: 400 esercizi PL e 400 EN; zero duplicati testuali, zero ID duplicati, zero risposte/opzioni non valide e zero marcatori di lingua errata nel controllo dedicato.
+- Queste verifiche non sostituiscono una certificazione madrelingua.
