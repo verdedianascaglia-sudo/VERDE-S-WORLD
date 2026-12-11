@@ -41,12 +41,12 @@ Registrare PASS/FAIL/BLOCKED, data, modello, versione Android, identificativo de
 
 ## Stato verificato della build
 
-- Run Android: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48754201480
-- Commit della build: `d200f12f913ceadd41211134e1e2d730cdd8d0e2`.
-- Artefatto: `verdes-world-android-debug`, 4.332.101 byte; scadenza 25 dicembre 2026.
+- Run Android: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48756318622
+- Commit della build: `d4ad54af40c622f530ae540c0cc2899a03009f2b`.
+- Artefatto: `verdes-world-android-debug`, 4.332.521 byte; caricato 11 dicembre 2026, scadenza 25 dicembre 2026. APK build include gli ultimi aggiornamenti della banca esercizi presenti al commit indicato.
 - Gradle `assembleDebug`: PASS.
 - Upload APK: PASS.
-- Installazione/avvio emulatore: ancora in esecuzione all'ultimo controllo; non dichiarare PASS finché il job non termina.
+- Installazione/avvio emulatore: IN CORSO all'ultimo controllo; non dichiarare PASS finché il job non termina.
 - Installazione fisica su Samsung Galaxy Tab: non ancora eseguita.
 - APK release/AAB firmato: non disponibile.
 - Android Keystore/BiometricPrompt: non implementato; il PIN JavaScript resta un blocco locale dell'interfaccia, non autenticazione forte.
