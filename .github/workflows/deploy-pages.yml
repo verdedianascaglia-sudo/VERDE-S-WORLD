@@ -21,6 +21,7 @@ on:
         default: "no"
   push:
     branches:
+      - 'main'
       - 'work/verde-world-rebuild'
     paths:
       - 'index.html'
@@ -69,7 +70,7 @@ jobs:
        inputs.confirm_public_site == 'yes' &&
        inputs.acknowledge_historical_photo == 'yes') ||
       (github.event_name == 'push' &&
-       github.ref == 'refs/heads/work/verde-world-rebuild')
+       github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: read
