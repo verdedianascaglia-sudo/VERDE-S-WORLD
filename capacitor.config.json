@@ -1,0 +1,8 @@
+{
+  "appId": "com.verdesworld.app",
+  "appName": "VERDE'S WORLD",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
