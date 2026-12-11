@@ -38,5 +38,9 @@ Per ogni problema annotare: ID, testo originale, testo proposto, motivazione, ca
 5. Restituire un elenco di modifiche con ID e motivazioni.
 6. Applicare le modifiche in un commit separato e rieseguire CI.
 
+## Materiali pronti per la revisione
+- `PL-EN-EDITORIAL-REVIEW.csv`: tutti gli 800 record polacchi e inglesi con colonne di valutazione vuote per il revisore.
+- `PEDAGOGICAL-REVIEW-1600.csv`: tutti i 1.600 record con scheda di valutazione didattica.
+
 ## Limite di attestazione
 Una scansione automatica senza errori non equivale a revisione madrelingua. Il gate editoriale resta aperto fino alla registrazione di un revisore indipendente, del commit revisionato e dell'esito completo.
