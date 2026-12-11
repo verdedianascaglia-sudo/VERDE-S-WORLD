@@ -90,7 +90,8 @@ for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icon
   if (imageBytes.length < 6000 || imageBytes.toString('ascii', 0, 4) !== 'RIFF' || imageBytes.toString('ascii', 8, 12) !== 'WEBP' || imageBytes.readUInt32LE(4) + 8 !== imageBytes.length) fail.push('webp-missing-or-truncated:' + imagePath);
 }
 const index = read('index.html');
-if (index.indexOf('const STATE_VERSION=3;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
+if (index.indexOf('const STATE_VERSION=4;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
+if (!index.includes('verdeWorldV2') || !index.includes('localStorage.getItem("verdeWorldV2")') || !index.includes('localStorage.removeItem("verdeWorldV2")')) fail.push('fresh-progress-storage-key-missing');
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
 if (!index.includes('function topicCategory(q,area=world)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
 if (!index.includes('const sessionSize=Math.min(8,pool.length)') || !index.includes('state.recent[lessonId(topic)]=questions.map(q=>q.id)')) fail.push('mission-repeat-avoidance-missing');
