@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'verdes-world-shell-';
-const CACHE_NAME = 'verdes-world-shell-v29';
+const CACHE_NAME = 'verdes-world-shell-v30';
 const APP_SHELL = [
   './','./index.html','./theme.css','./bank.js','./stories.js',
   './manifest.webmanifest','./assets/verde-photo.webp','./icons/icon-192.webp','./icons/icon-512.webp'
