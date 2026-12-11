@@ -66,7 +66,7 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Kto siedział na dużym kamieniu?', a: 'Zielona żaba', o: ['Zielona żaba', 'Biały królik', 'Czarny kot'], ex: 'Na dużym kamieniu siedziała zielona żaba.' },
-      { q: 'Jak zachował się Burek, gdy zobaczył żabę i jeża?', a: 'Zaszczekał radośnie, ale nie chciał ich wystraszyć', o: ['Chciał się przywitać, ale nie chciał ich wystraszyć', 'Zobaczył wielki statek', 'Szukał swojej miski'], ex: 'Burek zaszczekał wesoło, ale nie chciał wystraszyć żaby ani jeża.' },
+      { q: 'Jak zachował się Burek, gdy zobaczył żabę i jeża?', a: 'Zaszczekał radośnie, ale nie chciał ich wystraszyć', o: ['Zaszczekał radośnie, ale nie chciał ich wystraszyć', 'Zobaczył wielki statek', 'Szukał swojej miski'], ex: 'Burek zaszczekał wesoło, ale nie chciał wystraszyć żaby ani jeża.' },
       { q: 'Gdzie Kasia odpoczęła po spacerze?', a: 'Na trawie', o: ['Na trawie', 'W starej stodole', 'Na łodzi'], ex: 'Po spacerze Kasia usiadła na trawie.' }
     ]
   },
