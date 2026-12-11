@@ -2,7 +2,7 @@
 
 ## Esito della ricognizione
 
-La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 121 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
+La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 116 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
 
 | Famiglia | Record | Contenuto osservato | Valutazione preliminare |
 |---|---:|---|---|
@@ -12,7 +12,7 @@ La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 121 record distribuiti in 8 fa
 | BRAIN-TEMPLATE-79 | 2 | Pattern numerici con multipli | Contenuto affine alle sequenze, ma non duplicato testuale |
 | BRAIN-TEMPLATE-81 | 31 | Sottrazioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-112 | 3 | Tabelline dell'8 | Ripasso mirato di fatti moltiplicativi; mantenere varietà di strategie |
-| BRAIN-TEMPLATE-115 | 7 | Divisione in parti uguali con adesivi | Stessa struttura di condivisione; variare contesti o richiedere ragionamento aggiuntivo |
+| BRAIN-TEMPLATE-115 | 2 | Divisione in parti uguali con adesivi | Stessa struttura di condivisione; variare contesti o richiedere ragionamento aggiuntivo |
 | BRAIN-TEMPLATE-122 | 10 | Gruppi uguali descritti come sacchetti di biglie | Famiglia prioritaria: ridurre la ripetizione del contesto e alternare rappresentazioni e problemi inversi |
 
 ## Aggiornamento dopo diversificazione
@@ -54,3 +54,8 @@ Cinque record della famiglia `BRAIN-TEMPLATE-122` sono stati riscritti conservan
 ### Quarto lotto di diversificazione — problemi a gruppi e divisione
 
 Cinque esercizi della famiglia `BRAIN-TEMPLATE-122` sono stati riscritti conservando gli ID: `brain-0233` (distribuzione in file), `brain-0235` (gruppi da 4), `brain-0237` (moltiplicazione in contesto di pasticceria), `brain-0239` (condivisione tra amici) e `brain-0241` (array rettangolare). Il lotto alterna divisione, moltiplicazione e rappresentazione spaziale; ogni risposta e i quattro distrattori sono stati controllati. La coda scende da 126 a 121 candidati in 8 famiglie. La revisione semantica indipendente resta necessaria.
+
+
+### Quinto lotto di diversificazione — divisione in parti uguali
+
+Cinque record della famiglia `BRAIN-TEMPLATE-115` sono stati riscritti conservando gli ID: `brain-0206` (libri distribuiti su scaffali), `brain-0208` (punti per partita), `brain-0210` (condivisione di conchiglie), `brain-0212` (misura di segmenti di nastro) e `brain-0214` (matite distribuite ai tavoli). La famiglia ora include contesti, unità di misura e formulazioni differenti; sono stati ricontrollati divisioni, opzioni e spiegazioni. La coda scende da 121 a 116 candidati in 8 famiglie. La revisione semantica indipendente resta necessaria.
