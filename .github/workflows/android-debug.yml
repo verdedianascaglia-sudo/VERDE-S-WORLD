@@ -37,7 +37,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools'
+          packages: 'platform-tools emulator'
       - name: Install Capacitor dependencies
         run: npm install --no-audit --no-fund
       - name: Stage application assets
@@ -49,6 +49,19 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
+      - name: Install and launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p com.verdesworld.app 1
+            sleep 8
+            adb shell pidof com.verdesworld.app
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
