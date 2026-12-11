@@ -73,6 +73,14 @@ for(const area of areas){
     startLesson(topic);
     const secondIds=questions.map(q=>q.id);
     if(firstIds.some(id=>secondIds.includes(id)))throw new Error('Italian vocabulary repeats questions immediately across consecutive missions');
+    const vocabulary=BANK.it.filter(q=>topicCategory(q,'it')===topic);
+    if(vocabulary.length<30)throw new Error('Italian vocabulary mission was not properly consolidated');
+  }
+  if(area==='it'&&topic==='Lessico e vocabolario'){
+    const firstIds=questions.map(q=>q.id);
+    startLesson(topic);
+    const secondIds=questions.map(q=>q.id);
+    if(firstIds.some(id=>secondIds.includes(id)))throw new Error('Italian vocabulary repeats questions immediately across consecutive missions');
     const vocabulary= BANK.it.filter(q=>topicCategory(q,'it')===topic);
     if(vocabulary.length<30)throw new Error('Italian vocabulary mission was not properly consolidated');
   }
