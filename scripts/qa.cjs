@@ -129,7 +129,7 @@ const cachePaths = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]).filter(p =>
 for (const p of cachePaths) if (!fs.existsSync(path.join(root, p))) fail.push('precache-missing:' + p);
 if (!index.includes('theme.css')) fail.push('theme-css-not-linked');
 if (!index.includes('stories.js')) fail.push('stories-js-not-linked');
-if (!index.includes('assets/verde-photo.webp') || !index.includes('alt=\"Foto di Verde\"')) fail.push('verde-photo-not-in-app');
+if ((index.match(/src=\"\.\/icons\/icon-512\.webp\"/g) || []).length < 2 || !index.includes('alt=\"Foto di Verde\"')) fail.push('verde-photo-not-in-app-or-verified-icon-source');
 if (!fs.existsSync(path.join(root, 'assets/verde-photo.webp')) || !fs.existsSync(path.join(root, 'icons/icon-192.webp')) || !fs.existsSync(path.join(root, 'icons/icon-512.webp'))) fail.push('verde-photo-or-install-icons-missing');
 if (!fs.existsSync(path.join(root, 'assets/verde-avatar.svg')) || !fs.existsSync(path.join(root, 'icons/icon.svg'))) fail.push('privacy-safe-svg-assets-missing');
 if (!index.includes('connectionStatus')) fail.push('connection-status-ui-missing');
@@ -159,7 +159,7 @@ const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechSta
 if (!storySpeechBody.includes('La lettura vocale non è disponibile in questo browser.') || !storySpeechBody.includes('voice-unavailable')) fail.push('story-tts-fallback-missing');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v10")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v11")) fail.push('service-worker-cache-version-not-bumped');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
 
