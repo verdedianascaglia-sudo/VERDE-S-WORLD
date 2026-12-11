@@ -12,7 +12,8 @@ Il workflow:
 3. genera il progetto Android;
 4. sincronizza gli asset;
 5. esegue `assembleDebug`;
-6. pubblica l'APK debug come artefatto GitHub Actions per 14 giorni.
+6. installa e avvia l'APK in un emulatore Android API 35 (smoke test di avvio, non collaudo UI completo);
+7. pubblica l'APK debug come artefatto GitHub Actions per 14 giorni.
 
 Il workflow si attiva manualmente o quando cambiano file applicativi sul branch `work/**`.
 
