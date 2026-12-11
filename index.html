@@ -53,19 +53,44 @@ function applyWorldLanguage(id){
  storiesBack.textContent=l.storiesBack;storiesHeading.textContent=l.stories;storiesDescription.textContent=l.storiesDesc;
  storyReaderBack.textContent=l.libraryBack;storyListenBtn.textContent=l.listenStory;storyQuizBtn.textContent=l.quiz;
 }
-function topicCategory(q){
+function topicCategory(q,area=world){
  const t=String(q.topic||"").toLocaleLowerCase();
  const s=(t+" "+String(q.q||"")).toLocaleLowerCase();
+ if(area==="it"){
+  if(/matemat|numer|calcolo|geometr|forme|tempo|orolog|calend/.test(t))return "Matematica e misure";
+  if(/scienz|comprension|lettura|inferenza/.test(t))return "Lettura e conoscenza";
+  if(/lessico|vocabol|ordine alfabetico/.test(t))return "Lessico e vocabolario";
+  if(/ortografia|punteggiatura/.test(t))return "Ortografia e punteggiatura";
+  return "Grammatica";
+ }
+ if(area==="pl"){
+  if(/matemat|liczebnik|geometr/.test(t))return "Matematyka i geometria";
+  if(/czas|kalendar|zegar|pory roku/.test(t))return "Czas i kalendarz";
+  if(/przyrod|nauka|zdrowie|bezpieczeń/.test(t))return "Przyroda i bezpieczeństwo";
+  if(/czytanie|rozumienie|logika|kategorie/.test(t))return "Czytanie i logika";
+  if(/ortografia|interpunk|litery|alfabet|głoski|sylaby|znaki|rymy/.test(t))return "Ortografia i język";
+  if(/słownictwo|słowotwór|świat i słownictwo|zawod/.test(t))return "Słownictwo";
+  return "Gramatyka";
+ }
+ if(area==="en"){
+  if(/maths|maths in english|time and maths/.test(t))return "Maths";
+  if(/science/.test(t))return "Science";
+  if(/time|calendar|seasons/.test(t))return "Time and calendars";
+  if(/reading/.test(t))return "Reading";
+  if(/spelling|phonics|sounds|punctuation/.test(t))return "Spelling and phonics";
+  if(/vocabulary|adjective|opposite|food|social|family|people|actions|everyday|daily routine/.test(t))return "Vocabulary";
+  return "Grammar";
+ }
  if(/spatial|orientamento|visual reasoning|logic: spatial/.test(t))return "Spatial reasoning";
  if(/geometry|shape|shapes/.test(t))return "Geometry and shapes";
  if(/time|calendar/.test(t))return "Time and calendars";
  if(/measurement|money/.test(t))return "Measurement and money";
- if(/science|observation|tools/.test(t))return "Science and observation";
+ if(/science|observation|tools|safety|everyday reasoning/.test(t))return "Science and observation";
  if(/classification|categories|odd one out|sorting|grouping|classificazione|logic: classification|vocabulary and opposites/.test(t))return "Classification and grouping";
  if(/sequence|pattern|sequenze|logic: number pattern|logic: sequencing|visual patterns/.test(t))return "Sequences and patterns";
  if(/word problem|two-step|multi-step|problem solving|division and planning|data interpretation/.test(t))return "Word problems";
  if(/math|number|multiplication|division|fraction|odd and even|numbers|estimation|counting/.test(t))return "Mental maths";
- if(/logic|deduction|inference|ordering|comparison|deduzione|inferenza|ordinamento|relazioni|mixed reasoning/.test(t))return "Logic and deduction";
+ if(/logic|deduction|inference|ordering|comparison|deduzione|inferenza|ordinamento|relazioni|mixed reasoning|alphabet patterns/.test(t))return "Logic and deduction";
  if(/north|south|east|west|left|right|map|direction|faces north|turns right|behind|between|above|under/.test(s))return "Spatial reasoning";
  if(/triangle|square|rectangle|hexagon|cube|corners|sides|faces|diagonal/.test(s))return "Geometry and shapes";
  if(/clock|hour|minute|week|monday|tuesday|wednesday|thursday|friday|saturday|sunday/.test(s))return "Time and calendars";
@@ -77,12 +102,12 @@ function topicCategory(q){
  if(/math|number|multiplication|division|fraction|odd and even|calculation|arithmetic|add|subtract|sum|difference/.test(s))return "Mental maths";
  return "Logic and deduction";
 }
-const TOPIC_PREFERENCE={it:["Articoli","Plurali","Genere e numero","Frasi","Aggettivi","Verbi","Ortografia","Lessico","Frasi e lettura","Matematica verbale","Comprensione"],pl:["Ortografia","Słownictwo","Gramatyka","Czytanie ze zrozumieniem"],en:["Vocabulary","Grammar","Reading","Spelling"],brain:["Sequences and patterns","Mental maths","Word problems","Logic and deduction"]};
-const TOPICS=Object.fromEntries(["it","pl","en","brain"].map(area=>{const available=[...new Set((BANK[area]||[]).map(q=>area==="brain"?topicCategory(q):q.topic).filter(Boolean))];const preferred=TOPIC_PREFERENCE[area].filter(t=>available.includes(t));return [area,[...preferred,...available.filter(t=>!preferred.includes(t)).sort((a,b)=>a.localeCompare(b))]];}));
-function topicMatches(q,topic){return world==="brain"?topicCategory(q)===topic:q.topic===topic;}
+const TOPIC_PREFERENCE={it:["Grammatica","Lessico e vocabolario","Ortografia e punteggiatura","Lettura e conoscenza","Matematica e misure"],pl:["Słownictwo","Gramatyka","Ortografia i język","Czytanie i logika","Matematyka i geometria","Przyroda i bezpieczeństwo","Czas i kalendarz"],en:["Vocabulary","Grammar","Reading","Spelling and phonics","Maths","Science","Time and calendars"],brain:["Sequences and patterns","Mental maths","Word problems","Logic and deduction"]};
+const TOPICS=Object.fromEntries(["it","pl","en","brain"].map(area=>{const available=[...new Set((BANK[area]||[]).map(q=>topicCategory(q,area)).filter(Boolean))];const preferred=TOPIC_PREFERENCE[area].filter(t=>available.includes(t));return [area,[...preferred,...available.filter(t=>!preferred.includes(t)).sort((a,b)=>a.localeCompare(b))]];}));
+function topicMatches(q,topic){return topicCategory(q,world)===topic;}
 const normalizeOption=value=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim();
 function isPlayableQuestion(q){return !!q&&typeof q.q==="string"&&q.q.trim()&&typeof q.a==="string"&&q.a.trim()&&typeof q.why==="string"&&q.why.trim()&&Array.isArray(q.opts)&&q.opts.length===4&&q.opts.every(o=>typeof o==="string"&&o.trim())&&q.opts.some(o=>normalizeOption(o)===normalizeOption(q.a))&&new Set(q.opts.map(normalizeOption)).size===4&&!q.opts.some(o=>/^(opzione|option|odpowiedź)\s*\d+$/i.test(o.trim()));}
-const STATE_VERSION=2;
+const STATE_VERSION=3;
 let state=loadState(),world="it",lesson=null,lessonLevel=1,questions=[],qi=0,right=0,answer="",done=false,activeStory=null,storyQi=0,storyScore=0;
 function safeCount(v){const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(1000000,Math.floor(n))):0}
 function normalizeState(x){
@@ -102,7 +127,8 @@ function normalizeState(x){
    errors[k]=[...new Set(v.filter(id=>typeof id==="string"&&/^[\w-]{1,80}$/.test(id)))].slice(0,100);
   }
  }
- return {version:STATE_VERSION,stars:safeCount(s.stars),sessions:safeCount(s.sessions),pin:/^\d{4,8}$/.test(String(s.pin||""))&&String(s.pin)!=="1234"?String(s.pin):null,mastery,errors,readStories:Array.isArray(s.readStories)?[...new Set(s.readStories.filter(x=>typeof x==="string"&&x.length<=100))].slice(0,500):[],lastSaved:typeof s.lastSaved==="string"?s.lastSaved:null};
+ const recent={};if(s.recent&&typeof s.recent==="object"&&!Array.isArray(s.recent)){for(const [k,v] of Object.entries(s.recent).slice(0,100)){if(/^(it|pl|en|brain)::.{1,100}$/.test(k)&&Array.isArray(v))recent[k]=[...new Set(v.filter(id=>typeof id==="string"&&/^[\\w-]{1,80}$/.test(id)))].slice(0,20)}}
+ return {version:STATE_VERSION,stars:safeCount(s.stars),sessions:safeCount(s.sessions),pin:/^\\d{4,8}$/.test(String(s.pin||""))&&String(s.pin)!=="1234"?String(s.pin):null,mastery,errors,recent,readStories:Array.isArray(s.readStories)?[...new Set(s.readStories.filter(x=>typeof x==="string"&&x.length<=100))].slice(0,500):[],lastSaved:typeof s.lastSaved==="string"?s.lastSaved:null};
 }
 function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem("verdeWorldV1")||"{}"))}catch(e){return normalizeState({})}}
 function save(){
@@ -136,16 +162,16 @@ function lessonId(topic){return world+"::"+topic}
 function updateReviewErrors(){const button=document.getElementById("reviewErrorsBtn");if(!button)return;const ids=new Set(Object.entries(state.errors||{}).filter(([key])=>key.startsWith(world+"::")).flatMap(([,items])=>items));const count=(BANK[world]||[]).filter(q=>ids.has(q.id)&&isPlayableQuestion(q)).length;button.disabled=count===0;button.textContent=world==="pl"?"🔁 Powtórz błędy ("+count+")":world==="en"?"🔁 Review mistakes ("+count+")":"🔁 Ripassa gli errori ("+count+")";button.setAttribute("aria-label",button.textContent)}
 function startErrorReview(){const ids=new Set(Object.entries(state.errors||{}).filter(([key])=>key.startsWith(world+"::")).flatMap(([,items])=>items));const pending=(BANK[world]||[]).filter(q=>ids.has(q.id)&&isPlayableQuestion(q));if(!pending.length){updateReviewErrors();return}questions=shuffle(pending).slice(0,8);lesson=world==="pl"?"Powtórka błędów":world==="en"?"Mistake review":"Ripasso degli errori";lessonLevel=recommendedLevel(world);qi=0;right=0;gameTopic.textContent=lesson;screen("game");showQuestion()}
 function goWorld(){renderLessons();screen("world")}
-function mastery(topic){let keys=[lessonId(topic)];if(world==="brain"){const oldTopics=[...new Set(BANK.brain.filter(q=>topicCategory(q)===topic).map(q=>q.topic))];keys=[...new Set([...keys,...oldTopics.map(t=>lessonId(t))])]}let p=keys.reduce((a,k)=>{const v=state.mastery?.[k]||{right:0,total:0};a.right+=v.right||0;a.total+=v.total||0;return a},{right:0,total:0});return p.total?Math.round(p.right/p.total*100):0}
+function mastery(topic){const oldTopics=[...new Set(BANK[world].filter(q=>topicCategory(q,world)===topic).map(q=>q.topic))];const keys=[...new Set([lessonId(topic),...oldTopics.map(t=>lessonId(t))])];let p=keys.reduce((a,k)=>{const v=state.mastery?.[k]||{right:0,total:0};a.right+=v.right||0;a.total+=v.total||0;return a},{right:0,total:0});return p.total?Math.round(p.right/p.total*100):0}
 function recommendedLevel(area){let keys=Object.keys(state.mastery||{}).filter(k=>k.startsWith(area+"::"));let right=keys.reduce((n,k)=>n+(state.mastery[k].right||0),0),total=keys.reduce((n,k)=>n+(state.mastery[k].total||0),0);if(total<10)return 1;let accuracy=right/Math.max(1,total);if(total>=30&&accuracy>=.85)return 3;if(total>=14&&accuracy>=.75)return 2;if(total>=10&&accuracy<.45)return 1;return 2}
 function renderLessons(){let l=ui(),box=document.getElementById("lessons");box.innerHTML="";let topics=TOPICS[world];let avg=Math.round(topics.reduce((s,t)=>s+mastery(t),0)/Math.max(1,topics.length));worldPct.textContent=avg+"%";worldBar.style.width=avg+"%";updateReviewErrors();
 topics.forEach(topic=>{let count=BANK[world].filter(q=>topicMatches(q,topic)&&isPlayableQuestion(q)).length;let total=BANK[world].filter(q=>topicMatches(q,topic)).length;let b=document.createElement("button");b.className="panel lesson";let p=mastery(topic),lvl=recommendedLevel(world);b.disabled=count===0;b.style.opacity=count===0?".55":"1";b.innerHTML=`<div class="barline"><strong>✨ ${topic}</strong><span class="chip">${p}%</span></div><div class="muted" style="margin:6px 0 9px">${count} ${l.ready}${total>count?" · "+(total-count)+" "+l.review:""} · ${l.suggested} ${lvl}/3</div><div class="progress"><span style="width:${p}%"></span></div>`;b.onclick=()=>startLesson(topic);box.appendChild(b)})}
 function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function startLesson(topic){let l=ui();lesson=topic;let all=BANK[world].filter(q=>topicMatches(q,topic)&&isPlayableQuestion(q));let target=recommendedLevel(world),pool=all.filter(q=>Number(q.level||1)<=target);if(!pool.length&&all.length){target=Math.min(...all.map(q=>Number(q.level||1)));pool=all.filter(q=>Number(q.level||1)===target)}lessonLevel=target;let sourceTopics=[...new Set(all.map(q=>q.topic))];let recent=[...new Set([...(state.errors?.[lessonId(topic)]||[]),...sourceTopics.flatMap(t=>state.errors?.[lessonId(t)]||[])])];let review=recent.map(id=>all.find(q=>q.id===id)).filter(q=>q&&Number(q.level||1)<=target);let selected=shuffle(pool).slice(0,Math.min(8,pool.length));review.slice(0,2).forEach(q=>{if(!selected.some(x=>x.id===q.id)&&selected.length)selected[selected.length-1]=q});questions=shuffle(selected);if(!questions.length){alert(world==="pl"?"Ta misja jest sprawdzana i nie ma jeszcze zatwierdzonych zadań na tym poziomie. Wybierz inną misję.":world==="en"?"This mission is under review and has no validated exercises at this level yet. Please choose another mission.":"Questa missione è in revisione: non contiene ancora esercizi validati per il livello raggiunto. Scegli una missione diversa.");return}qi=0;right=0;gameTopic.textContent=topic+" · "+l.suggested+" "+target+"/3";screen("game");showQuestion()}
+function startLesson(topic){let l=ui();lesson=topic;let all=BANK[world].filter(q=>topicMatches(q,topic)&&isPlayableQuestion(q));let target=recommendedLevel(world),pool=all.filter(q=>Number(q.level||1)<=target);if(pool.length<9){for(const q of shuffle(all.filter(q=>Number(q.level||1)>target))){if(!pool.some(x=>x.id===q.id))pool.push(q);if(pool.length>=9)break}}if(!pool.length&&all.length){target=Math.min(...all.map(q=>Number(q.level||1)));pool=all.filter(q=>Number(q.level||1)===target)}lessonLevel=target;let sourceTopics=[...new Set(all.map(q=>q.topic))];let previousErrors=[...(state.errors?.[lessonId(topic)]||[]),...sourceTopics.flatMap(t=>state.errors?.[lessonId(t)]||[])];let review=previousErrors.map(id=>all.find(q=>q.id===id)).filter(q=>q);const sessionSize=Math.min(8,Math.max(3,Math.floor(pool.length/2)));const lastIds=state.recent?.[lessonId(topic)]||[];let freshPool=pool.filter(q=>!lastIds.includes(q.id));if(freshPool.length<sessionSize)freshPool=pool;let selected=shuffle(freshPool).slice(0,Math.min(sessionSize,freshPool.length));review.slice(0,2).forEach(q=>{if(!selected.some(x=>x.id===q.id)&&selected.length)selected[selected.length-1]=q});questions=shuffle(selected);if(!questions.length){alert(world==="pl"?"Ta misja jest sprawdzana i nie ma jeszcze zatwierdzonych zadań na tym poziomie. Wybierz inną misję.":world==="en"?"This mission is under review and has no validated exercises at this level yet. Please choose another mission.":"Questa missione è in revisione: non contiene ancora esercizi validati per questo livello. Scegli una missione diversa.");return}state.recent??={};state.recent[lessonId(topic)]=questions.map(q=>q.id);save();qi=0;right=0;gameTopic.textContent=topic+" · "+l.suggested+" "+target+"/3";screen("game");showQuestion()}
 function showQuestion(){let l=ui();done=false;answer="";let q=questions[qi];gameTopic.textContent=lesson+" · "+l.suggested+" "+lessonLevel+"/3";gameCount.textContent=(qi+1)+" / "+questions.length;gameBar.style.width=(qi/questions.length*100)+"%";question.textContent=q.q;answerArea.innerHTML="";
 let opts=shuffle(q.opts);let grid=document.createElement("div");grid.className="options";grid.setAttribute("role","group");grid.setAttribute("aria-label",world==="pl"?"Wybierz odpowiedź":world==="en"?"Choose an answer":"Scegli una risposta");opts.forEach(o=>{let b=document.createElement("button");b.className="option";b.type="button";b.textContent=o;b.setAttribute("aria-pressed","false");b.onclick=()=>{if(done)return;answer=o;grid.querySelectorAll("button").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-pressed","false")});b.classList.add("selected");b.setAttribute("aria-pressed","true");};grid.appendChild(b)});answerArea.appendChild(grid);
 feedback.className="feedback hidden";checkBtn.classList.remove("hidden");nextBtn.classList.add("hidden");listenBtn.classList.remove("hidden")}
-function checkAnswer(){let l=ui();if(done)return;if(!answer){alert(l.chooseAnswer);return}done=true;let q=questions[qi],ok=normalizeOption(answer)===normalizeOption(q.a);if(ok)right++;answerArea.querySelectorAll(".option").forEach(b=>{const isCorrect=normalizeOption(b.textContent)===normalizeOption(q.a);if(isCorrect)b.classList.add("correct");else if(normalizeOption(b.textContent)===normalizeOption(answer))b.classList.add("wrong");b.disabled=true});let key=lessonId(q.topic);state.mastery??={};state.mastery[key]??={right:0,total:0};state.mastery[key].total++;if(ok)state.mastery[key].right++;state.errors??={};state.errors[key]??=[];if(!ok&&!state.errors[key].includes(q.id))state.errors[key].push(q.id);if(ok)state.errors[key]=state.errors[key].filter(x=>x!==q.id);
+function checkAnswer(){let l=ui();if(done)return;if(!answer){alert(l.chooseAnswer);return}done=true;let q=questions[qi],ok=normalizeOption(answer)===normalizeOption(q.a);if(ok)right++;answerArea.querySelectorAll(".option").forEach(b=>{const isCorrect=normalizeOption(b.textContent)===normalizeOption(q.a);if(isCorrect)b.classList.add("correct");else if(normalizeOption(b.textContent)===normalizeOption(answer))b.classList.add("wrong");b.disabled=true});let key=lessonId(topicCategory(q,world));state.mastery??={};state.mastery[key]??={right:0,total:0};state.mastery[key].total++;if(ok)state.mastery[key].right++;state.errors??={};state.errors[key]??=[];if(!ok&&!state.errors[key].includes(q.id))state.errors[key].push(q.id);if(ok)state.errors[key]=state.errors[key].filter(x=>x!==q.id);
 feedback.className="feedback "+(ok?"good":"bad");feedback.innerHTML=ok?l.correct:`${l.retry} <b>${esc(q.a)}</b>.<br>${esc(q.why)}`;checkBtn.classList.add("hidden");nextBtn.classList.remove("hidden");save()}
 function nextQuestion(){let l=ui();qi++;if(qi>=questions.length){let earned=Math.max(1,Math.round(right*1.5));state.stars=(state.stars||0)+earned;state.sessions=(state.sessions||0)+1;save();screen("result");resultTitle.textContent=right===questions.length?l.perfect:l.completed;resultText.textContent=l.result(right,questions.length);earnedStars.textContent="⭐ +"+earned;return}showQuestion()}
 function speakCurrent(){let q=questions[qi],lang=world==="pl"?"pl-PL":world==="en"?"en-GB":"it-IT";if(!("speechSynthesis"in window)){alert("La lettura vocale non è disponibile.");return}speechSynthesis.cancel();let visibleOptions=[...answerArea.querySelectorAll(".option")].map(b=>b.textContent);let parts=[q.q,...visibleOptions];if(done)parts.push(q.why);let u=new SpeechSynthesisUtterance(parts.join(". "));u.lang=lang;u.rate=.86;u.onerror=event=>{if(event.error==="language-unavailable"||event.error==="voice-unavailable")alert("La voce per questa lingua non è disponibile. Controlla le voci installate sul dispositivo.")};speechSynthesis.speak(u)}
