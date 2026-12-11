@@ -69,3 +69,13 @@ Il workflow ora carica l'artefatto APK debug immediatamente dopo la compilazione
 ## Controllo emulatore con timeout controllato
 
 Il runner emulatore ora usa configurazione headless esplicita (GPU software, niente audio/animazioni/snapshot) e timeout di 15 minuti per il singolo passaggio. Questo evita che il job resti indefinitamente bloccato; un timeout resta un fallimento del test, non un PASS. Il workflow pubblica l'APK debug prima del test emulatore, così l'artefatto resta disponibile anche se il test fallisce.
+
+
+## Artefatto debug disponibile — run 48746669321
+
+- Upload artifact completato prima del test emulatore: `verdes-world-android-debug`.
+- Dimensione: 4.331.595 byte.
+- SHA-256 dichiarato da GitHub Actions: `6eccbfd81fe5848253c9f784cbe3a5152c685f80072ff59e488f881320fc8c93`.
+- Scadenza prevista dell'artefatto: 25 dicembre 2026.
+- Run: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48746669321
+- La compilazione e l'upload dell'APK sono riusciti. Il passaggio di installazione/avvio in emulatore è ancora in corso; questo non è un esito di accettazione. È un APK debug, non un APK release firmato con chiave di distribuzione né un AAB.
