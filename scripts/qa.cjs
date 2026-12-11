@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+// VERDE'S WORLD release gate. Structural checks only; not a substitute for pedagogical or native-speaker review.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+const normalize = v => String(v ?? '').normalize('NFKC').toLocaleLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim();
+const placeholder = v => /^(?:opzione|option|odpowiedź)\s*\d+$/i.test(String(v ?? '').trim());
+const fail = [];
+const warn = [];
+const bankSource = read('bank.js');
+const sandbox = {};
+vm.runInNewContext(bankSource + '\n;globalThis.__BANK = BANK;', sandbox);
+const bank = sandbox.__BANK;
+const areas = ['it', 'pl', 'en', 'brain'];
+const expected = 400;
+const report = {};
+for (const area of areas) {
+  const rows = Array.isArray(bank[area]) ? bank[area] : [];
+  const ids = new Set();
+  const questions = new Set();
+  const explanations = new Set();
+  const issues = { duplicateQuestion: 0, duplicateExplanation: 0, duplicateId: 0, invalidId: 0, invalidOptionCount: 0, invalidOptionType: 0, invalidType: 0, missingAnswer: 0, placeholderOption: 0, duplicateOption: 0, malformed: 0, invalidLevel: 0, insufficientLevel3: 0 };
+  for (const q of rows) {
+    if (!q || typeof q !== 'object' || !q.id || !q.topic || !q.q || !q.a || !q.why || !Array.isArray(q.opts) || q.opts.length < 2) {
+      issues.malformed++;
+      continue;
+    }
+    const id = String(q.id);
+    const question = normalize(q.q);
+    if (ids.has(id)) issues.duplicateId++;
+    ids.add(id);
+    if (id !== area + '-' + String(ids.size).padStart(4, '0')) issues.invalidId++;
+    if (q.opts.length !== 4) issues.invalidOptionCount++;
+    if (q.opts.some(o => typeof o !== 'string')) issues.invalidOptionType++;
+    if (q.type !== 'choice') issues.invalidType++;
+    if (questions.has(question)) issues.duplicateQuestion++;
+    questions.add(question);
+    const explanation = normalize(q.why);
+    if (explanations.has(explanation)) issues.duplicateExplanation++;
+    explanations.add(explanation);
+    if (!q.opts.some(o => normalize(o) === normalize(q.a))) issues.missingAnswer++;
+    if (q.opts.some(placeholder)) issues.placeholderOption++;
+    if (new Set(q.opts.map(normalize)).size !== q.opts.length) issues.duplicateOption++;
+    if (!Number.isInteger(q.level) || q.level < 1 || q.level > 3) issues.invalidLevel++;
+  }
+  const uniqueQuestions = questions.size;
+  const level3Count = rows.filter(q => q.level === 3).length;
+  if (level3Count < 10) issues.insufficientLevel3 = 1;
+  const passed = rows.length === expected && uniqueQuestions === expected && Object.values(issues).every(n => n === 0);
+  report[area] = { records: rows.length, uniqueQuestions, level3Count, topics: [...new Set(rows.map(q => q.topic).filter(Boolean))].length, issues, passed };
+  if (!passed) fail.push(area);
+}
+// Regression checks for previously observed question/explanation mismatches.
+const explanationRegressions = {
+  'it-0305': ['bambine', 'plurale', 'giocano'],
+  'brain-0344': ['numbers increase by 3', '14'],
+  'brain-0345': ['toy cars', 'blue box'],
+  'brain-0346': ['socks', 'shoes', 'coat'],
+  'brain-0347': ['north', 'east', 'south'],
+  'brain-0348': ['pair', 'mittens', '6 individual'],
+  'brain-0349': ['blue ribbon', 'red ribbon', 'shortest'],
+  'brain-0352': ['wet ground', 'umbrellas', 'raining'],
+  'brain-0353': ['red cup', 'yellow cup', 'green cup'],
+  'brain-0354': ['magnifying glass', 'insect'],
+  'brain-0355': ['square', '4 sides', '12'],
+  'brain-0356': ['5 balloons', '3 more', '2 fly away', '6'],
+  'brain-0357': ['Bea', 'Alex', 'Noor', 'front'],
+  'brain-0358': ['3:00', '5:00', 'hours'],
+  'brain-0360': ['12 biscuits', '3 plates', '4 biscuits'],
+  'brain-0362': ['Monday', 'Thursday', 'three days'],
+  'brain-0378': ['train', '11:30'],
+  'brain-0389': ['ice cream', 'shade'],
+  'brain-0392': ['4 + 6', '10'],
+};
+const foreignBrainExplanation = /\\b(?:najpierw|potem|wszystkie|podpowiedź|przekątna|skręty|stoi|segue|prima|calzini|scarpe|cappotto|tazza|rossa|davanti|quindi|fila)\\b/i;
+for (const [area, rows] of Object.entries(bank)) {
+  for (const q of rows) {
+    if (area === 'brain' && foreignBrainExplanation.test(q.why)) fail.push('foreign-language-brain-explanation:' + q.id);
+    const required = explanationRegressions[q.id];
+    if (required && required.some(token => !normalize(q.why).includes(normalize(token)))) {
+      fail.push('question-explanation-regression:' + q.id);
+    }
+  }
+}
+
+const index = read('index.html');
+if (index.indexOf('const STATE_VERSION=2;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
+if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
+if (!index.includes('function topicCategory(q)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
+if (!index.includes('function isPlayableQuestion(q)')) fail.push('playable-question-validator-missing');
+const playable = {};
+for (const area of areas) {
+  const rows = bank[area] || [];
+  const valid = q => q && typeof q.q === 'string' && q.q.trim() && typeof q.a === 'string' && q.a.trim() &&
+    typeof q.why === 'string' && q.why.trim() && Array.isArray(q.opts) && q.opts.length === 4 &&
+    q.opts.every(o => typeof o === 'string' && o.trim()) &&
+    q.opts.some(o => normalize(o) === normalize(q.a)) &&
+    new Set(q.opts.map(normalize)).size === 4 && !q.opts.some(placeholder);
+  const topics = [...new Set(rows.map(q => q.topic).filter(Boolean))];
+  const playableTopics = topics.filter(topic => rows.some(q => q.topic === topic && valid(q)));
+  const unavailableTopics = topics.filter(topic => !rows.some(q => q.topic === topic && valid(q)));
+  playable[area] = { total: rows.length, topics: topics.length, topicsWithPlayableQuestions: playableTopics.length,
+    topicsWithoutPlayableQuestions: unavailableTopics, playableQuestions: rows.filter(valid).length };
+  if (!topics.length || unavailableTopics.length) fail.push(area + '-topic-without-playable-question');
+}
+const inlineScripts = [...index.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+for (let i = 0; i < inlineScripts.length; i++) {
+  try { new vm.Script(inlineScripts[i], { filename: 'index.html:inline-script-' + i }); }
+  catch (e) { fail.push('index-inline-js-' + i); console.error(e.message); }
+}
+for (const file of ['bank.js', 'stories.js', 'sw.js']) {
+  try { new vm.Script(read(file), { filename: file }); }
+  catch (e) { fail.push(file + '-syntax'); console.error(e.message); }
+}
+let manifest;
+try { manifest = JSON.parse(read('manifest.webmanifest')); }
+catch (e) { fail.push('manifest-json'); console.error(e.message); }
+if (manifest?.icons) for (const icon of manifest.icons) if (!fs.existsSync(path.join(root, icon.src))) fail.push('manifest-icon:' + icon.src);
+const manifestSizes = new Set((manifest?.icons || []).flatMap(icon => String(icon.sizes || '').split(/\s+/)));
+if (!manifestSizes.has('192x192') || !manifestSizes.has('512x512')) fail.push('manifest-install-icons-missing-192-and-512');
+const deployWorkflow = read('.github/workflows/deploy-pages.yml');
+if (!deployWorkflow.includes("github.ref == 'refs/heads/main'") || !deployWorkflow.includes("inputs.confirm_public_site == 'yes'") || !deployWorkflow.includes('workflow_dispatch:')) fail.push('public-pages-deploy-guard-missing');
+if (!deployWorkflow.includes('actions/checkout@v5') || !deployWorkflow.includes('actions/setup-node@v5') || !deployWorkflow.includes('node-version: 24')) fail.push('pages-workflow-runtime-outdated');
+if (!deployWorkflow.includes('node scripts/audit-logic-candidates.cjs') || !deployWorkflow.includes('node scripts/audit-content-consistency.cjs')) fail.push('pages-workflow-missing-content-audits');
+const sw = read('sw.js');
+const cachePaths = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]).filter(p => p !== '');
+for (const p of cachePaths) if (!fs.existsSync(path.join(root, p))) fail.push('precache-missing:' + p);
+if (!index.includes('theme.css')) fail.push('theme-css-not-linked');
+if (!index.includes('stories.js')) fail.push('stories-js-not-linked');
+if (index.includes('assets/verde-avatar.webp') || index.includes('icons/icon-192.webp')) fail.push('personal-raster-photo-reference-remains');
+if (!fs.existsSync(path.join(root, 'assets/verde-avatar.svg')) || !fs.existsSync(path.join(root, 'icons/icon.svg'))) fail.push('privacy-safe-svg-assets-missing');
+if (!index.includes('connectionStatus')) fail.push('connection-status-ui-missing');
+const theme = read('theme.css');
+if (!theme.includes('@media(prefers-reduced-motion:reduce)')) fail.push('reduced-motion-support-missing');
+if (!theme.includes(':focus-visible')) fail.push('keyboard-focus-indicator-missing');
+if (!/<label[^>]*for=["']pinInput["']/.test(index)) fail.push('parent-pin-label-missing');
+if (!index.includes('id="pinSetup"') || !index.includes('id="setupPinConfirm"') || !index.includes('function setupParentPin()')) fail.push('first-use-parent-pin-setup-missing');
+if (index.includes('PIN iniziale: 1234') || index.includes('entra con PIN 1234') || index.includes('state.pin||"1234"')) fail.push('known-default-parent-pin-exposed');
+if (!index.includes('String(s.pin)!=="1234"?String(s.pin):null')) fail.push('legacy-default-pin-not-invalidated');
+const changePinStart = index.indexOf('function changePin(){');
+const changePinEnd = index.indexOf('function exportData()', changePinStart);
+const changePinBody = changePinStart >= 0 && changePinEnd > changePinStart ? index.slice(changePinStart, changePinEnd) : '';
+if (!changePinBody.includes('p==="1234"')) fail.push('pin-change-allows-known-default');
+if (!index.includes('restored.pin=state.pin||null')) fail.push('backup-import-reintroduces-default-pin');
+if (!/<label[^>]*for=["']newPin["']/.test(index)) fail.push('new-pin-label-missing');
+if (!/<label[^>]*for=["']newPinConfirm["']/.test(index) || !index.includes('id="newPinConfirm"')) fail.push('new-pin-confirmation-field-missing');
+if (!index.includes('Il PIN limita l’accesso casuale a questa schermata')) fail.push('parent-pin-security-scope-warning-missing');
+if (!changePinBody.includes('p!==newPinConfirm.value')) fail.push('pin-change-confirmation-check-missing');
+if (!index.includes('id="question" aria-live="polite"')) fail.push('question-live-announcement-missing');
+if (!index.includes('id="feedback" class="feedback hidden" role="status" aria-live="polite"')) fail.push('feedback-live-announcement-missing');
+if (!index.includes('alt="Mascotte illustrata di VERDE’S WORLD"')) fail.push('mascot-alt-text-missing');
+if (!index.includes('formatVersion:1')) fail.push('versioned-backup-export-missing');
+const storySpeechStart = index.indexOf('function speakStory()');
+const storySpeechEnd = index.indexOf('function startStoryQuiz()', storySpeechStart);
+const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechStart ? index.slice(storySpeechStart, storySpeechEnd) : '';
+if (!storySpeechBody.includes('La lettura vocale non è disponibile in questo browser.') || !storySpeechBody.includes('voice-unavailable')) fail.push('story-tts-fallback-missing');
+if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
+if (!index.includes('recommendedLevel(id)+" di 3"')) fail.push('three-level-progression-missing');
+if (!sw.includes("verdes-world-shell-v7")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
+if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
+
+if (!index.includes('serviceWorker')) warn.push('service-worker-registration-not-detected');
+let stories = [];
+try { const w = {}; vm.runInNewContext(read('stories.js') + ';', { window: w }); stories = w.STORIES || []; }
+catch (e) { fail.push('stories-runtime'); console.error(e.message); }
+const storyIds = new Set();
+for (const s of stories) {
+  if (!s.id || storyIds.has(s.id) || !['it','pl','en'].includes(s.lang) || !s.title || !Array.isArray(s.paragraphs) || !s.paragraphs.length || !Array.isArray(s.quiz) || !s.quiz.length) fail.push('story-invalid:' + (s.id || 'unknown'));
+  storyIds.add(s.id);
+  for (const q of s.quiz || []) if (!q.q || !q.a || !Array.isArray(q.o) || !q.o.includes(q.a) || !q.ex) fail.push('story-quiz-invalid:' + s.id);
+}
+console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
+if (fail.length) process.exitCode = 1;

@@ -1,1 +1,42 @@
-const CACHE='verdes-world-v1-cache';const FILES=['./','./index.html','./bank.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./assets/verde-avatar.webp'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match('./index.html'))))});
+const CACHE_PREFIX = 'verdes-world-shell-';
+const CACHE_NAME = 'verdes-world-shell-v7';
+const APP_SHELL = [
+  './','./index.html','./theme.css','./bank.js','./stories.js',
+  './manifest.webmanifest','./assets/verde-avatar.svg','./icons/icon.svg'
+];
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE_NAME);
+  await cache.addAll(APP_SHELL);
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await (await caches.open(CACHE_NAME)).put('./index.html', response.clone());
+        return response;
+      } catch {
+        return (await caches.match('./index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === 'basic') await cache.put(request, response.clone());
+      return response;
+    } catch {
+      return (await cache.match(request)) || Response.error();
+    }
+  })());
+});

@@ -1,0 +1,82 @@
+name: Publish VERDE'S WORLD to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_public_site:
+        description: "Confermo che il sito sarà pubblicamente accessibile"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+      acknowledge_historical_photo:
+        description: "Prendo atto che la cronologia Git storica contiene commit con il ritratto raster, anche se non è nel tree corrente"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Verify app and release content
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: App startup and gameplay smoke test
+        run: node scripts/smoke.cjs
+      - name: Editorial and structural release gate
+        run: node scripts/qa.cjs
+      - name: Logic template candidate audit
+        run: node scripts/audit-logic-candidates.cjs
+      - name: Language and arithmetic consistency audit
+        run: node scripts/audit-content-consistency.cjs
+
+  deploy:
+    name: Deploy public website
+    needs: quality
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm_public_site == 'yes' &&
+      inputs.acknowledge_historical_photo == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare static app
+        run: |
+          mkdir -p _site
+          cp index.html theme.css bank.js stories.js sw.js manifest.webmanifest _site/
+          cp -R icons assets _site/
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
