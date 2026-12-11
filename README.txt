@@ -80,7 +80,7 @@ AGGIORNAMENTO — AUDIT SEMANTICO E PRIVACY (11 DICEMBRE 2026)
 - Rimossi dalla specifica editoriale i dettagli personali non necessari dell'allieva; allineata la scala dei livelli a 1–3, come effettivamente controllata dall'app.
 - Il rilevamento automatico delle somiglianze resta un sistema di segnalazione: non certifica l'unicità semantica dei 1.600 esercizi.
 - Restano aperti: revisione madrelingua polacco/inglese, validazione pedagogica indipendente, verifica della cronologia Git per la foto personale e collaudo fisico Samsung Galaxy Tab.
-- La PR #1 resta draft, non unita. Nessun deploy pubblico eseguito.
+- La PR #1 è stata unita a main l'11 dicembre 2026; GitHub Pages è attivo.
 
 AGGIORNAMENTO — 47° CICLO: SPIEGAZIONI REVISIONATE
 - Copertura per ID completata: 1.600/1.600 spiegazioni revisionate almeno una volta (400 per area).
@@ -456,3 +456,4 @@ AGGIORNAMENTO — DIVERSIFICAZIONE LOGICA E RISCONTRO SUL TABLET (11 DICEMBRE 20
 - Banca invariata a 1.600 esercizi; candidati euristici di ripetizione nell'area logica ridotti da 106 a 96, senza considerarli duplicati confermati.
 - L'utente ha provato la PWA sul Samsung Galaxy Tab e riferisce che sembra funzionare. Il collaudo pratico è quindi iniziato; offline, backup e ripristino sul tablet devono ancora essere confermati.
 - Run Android 48820251860: build APK e upload dell'artefatto completati; installazione e avvio nell'emulatore ancora in corso all'ultima verifica. Nessun PASS emulatore attribuito.
+- Cache PWA: service worker v33, aggiornamento per includere le nuove missioni logiche e forzare il refresh dei contenuti installati.
