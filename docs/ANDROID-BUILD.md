@@ -79,3 +79,12 @@ Il runner emulatore ora usa configurazione headless esplicita (GPU software, nie
 - Scadenza prevista dell'artefatto: 25 dicembre 2026.
 - Run: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48746669321
 - La compilazione e l'upload dell'APK sono riusciti. Il passaggio di installazione/avvio in emulatore è ancora in corso; questo non è un esito di accettazione. È un APK debug, non un APK release firmato con chiave di distribuzione né un AAB.
+
+
+## Artefatto APK debug aggiornato — run 48746761316
+
+- Artefatto caricato prima del test emulatore: `verdes-world-android-debug`.
+- Dimensione: 4.331.594 byte; SHA-256: `cafa7ad6f8c6cc85d31a24a2f03ea91d8b8d74b3adc446aca8d57a7d5a40bb91`.
+- Scadenza prevista: 25 dicembre 2026.
+- Run: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48746761316
+- Build e upload completati; installazione/avvio emulatore ancora in corso. Il pacchetto è debug, non release firmata.
