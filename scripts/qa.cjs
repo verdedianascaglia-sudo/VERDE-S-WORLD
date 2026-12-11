@@ -93,7 +93,7 @@ const index = read('index.html');
 if (index.indexOf('const STATE_VERSION=3;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
 if (!index.includes('function topicCategory(q,area=world)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
-if (!index.includes('const sessionSize=Math.min(8,Math.max(3,Math.floor(pool.length/2)))') || !index.includes('state.recent[lessonId(topic)]=questions.map(q=>q.id)')) fail.push('mission-repeat-avoidance-missing');
+if (!index.includes('const sessionSize=Math.min(8,pool.length)') || !index.includes('state.recent[lessonId(topic)]=questions.map(q=>q.id)')) fail.push('mission-repeat-avoidance-missing');
 if (!index.includes('let key=lessonId(topicCategory(q,world))')) fail.push('mission-mastery-category-key-missing');
 const categoryStart=index.indexOf('function topicCategory(q,area=world){');
 const categoryEnd=index.indexOf('const TOPIC_PREFERENCE=',categoryStart);
