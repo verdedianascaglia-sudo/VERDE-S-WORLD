@@ -1,3 +1,15 @@
+## Ciclo successivo — 11 dicembre 2026
+
+- **Diversificazione:** riscritti 10 esercizi della famiglia delle sequenze numeriche, mantenendo gli ID: brain-0054, brain-0055, brain-0056, brain-0058, brain-0059, brain-0060, brain-0061, brain-0062, brain-0063 e brain-0065. Le regole ora includono incrementi alternati, conteggio decrescente, quadrati, raddoppio, differenze progressive, successione additiva e sottrazioni con quantità crescenti.
+- **Controlli del lotto:** ricontrollate manualmente regole, risposte e quattro opzioni. Il record brain-0058 è stato ulteriormente cambiato in una progressione a salti alternati per evitare un altro esempio di semplice incremento costante.
+- **Coda semantica:** CSV corrente = **106 candidati in 8 famiglie**. Il cluster delle sequenze scende da 42 a 32. È stata corretta anche una discrepanza nei campi cluster_size del CSV: ora riflettono il numero effettivo di record per famiglia. Candidati non equivalgono a duplicati accertati.
+- **Quality gate:** i run successivi al fix della regex sono PASS (48755247315 e 48755235728). I nuovi controlli attivati dalle modifiche a bank.js sono da completare.
+- **APK:** la build precedente (run 48754201480) resta scaricabile ma contiene la banca precedente a questo lotto. È partita una nuova build automatica a seguito della modifica di bank.js; usare solo il suo artefatto quando risulta completato.
+- **Emulatore:** il run precedente continua a mostrare lo step di installazione/avvio in corso, senza log disponibili e senza conclusione. Non viene dichiarato PASS. Il nuovo workflow servirà anche a verificare se il problema è transitorio.
+- **Limiti invariati:** revisione madrelingua PL/EN, revisione pedagogica indipendente, audit semantico completo, test fisico Galaxy Tab, PIN nativo/Keystore e APK release/AAB firmato restano da completare.
+
+---
+
 ## Ricontrollo pre-installazione — 11 dicembre 2026, 09:36 CET
 
 - Rivista la configurazione Capacitor e la procedura di staging: l'APK include i file web locali (HTML, CSS, banca, storie, service worker e icone). Il primo avvio dei contenuti inclusi non dovrebbe richiedere Internet; TTS può dipendere dalle voci installate o dalla rete.
