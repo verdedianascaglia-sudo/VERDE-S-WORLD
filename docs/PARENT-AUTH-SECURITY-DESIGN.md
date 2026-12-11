@@ -30,3 +30,8 @@ Per una protezione Android significativa, le operazioni riservate devono essere 
 ## Decisione per il ciclo corrente
 
 Non è stato introdotto un falso livello di sicurezza nel wrapper Capacitor generato dinamicamente. La struttura corrente genera il progetto Android da zero in CI; un'integrazione mantenibile richiede sorgenti/plugin nativi versionati e testabili, più la migrazione delle operazioni privilegiate fuori dal JavaScript. Finché questi criteri non sono implementati e verificati, l'area genitore resta a protezione limitata e la release resta bloccata per l'uso che richieda autenticazione forte.
+
+
+## Correzione difensiva del ripristino backup — 11 dicembre 2026
+
+Il ripristino ora conserva sempre il PIN già configurato sul dispositivo, ignorando qualsiasi campo `pin` eventualmente inserito in un JSON importato. Il PIN non è trasferibile tramite backup: un file di progressi non deve poter sostituire le credenziali locali. Lo smoke test è stato aggiornato per includere un backup ostile con un PIN differente e verificare che il PIN del dispositivo resti invariato. Questa misura evita la sovrascrittura tramite import, ma non trasforma il PIN client-side in autenticazione forte: rimangono i limiti descritti sopra.
