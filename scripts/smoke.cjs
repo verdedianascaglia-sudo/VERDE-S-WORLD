@@ -18,7 +18,7 @@ function element() {
   };
   const el = { children: [], style: {}, classList,
     appendChild(child){ this.children.push(child); return child; },
-    querySelectorAll(){ return this.children; }, setAttribute(name,value){ this[name]=String(value); }, getAttribute(name){ return this[name]??null; }, addEventListener(){}, textContent:'', innerHTML:'', value:'',
+    querySelectorAll(selector){ const found=[]; const visit=node=>{ for(const child of node.children||[]){ if(selector==='button'&&child.tagName==='BUTTON'||selector==='.option'&&String(child.className||'').split(/\\s+/).includes('option'))found.push(child); visit(child); } }; visit(this); return found; }, setAttribute(name,value){ this[name]=String(value); }, getAttribute(name){ return this[name]??null; }, addEventListener(){}, textContent:'', innerHTML:'', value:'',
     disabled:false, className:'' };
   return el;
 }
@@ -29,7 +29,7 @@ class FakeFileReader { readAsText(file) { this.result=file.content; if(this.onlo
 const document = {
   visibilityState:'visible', documentElement:{dataset:{}},
   getElementById(id){ if(!elements.has(id)) elements.set(id, element()); return elements.get(id); },
-  createElement(){ const el=element(); el.click=()=>{}; return el; }, addEventListener(){}, 
+  createElement(tagName='div'){ const el=element(); el.tagName=String(tagName).toUpperCase(); el.click=()=>{}; return el; }, addEventListener(){}, 
 };
 const context = {
   __getLastBlob(){return lastBlob;},
