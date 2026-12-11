@@ -88,3 +88,12 @@ Il runner emulatore ora usa configurazione headless esplicita (GPU software, nie
 - Scadenza prevista: 25 dicembre 2026.
 - Run: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48746761316
 - Build e upload completati; installazione/avvio emulatore ancora in corso. Il pacchetto è debug, non release firmata.
+
+
+## Aggiornamento collaudo Android — 11 dicembre 2026
+
+- Run GitHub Actions `48820251860`, commit `7c68f3188cb928d9aa10b2e572ad9c7e4ba35184`: build APK debug, upload artefatto, installazione nell'emulatore e avvio di `com.verdesworld.app/.MainActivity` tutti completati con successo.
+- Lo smoke test ha verificato che il processo dell'app era attivo e che MainActivity era in primo piano. Il precedente timeout di avvio è stato risolto correggendo il nome del componente Android e rendendo asincrona l'attesa.
+- Artefatto APK debug: `app-debug.apk`, ID artefatto `16542455716`, circa 4,7 MB. È un APK debug per collaudo, non una release firmata.
+- Il successivo run `48823122867` sta ricompilando il pacchetto con gli ultimi contenuti PL/EN e cache PWA v37; il suo test emulator deve ancora terminare.
+- L'utente riferisce che la PWA è stata provata sul Samsung Galaxy Tab e sembra funzionare. La verifica offline e backup/ripristino sul tablet fisico resta da completare.
