@@ -94,6 +94,8 @@ if (index.indexOf('const STATE_VERSION=2;') < 0 || index.indexOf('const STATE_VE
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
 if (!index.includes('function topicCategory(q)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
 if (!index.includes('function isPlayableQuestion(q)')) fail.push('playable-question-validator-missing');
+if (!index.includes('function goWorld(){renderLessons();screen("world")}')) fail.push('world-return-navigation-missing');
+if (!index.includes('function startErrorReview()') || !index.includes('function updateReviewErrors()')) fail.push('dedicated-mistake-review-missing');
 const playable = {};
 for (const area of areas) {
   const rows = bank[area] || [];
@@ -163,7 +165,7 @@ const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechSta
 if (!storySpeechBody.includes('La lettura vocale non è disponibile in questo browser.') || !storySpeechBody.includes('voice-unavailable')) fail.push('story-tts-fallback-missing');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v29")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v30")) fail.push('service-worker-cache-version-not-bumped');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
 
