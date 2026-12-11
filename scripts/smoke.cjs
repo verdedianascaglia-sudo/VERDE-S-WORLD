@@ -97,6 +97,12 @@ globalThis.__smokeResult={topics:Object.fromEntries(areas.map(a=>[a,TOPICS[a].le
 openStories();
 if(storyList.children.length!==STORIES.length) throw new Error('Story library did not render every story');
 if(STORIES.length<9||['it','pl','en'].some(lang=>STORIES.filter(story=>story.lang===lang).length<3)) throw new Error('The reading library must contain at least three stories in each language');
+for(const story of STORIES){
+  if(!Array.isArray(story.quiz)||story.quiz.length<3) throw new Error('Every story must provide at least three comprehension questions: '+story.id);
+  for(const [index,question] of story.quiz.entries()){
+    if(!question.q||!question.a||!question.ex||!Array.isArray(question.o)||question.o.length!==3||new Set(question.o.map(value=>String(value).normalize('NFKC').toLowerCase().trim())).size!==3||!question.o.includes(question.a)) throw new Error('Story comprehension question is incomplete or ambiguous: '+story.id+'/'+index);
+  }
+}
 const completedStories=[];
 for(const story of STORIES){
   openStory(story.id);
