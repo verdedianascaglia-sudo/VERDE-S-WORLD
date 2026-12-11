@@ -85,8 +85,10 @@ for (const [area, rows] of Object.entries(bank)) {
   }
 }
 
-const portraitBytes = fs.readFileSync(path.join(root, 'assets/verde-photo.webp'));
-if (portraitBytes.length < 6000 || portraitBytes.toString('ascii', 0, 4) !== 'RIFF' || portraitBytes.toString('ascii', 8, 12) !== 'WEBP' || portraitBytes.readUInt32LE(4) + 8 !== portraitBytes.length) fail.push('portrait-webp-missing-or-truncated');
+for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icons/icon-512.webp']) {
+  const imageBytes = fs.readFileSync(path.join(root, imagePath));
+  if (imageBytes.length < 6000 || imageBytes.toString('ascii', 0, 4) !== 'RIFF' || imageBytes.toString('ascii', 8, 12) !== 'WEBP' || imageBytes.readUInt32LE(4) + 8 !== imageBytes.length) fail.push('webp-missing-or-truncated:' + imagePath);
+}
 const index = read('index.html');
 if (index.indexOf('const STATE_VERSION=2;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
