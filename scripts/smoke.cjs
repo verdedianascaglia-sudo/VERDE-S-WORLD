@@ -45,6 +45,12 @@ for (const match of index.matchAll(/\bid=[\"']([^\"']+)[\"']/g)) context[match[1
 vm.createContext(context);
 vm.runInContext(read('bank.js')+'\n'+read('stories.js')+'\nglobalThis.STORIES=window.STORIES;\n'+scripts[0]+String.raw`
 const areas=['it','pl','en','brain'];
+const originalMastery=state.mastery;
+state.mastery={'it::Grammatica':{right:30,total:30}};
+if(recommendedTopicLevel('it','Grammatica')!==3) throw new Error('A mastered mission did not advance its own difficulty');
+const independentTopic=TOPICS.it.find(topic=>topic!=='Grammatica');
+if(!independentTopic||recommendedTopicLevel('it',independentTopic)!==1) throw new Error('Progress in one subject incorrectly raised difficulty in another');
+state.mastery=originalMastery;
 if(TOPICS.brain.length!==10) throw new Error('Logic missions must be grouped into ten clear categories');
 if(BANK.brain.some(q=>!TOPICS.brain.includes(topicCategory(q,'brain')))) throw new Error('A logic exercise is not assigned to a visible category');
 const legacyCategory={};
