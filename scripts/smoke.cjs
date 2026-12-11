@@ -108,7 +108,6 @@ for(let i=0;i<vocabularyIds.length;i++){
   nextQuestion();
 }
 if((state.sessions||0)!==sessionsBeforeVocabulary+1||qi!==questions.length||![UI.it.perfect,UI.it.completed].includes(resultTitle.textContent)) throw new Error('Italian vocabulary mission did not reach its completion state');
-globalThis.__smokeResult.italianVocabularyMission={questions:vocabularyIds.length,allAdvanced:true,completed:true};
 openWorld('pl');
 if(document.documentElement.lang!=='pl'||worldBack.textContent!=='← Wszystkie światy'||missionHeading.textContent!=='🗺️ Wybierz misję'||listenBtn.textContent!=='🔊 Słuchaj'||checkBtn.textContent!=='Sprawdź') throw new Error('Polish interface is not fully localized');
 openWorld('en');
