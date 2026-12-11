@@ -200,7 +200,7 @@ for (const s of stories) {
     if (!Array.isArray(q.o) || q.o.length !== 3 || new Set(q.o.map(normalize)).size !== 3) fail.push('story-quiz-options-invalid:' + s.id);
   }
 }
-if (stories.length < 9 || Object.values(storyLanguageCounts).some(n => n < 3)) fail.push('story-library-needs-three-stories-per-language');
+if (stories.length < 15 || Object.values(storyLanguageCounts).some(n => n < 5)) fail.push('story-library-needs-five-stories-per-language');
 for (const s of stories) {
   if (!s.id || storyIds.has(s.id) || !['it','pl','en'].includes(s.lang) || !s.title || !Array.isArray(s.paragraphs) || !s.paragraphs.length || !Array.isArray(s.quiz) || !s.quiz.length) fail.push('story-invalid:' + (s.id || 'unknown'));
   storyIds.add(s.id);
