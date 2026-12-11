@@ -1,3 +1,13 @@
+## Ultimo stato CI — 11 dicembre 2026, 09:41 CET
+
+- Gate editoriale/strutturale e smoke test sul commit corrente: PASS nei run 48756346896 e 48756355945.
+- La nuova build Android sul commit con TCG software abilitato è il run 48756318622; all'ultimo controllo lo step Gradle assembleDebug era in esecuzione. Artefatto non ancora disponibile.
+- Il precedente run 48754201480 è terminato con FAIL nell'emulatore, prima di installare l'app. I log hanno individuato la causa: l'emulatore QEMU si arrestava perché il runner Linux non disponeva di accelerazione hardware e la modalità TCG non era stata abilitata. La correzione è stata applicata, ma deve ancora essere confermata dal nuovo run.
+- Ultima banca: 1.600 esercizi; 10 sequenze diversificate con ID invariati. Coda semantica: 106 candidati in 8 famiglie, con conteggi per cluster riallineati al numero effettivo di righe.
+- Non installare il vecchio APK come versione aggiornata del lotto più recente; attendere il nuovo artefatto Android, quindi eseguire le prove fisiche sul tablet.
+
+---
+
 ## Diagnosi emulatore e correzione CI — 11 dicembre 2026
 
 - Analizzati i log del run Android 48754201480: il runner Linux disattivava l'accelerazione hardware e l'emulatore terminava con l'errore esplicito che la CPU software TCG non era abilitata. Per questo ADB non vedeva mai emulator-5554; non era un crash dell'app.
