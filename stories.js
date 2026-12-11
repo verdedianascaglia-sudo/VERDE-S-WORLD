@@ -98,4 +98,53 @@ window.STORIES = [
       { q: 'How many colours do they count in the rainbow?', a: 'Seven', o: ['Seven', 'Five', 'Ten'], ex: 'They count seven colours together!' }
     ]
   }
+  ,
+  {
+    id: 'st_it_3',
+    lang: 'it',
+    badge: '🇮🇹 Italiano · Livello 3',
+    title: 'Il sentiero delle lucciole',
+    icon: '✨',
+    paragraphs: [
+      'Una sera d’estate, Nora vide una piccola luce tremare tra i cespugli. Era una lucciola che aveva perso il gruppo e non riusciva a ritrovare il prato.',
+      'Nora spense la torcia e rimase in silenzio. Dopo qualche istante, altre lucine si accesero vicino al vecchio salice: le lucciole stavano cercando la loro amica.',
+      'La piccola lucciola volò verso di loro. Nora sorrise e tornò a casa piano piano, facendo attenzione a non disturbare gli animali della notte.'
+    ],
+    quiz: [
+      { q: 'Perché la lucciola era sola?', a: 'Aveva perso il gruppo', o: ['Aveva perso il gruppo', 'Non voleva volare', 'Cercava una torcia'], ex: 'La prima parte racconta che la lucciola aveva perso il gruppo e non trovava il prato.' },
+      { q: 'Che cosa fece Nora per aiutare?', a: 'Spense la torcia e rimase in silenzio', o: ['Accese tutte le luci', 'Spense la torcia e rimase in silenzio', 'Chiamò forte gli animali'], ex: 'Nora spense la torcia e aspettò in silenzio: così vide le altre lucciole.' }
+    ]
+  },
+  {
+    id: 'st_pl_3',
+    lang: 'pl',
+    badge: '🇵🇱 Polski · Poziom 3',
+    title: 'Trzy skarby leśnej polany',
+    icon: '🍃',
+    paragraphs: [
+      'W sobotni poranek Lena i Kuba wybrali się z dziadkiem na spacer do lasu. Dziadek poprosił ich, aby znaleźli trzy skarby natury: coś miękkiego, coś pachnącego i coś, co ma ciekawy kształt.',
+      'Lena znalazła miękki mech, a Kuba zauważył pachnącą sosnową szyszkę. Oboje długo szukali trzeciego skarbu, aż pod starym dębem zobaczyli liść przypominający małą gwiazdę.',
+      'Dziadek pochwalił dzieci. Wyjaśnił, że skarby natury najlepiej podziwiać i zostawiać na swoim miejscu, aby mogły cieszyć także innych.'
+    ],
+    quiz: [
+      { q: 'Jakich skarbów szukały dzieci?', a: 'Miękkiego, pachnącego i o ciekawym kształcie', o: ['Złota, srebra i diamentów', 'Miękkiego, pachnącego i o ciekawym kształcie', 'Trzech kolorowych kamieni'], ex: 'Dziadek poprosił o coś miękkiego, coś pachnącego i coś o ciekawym kształcie.' },
+      { q: 'Co przypominał trzeci skarb?', a: 'Małą gwiazdę', o: ['Małą gwiazdę', 'Duże serce', 'Okrągłe słońce'], ex: 'Liść pod starym dębem przypominał małą gwiazdę.' }
+    ]
+  },
+  {
+    id: 'st_en_3',
+    lang: 'en',
+    badge: '🇬🇧 English · Level 3',
+    title: 'The Little Robot’s Big Garden',
+    icon: '🤖',
+    paragraphs: [
+      'Ben found a small robot in his grandad’s shed. Its name was Dot, and it could help in the garden. Dot had one important rule: plants need time, water, and sunlight to grow.',
+      'Together, Ben and Dot planted three rows of seeds. Ben watered the soil gently, while Dot made little labels so they would remember what they had planted.',
+      'Every day they checked the garden, but they did not pull up the seeds to see if they were growing. After many sunny days, green shoots appeared. Ben learned that good things often need patience.'
+    ],
+    quiz: [
+      { q: 'What was Dot’s important rule?', a: 'Plants need time, water, and sunlight', o: ['Plants need sweets and music', 'Plants need time, water, and sunlight', 'Plants grow best in the dark'], ex: 'Dot explained that plants need time, water, and sunlight to grow.' },
+      { q: 'Why did Ben and Dot leave the seeds in the soil?', a: 'Because plants need time to grow', o: ['Because they forgot the seeds', 'Because plants need time to grow', 'Because the garden was closed'], ex: 'They did not pull up the seeds; they waited patiently for the green shoots.' }
+    ]
+  }
 ];
