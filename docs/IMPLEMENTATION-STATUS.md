@@ -1,3 +1,15 @@
+## Stato aggiornato del ciclo — 11 dicembre 2026, 10:28 CET
+
+- **Contenuti:** altri 10 esercizi sono stati riscritti negli ultimi due lotti, mantenendo gli ID `brain-0233`, `brain-0235`, `brain-0237`, `brain-0239`, `brain-0241`, `brain-0206`, `brain-0208`, `brain-0210`, `brain-0212`, `brain-0214`. Sono state alternate divisione, moltiplicazione, distribuzione su scaffali/tavoli, misure e problemi a gruppi; soluzioni, distrattori e spiegazioni sono stati controllati.
+- **Coda semantica:** CSV corrente = **116 candidati in 8 famiglie**. Sono pattern da sottoporre a revisione, non duplicati accertati. ID e progressi sono preservati.
+- **Quality gate:** i run `48754010794` e `48754003397` sul commit `4591714dd56445cf2e19abcf77fccc02c150f167` sono PASS. La nuova verifica dopo i due lotti è in esecuzione (run `48754201499`, `48754206723`, `48754213756`).
+- **Android:** il run `48748247658` ha compilato e caricato APK (4.331.797 byte), ma l'emulatore non è mai apparso in ADB (`emulator-5554` non trovato; timeout di boot). Ho esteso il tempo di avvio a 600 secondi e il timeout dello step a 20 minuti. È in corso una build con questa modifica (`48754079931`) e una nuova build che include anche gli ultimi contenuti (`48754201480`).
+- **Installazione:** nessuna prova fisica su Galaxy Tab è stata eseguita da qui. L'APK debug è installabile per sideload solo dopo aver scaricato l'artefatto del run più recente e verificato che sia stato caricato; non è una release firmata.
+- **Autenticazione parentale:** PIN ancora gestito in JavaScript/localStorage; Android Keystore/BiometricPrompt non è implementato. Non usare il PIN client-side per proteggere dati sensibili.
+- **Fotografia:** l'utente ha confermato che la fotografia non costituisce un problema e che non richiede ulteriori interventi. Non è più considerata un blocco del ciclo o della prova sul tablet.
+
+---
+
 ## Diversificazione aggiuntiva — 11 dicembre 2026
 
 - Riscritti altri cinque esercizi della famiglia dei gruppi uguali, mantenendo gli ID `brain-0223`, `brain-0225`, `brain-0227`, `brain-0229` e `brain-0231`. Le nuove richieste coprono divisione equa, ripartizione, numero di gruppi, confronto tra prodotti commutati e ragionamento su righe coperte.
