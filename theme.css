@@ -103,3 +103,10 @@ button{transition:filter .15s ease,transform .15s ease}button:active{transform:t
 button,.secondary,.primary,.option{min-height:48px}
 @media(min-width:700px) and (max-width:1100px){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.world{min-height:205px}}
 @media(max-width:560px){.world{min-height:178px}.world:after{width:48px;height:48px;right:10px;bottom:10px}}
+
+
+/* Readability finish for tablet and small landscape screens. */
+.section-title h2,.hero h2,.world strong{ text-wrap:balance }
+.world:focus-visible,.option:focus-visible,.primary:focus-visible,.secondary:focus-visible{outline:4px solid #b77c1d;outline-offset:3px}
+#connectionStatus{padding:5px 9px;border-radius:99px;background:#244b3b66}
+@media(orientation:landscape) and (max-height:600px){header{padding-bottom:14px}.hero{min-height:130px}.hero img{width:96px;height:96px}.world{min-height:160px}}
