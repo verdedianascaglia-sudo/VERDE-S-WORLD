@@ -46,7 +46,7 @@ Registrare PASS/FAIL/BLOCKED, data, modello, versione Android, identificativo de
 - Artefatto: `verdes-world-android-debug`, 4.332.521 byte; caricato 11 dicembre 2026, scadenza 25 dicembre 2026. APK build include gli ultimi aggiornamenti della banca esercizi presenti al commit indicato.
 - Gradle `assembleDebug`: PASS.
 - Upload APK: PASS.
-- Installazione/avvio emulatore: IN CORSO all'ultimo controllo; non dichiarare PASS finché il job non termina.
+- Installazione ADB: `Success`; comando di avvio eseguito. Test complessivo emulatore: FAIL, con ANR di servizi Android di sistema e un controllo shell difettoso nello script CI. Corretto lo script nel commit successivo; attendere il nuovo run per un risultato valido.
 - Installazione fisica su Samsung Galaxy Tab: non ancora eseguita.
 - APK release/AAB firmato: non disponibile.
 - Android Keystore/BiometricPrompt: non implementato; il PIN JavaScript resta un blocco locale dell'interfaccia, non autenticazione forte.
