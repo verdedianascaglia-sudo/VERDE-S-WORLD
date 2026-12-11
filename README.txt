@@ -1,3 +1,17 @@
+VERDE'S WORLD — DOWNLOAD SU GALAXY TAB
+
+Per installare l'app direttamente dal tablet:
+1. Apri https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/workflows/android-debug.yml
+2. Accedi a GitHub.
+3. Apri il run Android più recente con esito verde Success.
+4. In fondo alla pagina, in Artifacts, tocca app-debug.apk. Il file viene scaricato direttamente, senza ZIP.
+5. Apri Archivio / My Files > Download > app-debug.apk e installa. Se richiesto, autorizza l'installazione da Chrome o My Files.
+6. Prima di aggiornare una versione già installata, esporta un backup dei progressi.
+
+La build disponibile in Actions è una versione DEBUG per collaudo, non una release firmata per distribuzione. La guida completa è docs/INSTALL-GALAXY-TAB.md.
+
+---
+
 VERDE'S WORLD — STATO ATTUALE (11 DICEMBRE 2026)
 
 - Database: 1.600 esercizi (400 per area). Ultimo lotto: 16 quesiti logici/aritmetici sostituiti con attività semanticamente più varie; restano 146 candidati di template nell'area logica, da valutare manualmente. Coda: docs/SEMANTIC-REVIEW-QUEUE.csv.
