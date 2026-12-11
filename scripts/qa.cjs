@@ -178,7 +178,7 @@ if (!index.includes('formatVersion:1')) fail.push('versioned-backup-export-missi
 const storySpeechStart = index.indexOf('function speakStory()');
 const storySpeechEnd = index.indexOf('function startStoryQuiz()', storySpeechStart);
 const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechStart ? index.slice(storySpeechStart, storySpeechEnd) : '';
-if (!storySpeechBody.includes('La lettura vocale non è disponibile in questo browser.') || !storySpeechBody.includes('voice-unavailable')) fail.push('story-tts-fallback-missing');
+if (!storySpeechBody.includes('alert(l.speechUnavailable)') || !storySpeechBody.includes('voice-unavailable') || !storySpeechBody.includes('alert(l.voiceUnavailable)')) fail.push('story-tts-fallback-missing');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
 if (!sw.includes("verdes-world-shell-v41")) fail.push('service-worker-cache-version-not-bumped');
