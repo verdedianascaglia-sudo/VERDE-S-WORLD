@@ -22,12 +22,12 @@ VERDE'S WORLD — STATO ATTUALE (11 DICEMBRE 2026)
 - Privacy Git: branch ricostruito senza cronologia raster raggiungibile dai riferimenti correnti; vecchi blob ancora recuperabili tramite SHA. Repository pubblico: richiedere purga a GitHub Support e renderlo temporaneamente privato prima di ulteriore diffusione. Vedere docs/FORENSIC-HISTORY-REWRITE-2026-12-11.md.
 - Android: wrapper Capacitor 9 e workflow per APK debug. Compilazione APK e test emulatore sono ancora in verifica; non dichiarare il test Android superato finché il workflow più recente non termina. APK debug non è una release firmata né un AAB. Vedere docs/ANDROID-BUILD.md.
 - Autenticazione: PIN PWA non è autenticazione forte. Vedere docs/LOCAL-PARENT-AUTH-ARCHITECTURE.md.
-- PR #1: aperta e draft, non unita. GitHub Pages è pubblicato; la versione web è accessibile all'indirizzo indicato sopra.
+- PR #1: unita a main l'11 dicembre 2026. GitHub Pages è pubblicato; la versione web è accessibile all'indirizzo indicato sopra.
 
 AGGIORNAMENTO — SNAPSHOT AUDIT BANCA
 - 1.600 esercizi: 400 per area, 1.600 ID univoci, zero domande testualmente duplicate e zero spiegazioni identiche.
 - Livelli L1/L2/L3: IT 173/199/28; PL 226/154/20; EN 227/153/20; logica 149/218/33.
-- 42 gruppi di template/risposta restano candidati di revisione nell'area logica (102 record); non sono duplicati confermati.
+- 8 famiglie di template restano candidate di revisione nell'area logica (96 record); non sono duplicati confermati.
 - CI run `48735717508`: 2/2 job superati.
 
 AGGIORNAMENTO — MAPPATURA STABILE DELLE MISSIONI LOGICA
@@ -449,3 +449,10 @@ Sostituiti altri tre quesiti troppo simili: `it-0323` (aggettivo su strada larga
 ## Rettifica del conteggio delle spiegazioni
 
 Il conteggio aggiornato include anche cinque correzioni aggiuntive individuate dal controllo incrociato: `it-0281`, `it-0309`, `brain-0346`, `brain-0353` e `brain-0357`. Totale aggiornato: 317 operazioni di revisione delle spiegazioni (non 317 ID unici), 13 correzioni finali di spiegazioni disallineate e 52 quesiti differenziati/corretti.
+
+
+AGGIORNAMENTO — DIVERSIFICAZIONE LOGICA E RISCONTRO SUL TABLET (11 DICEMBRE 2026)
+- Sostituiti 10 esercizi della serie ripetitiva di progressioni numeriche con attività di scienze, sicurezza stradale, classificazione, ciclo vitale, frazioni, risparmio idrico, dati e misure.
+- Banca invariata a 1.600 esercizi; candidati euristici di ripetizione nell'area logica ridotti da 106 a 96, senza considerarli duplicati confermati.
+- L'utente ha provato la PWA sul Samsung Galaxy Tab e riferisce che sembra funzionare. Il collaudo pratico è quindi iniziato; offline, backup e ripristino sul tablet devono ancora essere confermati.
+- Run Android 48820251860: build APK e upload dell'artefatto completati; installazione e avvio nell'emulatore ancora in corso all'ultima verifica. Nessun PASS emulatore attribuito.
