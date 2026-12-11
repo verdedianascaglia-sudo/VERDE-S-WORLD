@@ -53,3 +53,9 @@ La correzione di import che conserva il PIN locale è inclusa e il test relativo
 ## Stabilizzazione build Android
 
 Una build precedente è fallita per risposte HTTP 429 (rate limit) da Maven Central, non per un errore di compilazione del codice dell'app. Il workflow è stato aggiornato con cache delle dipendenze Gradle e tre tentativi con attesa progressiva per gli errori transitori. Il nuovo run `48746170940` è ancora in fase di configurazione Android SDK; il test emulatore non ha ancora un esito. Un run precedente aveva compilato l'APK ma il test emulator non era terminato: non lo considero PASS.
+
+
+## Stato aggiornato dopo il lotto di problemi a gruppi uguali
+
+- La coda semantica è stata ulteriormente ridotta a **131 record in 8 famiglie** dopo cinque riscritture contestuali; il gate CI sul commit `1283240bd0349bc72fc0efd130643da5c8734eda` ha confermato zero ID mancanti/obsoleti e tutti i controlli di contenuto superati.
+- Il nuovo run Android `48746360966` include il workflow con cache Gradle e retry; alla verifica la build APK era ancora in corso, quindi non esiste ancora un esito emulator da attribuire.
