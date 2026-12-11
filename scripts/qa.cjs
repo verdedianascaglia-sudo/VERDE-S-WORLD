@@ -140,8 +140,8 @@ let manifest;
 try { manifest = JSON.parse(read('manifest.webmanifest')); }
 catch (e) { fail.push('manifest-json'); console.error(e.message); }
 if (manifest?.icons) for (const icon of manifest.icons) if (!fs.existsSync(path.join(root, icon.src))) fail.push('manifest-icon:' + icon.src);
-const manifestSizes = new Set((manifest?.icons || []).flatMap(icon => String(icon.sizes || '').split(/\s+/)));
-if (!manifestSizes.has('256x256') || (manifest?.icons || []).length < 2) fail.push('manifest-install-icons-missing-or-invalid-sizes');
+const manifestIconSizes = new Map((manifest?.icons || []).map(icon => [icon.src, String(icon.sizes || '')]));
+if (manifestIconSizes.get('icons/icon-192.webp') !== '192x192' || manifestIconSizes.get('icons/icon-512.webp') !== '512x512' || (manifest?.icons || []).length < 2) fail.push('manifest-install-icons-missing-or-invalid-sizes');
 const deployWorkflow = read('.github/workflows/deploy-pages.yml');
 if (!deployWorkflow.includes("github.ref == 'refs/heads/main'") || !deployWorkflow.includes("inputs.confirm_public_site == 'yes'") || !deployWorkflow.includes('workflow_dispatch:')) fail.push('public-pages-deploy-guard-missing');
 if (!deployWorkflow.includes('actions/checkout@v5') || !deployWorkflow.includes('actions/setup-node@v5') || !deployWorkflow.includes('node-version: 24')) fail.push('pages-workflow-runtime-outdated');
