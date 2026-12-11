@@ -15,6 +15,7 @@ on:
       - 'package.json'
       - 'capacitor.config.json'
       - 'scripts/build-android-web.cjs'
+      - 'scripts/ensure-android-launcher.cjs'
       - '.github/workflows/android-debug.yml'
 permissions:
   contents: read
