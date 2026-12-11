@@ -105,7 +105,7 @@ if(!reviewChoice)throw new Error('Correct choice missing in mistake review');
 reviewChoice.onclick();checkAnswer();nextQuestion();
 if((state.errors['it::'+reviewQuestion.topic]||[]).includes(reviewQuestion.id))throw new Error('A corrected mistake was not removed from the review queue');
 goWorld();
-if(!world.classList?.contains?.('hidden') && false)throw new Error('unreachable');
+if(document.getElementById('world').classList.contains('hidden'))throw new Error('Returning from a completed review did not reopen the world screen');
 if(!reviewErrorsBtn.disabled)throw new Error('The mistake-review button remained active after correcting the only pending error');
 globalThis.__smokeResult.mistakeReview={loaded:true,clearedAfterCorrectAnswer:true,worldReturn:true};
 openStories();
