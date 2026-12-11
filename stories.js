@@ -94,7 +94,7 @@ window.STORIES = [
     title: 'A Rainy Day in the Treehouse',
     icon: '🏡',
     paragraphs: [
-      'Today it is raining outside, so Maya and her brother Leo are in their wooden treehouse. They have warm blankets, crayons, and a plate of cookies.',
+      'It is raining outside today, so Maya and her brother Leo are in their wooden treehouse. They have warm blankets, crayons, and a plate of cookies.',
       'Maya draws a purple elephant with big ears, while Leo builds a tall castle with wooden blocks.',
       'Suddenly the rain stops and a huge rainbow appears in the sky. They count seven colours together!'
     ],
@@ -134,7 +134,7 @@ window.STORIES = [
       'Dziadek pochwalił dzieci. Wyjaśnił, że skarby natury najlepiej podziwiać i zostawiać na swoim miejscu, aby mogły cieszyć także innych.'
     ],
     quiz: [
-      { q: 'Jakich skarbów szukały dzieci?', a: 'Miękkiego, pachnącego i o ciekawym kształcie', o: ['Złota, srebra i diamentów', 'Miękkiego, pachnącego i o ciekawym kształcie', 'Trzech kolorowych kamieni'], ex: 'Dziadek poprosił o coś miękkiego, coś pachnącego i coś o ciekawym kształcie.' },
+      { q: 'Jakich skarbów szukały dzieci?', a: 'Czegoś miękkiego, czegoś pachnącego i czegoś o ciekawym kształcie', o: ['Złota, srebra i diamentów', 'Czegoś miękkiego, czegoś pachnącego i czegoś o ciekawym kształcie', 'Trzech kolorowych kamieni'], ex: 'Dziadek poprosił o coś miękkiego, coś pachnącego i coś o ciekawym kształcie.' },
       { q: 'Co przypominał trzeci skarb?', a: 'Małą gwiazdę', o: ['Małą gwiazdę', 'Duże serce', 'Okrągłe słońce'], ex: 'Liść pod starym dębem przypominał małą gwiazdę.' },
       { q: 'Dlaczego dzieci zostawiły skarby w lesie?', a: 'Aby inni też mogli je podziwiać', o: ['Aby inni też mogli je podziwiać', 'Bo nie miały plecaków', 'Bo zaczął padać śnieg'], ex: 'Dziadek wyjaśnił, że skarby natury należy zostawiać na miejscu, aby cieszyły także innych.' }
     ]
@@ -201,7 +201,7 @@ window.STORIES = [
     paragraphs: [
       'Ella found a curious kite in her aunt’s workshop. It had tiny wooden gears on its tail and a small paper note that said, “A kite needs a steady breeze, not a storm.”',
       'Ella took it to the hill with her cousin Sam. They watched the trees first. The leaves moved gently, so Ella held the string while Sam ran a few steps. The kite rose, dipped once, and then floated above the meadow.',
-      'A gust pulled the kite towards an old fence. Ella did not yank the string. She walked slowly to the side, waited for the breeze to change, and guided the kite back into the open sky. Sam smiled: patience had worked better than pulling hard.'
+      'A gust pulled the kite towards an old fence. Ella did not yank the string. She stepped to one side, waited for the breeze to change, and guided the kite back into the open sky. Sam smiled: patience had worked better than pulling hard.'
     ],
     quiz: [
       { q: 'What was special about the kite’s tail?', a: 'It had tiny wooden gears', o: ['It had tiny wooden gears', 'It had silver bells', 'It was made of feathers'], ex: 'Ella found tiny wooden gears on the kite’s tail.' },
