@@ -1,8 +1,8 @@
 const CACHE_PREFIX = 'verdes-world-shell-';
-const CACHE_NAME = 'verdes-world-shell-v7';
+const CACHE_NAME = 'verdes-world-shell-v8';
 const APP_SHELL = [
   './','./index.html','./theme.css','./bank.js','./stories.js',
-  './manifest.webmanifest','./assets/verde-avatar.svg','./icons/icon.svg'
+  './manifest.webmanifest','./assets/verde-photo.webp','./icons/icon-192.webp','./icons/icon-512.webp'
 ];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE_NAME);
