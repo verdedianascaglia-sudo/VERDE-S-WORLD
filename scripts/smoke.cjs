@@ -68,7 +68,10 @@ for(const area of areas){
     if(questions.some(q=>Number(q.level||1)>lessonLevel)) throw new Error('Lesson level does not match selected questions for '+area+'/'+topic);
   }
 }
+openWorld('pl');
+if(document.documentElement.lang!=='pl'||worldBack.textContent!=='← Wszystkie światy'||missionHeading.textContent!=='🗺️ Wybierz misję'||listenBtn.textContent!=='🔊 Słuchaj'||checkBtn.textContent!=='Sprawdź') throw new Error('Polish interface is not fully localized');
 openWorld('en');
+if(document.documentElement.lang!=='en'||worldBack.textContent!=='← All worlds'||missionHeading.textContent!=='🗺️ Choose a mission'||listenBtn.textContent!=='🔊 Listen'||checkBtn.textContent!=='Check') throw new Error('English interface is not fully localized');
 const playableTopic=TOPICS.en.find(topic=>BANK.en.some(q=>q.topic===topic&&isPlayableQuestion(q)));
 startLesson(playableTopic);
 if(!questions.length) throw new Error('Lesson did not load a question');
