@@ -217,10 +217,10 @@ for (const [id, phrase] of Object.entries(logicEditorialExpected)) {
   if (!q || !q.q.toLocaleLowerCase().includes(phrase.toLocaleLowerCase()) || !q.opts?.includes(q.a)) fail.push('logic-editorial-regression:' + id);
 }
 const polishSpellingSpecific = {
-  'pl-0003': 'Którą samogłoskę zapisujemy po literze',
-  'pl-0004': 'Którą literę zapisujemy po literze',
+  'pl-0003': 'Jaką samogłoskę zapisujemy po',
+  'pl-0004': 'Jaką literę zapisujemy po',
   'pl-0016': 'Którą samogłoskę nosową zawiera',
-  'pl-0018': 'Który znak zapisujemy po literze'
+  'pl-0018': 'Jaką literę zapisujemy po'
 };
 for (const id of [...Array.from({ length: 13 }, (_, i) => 'pl-' + String(i + 1).padStart(4, '0')), 'pl-0016', 'pl-0017', 'pl-0018', 'pl-0019', 'pl-0020']) {
   const q = (bank.pl || []).find(item => item.id === id);
@@ -228,7 +228,17 @@ for (const id of [...Array.from({ length: 13 }, (_, i) => 'pl-' + String(i + 1).
   if (!q || (expected ? !q.q.startsWith(expected) : !q.q.startsWith('Jak zapisujemy wyraz '))) fail.push('polish-spelling-prompt-regression:' + id);
 }
 if (!(bank.en || []).find(q => q.id === 'en-0004')?.q.includes('Which colour do grass and most leaves')) fail.push('english-colour-question-regression');
-if (!(bank.en || []).find(q => q.id === 'en-0016')?.q.includes('A girl is her parents')) fail.push('english-family-question-regression');
+const englishEditorialExpected = {
+  'en-0001': 'Which fruit is round and can be red, green or yellow?',
+  'en-0005': 'Which drink does our body need every day?',
+  'en-0009': 'Which adjective describes something that looks very pretty?',
+  'en-0016': 'Complete the sentence: A girl is her parents’ ___.',
+  'en-0019': 'Which word means something happens every time?'
+};
+for (const [id, expected] of Object.entries(englishEditorialExpected)) {
+  const q = (bank.en || []).find(item => item.id === id);
+  if (!q || q.q !== expected || !q.opts?.includes(q.a)) fail.push('english-editorial-regression:' + id);
+}
 const polishBellStory = stories.find(s => s.id === 'st_pl_4');
 if (!polishBellStory?.paragraphs?.some(p => p.includes('Wstążka od dzwonka zaplątała się w gałązki')) || !polishBellStory?.quiz?.[2]?.a.includes('Wstążka od dzwonka')) fail.push('polish-bell-story-continuity-regression');
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
