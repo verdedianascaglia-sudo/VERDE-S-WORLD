@@ -44,5 +44,5 @@ Se un problema compare, annotare modello del tablet, versione Android, fase e me
 
 - APK debug: solo per test, non per distribuzione pubblica.
 - Nessun APK release firmato o AAB è attualmente disponibile.
-- La build Gradle e il caricamento dell'APK del run `48756318622` sono PASS; il test di installazione/avvio nell'emulatore è ancora in corso all'ultimo controllo. Il collaudo fisico sul Galaxy Tab è da eseguire.
+- La build Gradle e il caricamento dell'APK del run `48756318622` sono PASS; il test automatico nell'emulatore è terminato con FAIL: `adb install` ha restituito `Success` e il comando di avvio è stato eseguito, ma l'emulatore CI ha mostrato ANR dei servizi Android di sistema e il controllo del processo si è interrotto per un errore di shell nello script. Non è quindi una prova valida di avvio stabile dell'app. Il collaudo fisico sul Galaxy Tab è da eseguire.
 - La protezione nativa avanzata dell'Area genitore è esplicitamente rinviata e non è un blocco per questa prova: il genitore controllerà direttamente i progressi insieme a Verde. Il PIN attuale resta un semplice blocco locale dell'interfaccia.
