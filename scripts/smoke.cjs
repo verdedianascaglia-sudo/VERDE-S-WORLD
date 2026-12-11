@@ -18,8 +18,10 @@ function element() {
   };
   const el = { children: [], style: {}, classList,
     appendChild(child){ this.children.push(child); return child; },
-    querySelectorAll(selector){ const found=[]; const visit=node=>{ for(const child of node.children||[]){ if(selector==='button'&&child.tagName==='BUTTON'||selector==='.option'&&String(child.className||'').split(/\\s+/).includes('option'))found.push(child); visit(child); } }; visit(this); return found; }, setAttribute(name,value){ this[name]=String(value); }, getAttribute(name){ return this[name]??null; }, addEventListener(){}, textContent:'', innerHTML:'', value:'',
+    querySelectorAll(selector){ const found=[]; const visit=node=>{ for(const child of node.children||[]){ if(selector==='button'&&child.tagName==='BUTTON'||selector==='.option'&&String(child.className||'').split(/\s+/).includes('option'))found.push(child); visit(child); } }; visit(this); return found; }, setAttribute(name,value){ this[name]=String(value); }, getAttribute(name){ return this[name]??null; }, addEventListener(){}, textContent:'', innerHTML:'', value:'',
     disabled:false, className:'' };
+  let html='';
+  Object.defineProperty(el,'innerHTML',{get(){return html;},set(value){html=String(value);this.children=[];}});
   return el;
 }
 const local = new Map();
