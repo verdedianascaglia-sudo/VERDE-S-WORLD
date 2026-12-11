@@ -110,6 +110,24 @@ for(let i=0;i<vocabularyIds.length;i++){
   nextQuestion();
 }
 if((state.sessions||0)!==sessionsBeforeVocabulary+1||qi!==questions.length||![UI.it.perfect,UI.it.completed].includes(resultTitle.textContent)) throw new Error('Italian vocabulary mission did not reach its completion state');
+// Full-session regression across the other learning worlds: each mission must finish exactly once.
+for (const area of ['pl','en','brain']) {
+  state.errors={};state.recent={};
+  openWorld(area);
+  const topic=TOPICS[area].find(name=>BANK[area].some(q=>topicCategory(q,area)===name&&isPlayableQuestion(q)));
+  if(!topic) throw new Error('No playable full-session regression topic for '+area);
+  startLesson(topic);
+  const ids=questions.map(q=>q.id);
+  const before=state.sessions||0;
+  if(!ids.length||new Set(ids).size!==ids.length) throw new Error('Mission starts with repeated or empty questions in '+area);
+  for(let i=0;i<ids.length;i++){
+    if(qi!==i||questions[qi].id!==ids[i]) throw new Error('Mission stalled or skipped a question in '+area+'/'+topic+'/'+i);
+    const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
+    if(!correctButton) throw new Error('Correct answer missing in '+area+'/'+topic+'/'+i);
+    correctButton.onclick();checkAnswer();nextQuestion();
+  }
+  if((state.sessions||0)!==before+1||qi!==questions.length||![UI[area].perfect,UI[area].completed].includes(resultTitle.textContent)) throw new Error('Mission did not reach its completion state in '+area+'/'+topic);
+}
 openWorld('pl');
 if(document.documentElement.lang!=='pl'||worldBack.textContent!=='← Wszystkie światy'||missionHeading.textContent!=='🗺️ Wybierz misję'||listenBtn.textContent!=='🔊 Słuchaj'||checkBtn.textContent!=='Sprawdź') throw new Error('Polish interface is not fully localized');
 openWorld('en');
