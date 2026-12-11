@@ -149,7 +149,7 @@ if(exported.app!=='VERDES-WORLD'||exported.formatVersion!==1||!exported.data) th
 if(Object.prototype.hasOwnProperty.call(exported.data,'pin')) throw new Error('Backup export must not contain the local parent PIN');
 const validBackup={app:'VERDES-WORLD',formatVersion:1,exportedAt:new Date().toISOString(),data:{stars:42,sessions:5,mastery:{'en::Grammar':{right:4,total:5}},errors:{'en::Grammar':['en-0001']},readStories:['story-1'],pin:'4321'}};
 importData({target:{files:[{size:JSON.stringify(validBackup).length,content:JSON.stringify(validBackup)}],value:'selected'}});
-if(state.stars!==42||state.sessions!==5||state.mastery['en::Grammar'].right!==4||state.pin!=='4321') throw new Error('Valid backup did not restore expected progress');
+if(state.stars!==42||state.sessions!==5||state.mastery['en::Grammar'].right!==4||state.pin!=='2468') throw new Error('Valid backup did not restore progress while preserving the device-local parent PIN');
 const backupWithoutPin={app:'VERDES-WORLD',formatVersion:1,exportedAt:new Date().toISOString(),data:{stars:43,sessions:6,mastery:{'en::Grammar':{right:5,total:6}},errors:{},readStories:[]}};
 importData({target:{files:[{size:JSON.stringify(backupWithoutPin).length,content:JSON.stringify(backupWithoutPin)}],value:'selected'}});
 if(state.stars!==43||state.sessions!==6||state.pin!=='4321') throw new Error('PIN was not preserved when importing a backup without a PIN');
