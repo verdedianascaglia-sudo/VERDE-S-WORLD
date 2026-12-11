@@ -4,12 +4,12 @@ Questa procedura installa il pacchetto **APK debug** prodotto da GitHub Actions.
 
 ## Scaricare il pacchetto
 
-1. Aprire il run Android: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48754201480
+1. Aprire il run Android: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48756318622
 2. Nella sezione **Artifacts**, scaricare `verdes-world-android-debug` (file ZIP).
 3. Estrarre lo ZIP: il file da installare è `app-debug.apk`.
-4. Verificare che il run sia quello previsto: commit `d200f12f913ceadd41211134e1e2d730cdd8d0e2`. Non usare un APK di un run precedente.
+4. Verificare che il run sia quello previsto: commit `d4ad54af40c622f530ae540c0cc2899a03009f2b`. Non usare un APK di un run precedente.
 
-L'artefatto è disponibile fino al 25 dicembre 2026.
+L'artefatto del run `48756318622` è stato caricato il 11 dicembre 2026 ed è disponibile fino al 25 dicembre 2026 (4.332.521 byte).
 
 ## Prima di installare o aggiornare
 
@@ -44,5 +44,5 @@ Se un problema compare, annotare modello del tablet, versione Android, fase e me
 
 - APK debug: solo per test, non per distribuzione pubblica.
 - Nessun APK release firmato o AAB è attualmente disponibile.
-- Il test dell'emulatore CI è ancora in attesa di esito; il collaudo fisico sul Galaxy Tab è da eseguire.
+- La build Gradle e il caricamento dell'APK del run `48756318622` sono PASS; il test di installazione/avvio nell'emulatore è ancora in corso all'ultimo controllo. Il collaudo fisico sul Galaxy Tab è da eseguire.
 - Il PIN dell'Area genitore è un blocco locale dell'interfaccia, non una protezione forte.
