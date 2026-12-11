@@ -15,6 +15,17 @@ Link diretto alla pagina dei run Android: https://github.com/verdedianascaglia-s
 
 Per scaricare l'artefatto è necessario essere autenticati su GitHub e avere accesso in lettura al repository. GitHub richiede l'accesso per i download degli artefatti Actions.
 
+## Se il tablet blocca l'installazione con il controllo parentale
+
+Un APK debug scaricato da GitHub è un'app installata da una fonte esterna, non da Google Play. Se Family Link, Samsung Kids o un'altra gestione familiare blocca l'installazione, non tentare di aggirare il blocco né disattivare le protezioni.
+
+- Chiedere al genitore/amministratore del gruppo familiare di verificare la richiesta e autorizzare l'installazione, se le impostazioni lo consentono.
+- Se il criterio familiare vieta le app da fonti esterne, l'APK GitHub non è il canale adatto: serve una distribuzione approvata tramite Google Play (test interno/chiuso o release), con pacchetto firmato stabilmente e account Play Console del proprietario.
+- Una firma release, da sola, non annulla un divieto imposto da Family Link o da un criterio del dispositivo.
+- In alternativa, una versione web/PWA pubblicata su HTTPS può essere aggiunta alla schermata Home da Chrome, ma va prima pubblicata su un hosting HTTPS e verificata sul tablet.
+
+Non confermare un'installazione se il messaggio di sicurezza non è stato compreso: annotare il testo esatto e farlo verificare al genitore.
+
 ## Installare
 
 1. Aprire `app-debug.apk` dalla cartella Download.
