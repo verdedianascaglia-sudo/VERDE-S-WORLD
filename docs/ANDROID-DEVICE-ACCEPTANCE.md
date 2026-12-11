@@ -34,7 +34,7 @@ Registrare esito PASS/FAIL/BLOCKED, data, dispositivo, versione, commit, note e 
 
 ## Stato corrente
 - PWA: configurata nel repository.
-- APK debug: generato tramite Capacitor CI; workflow aggiornato per installazione e verifica del processo in emulatore Android API 35. Attendere l'esito del run `48743998944` prima di segnare PASS.
+- APK debug: generato tramite Capacitor CI; workflow aggiornato per installazione e verifica del processo in emulatore Android API 35. Il workflow attuale carica l'APK prima del test emulatore e limita il test a 15 minuti. Run più recenti: `48746761316` (in corso); nessun PASS emulatore è ancora registrato.
 - APK release/AAB: non generato né firmato.
 - Installazione reale su Samsung Galaxy Tab: non eseguita.
 - TalkBack e verifica delle voci offline: non eseguiti.
