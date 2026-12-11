@@ -2,13 +2,13 @@
 
 ## Esito della ricognizione
 
-La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 141 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
+La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 136 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
 
 | Famiglia | Record | Contenuto osservato | Valutazione preliminare |
 |---|---:|---|---|
 | BRAIN-TEMPLATE-01 | 24 | Addizioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-25 | 2 | Proprietà dei multipli (5 e 3) | Obiettivi distinti; non sostituire per sola somiglianza |
-| BRAIN-TEMPLATE-27 | 47 | Sequenze numeriche con incrementi variabili | Famiglia prioritaria: verificare distribuzione, strategie e progressione; variare una parte dei quesiti se il percorso risulta monotono |
+| BRAIN-TEMPLATE-27 | 42 | Sequenze numeriche con incrementi variabili | Famiglia prioritaria: verificare distribuzione, strategie e progressione; variare una parte dei quesiti se il percorso risulta monotono |
 | BRAIN-TEMPLATE-79 | 2 | Pattern numerici con multipli | Contenuto affine alle sequenze, ma non duplicato testuale |
 | BRAIN-TEMPLATE-81 | 31 | Sottrazioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-112 | 3 | Tabelline dell'8 | Ripasso mirato di fatti moltiplicativi; mantenere varietà di strategie |
@@ -17,7 +17,7 @@ La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 141 record distribuiti in 8 fa
 
 ## Aggiornamento dopo diversificazione
 
-Cinque esercizi della famiglia delle sequenze sono stati riscritti con gli stessi ID (`brain-0039`, `brain-0044`, `brain-0045`, `brain-0046`, `brain-0047`): pattern alternato, conteggio all'indietro, termine mancante, alternanza di incrementi e due sequenze intrecciate. Le risposte sono state ricontrollate rispetto alle opzioni (quattro opzioni distinte e una sola risposta corretta). La coda automatica è stata rigenerata: 141 record candidati restano da valutare; la riduzione di cinque candidati non certifica l'intera famiglia come semanticamente distinta.
+Cinque esercizi della famiglia delle sequenze sono stati riscritti con gli stessi ID (`brain-0039`, `brain-0044`, `brain-0045`, `brain-0046`, `brain-0047`): pattern alternato, conteggio all'indietro, termine mancante, alternanza di incrementi e due sequenze intrecciate. Le risposte sono state ricontrollate rispetto alle opzioni (quattro opzioni distinte e una sola risposta corretta). La coda automatica è stata rigenerata: 136 record candidati restano da valutare; la riduzione di cinque candidati non certifica l'intera famiglia come semanticamente distinta.
 
 ## Decisioni di triage
 
@@ -34,3 +34,8 @@ Per ogni record, un revisore deve registrare: `KEEP`, `REWRITE` o `REPLACE`; abi
 ## Limiti
 
 Questa è una ricognizione strutturale della coda corrente, non una revisione pedagogica indipendente. Non certifica che i 1.600 esercizi siano semanticamente tutti distinti e non sostituisce la valutazione di un pedagogista.
+
+
+### Second diversification batch
+
+Altri cinque esercizi della famiglia delle sequenze sono stati riscritti, conservando gli ID: `brain-0048` (incrementi alternati), `brain-0049` (termine mancante), `brain-0051` (due sequenze intrecciate), `brain-0052` (numeri quadrati) e `brain-0053` (regola alternata raddoppia/aggiungi uno). Per tutti sono state verificate manualmente la regola, la risposta e le quattro opzioni. La coda scende da 141 a 136 record; restano da valutare semanticamente e didatticamente.
