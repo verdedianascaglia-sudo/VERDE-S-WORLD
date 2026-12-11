@@ -20,6 +20,9 @@ on:
       - '.github/workflows/android-debug.yml'
 permissions:
   contents: read
+concurrency:
+  group: verde-world-android-debug
+  cancel-in-progress: true
 jobs:
   build-debug-apk:
     name: Build and emulator-smoke-test debug APK
