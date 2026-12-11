@@ -4,7 +4,9 @@
 La PWA viene impacchettata con Capacitor 9. Il progetto Android è generato in CI a partire dai file web correnti; il wrapper non converte l'app in un'applicazione nativa completa e non fornisce da solo autenticazione forte. Capacitor richiede Node 24 o superiore e Android SDK/Android Studio per il target Android; il progetto Android può essere generato con `npx cap add android` e sincronizzato con `npx cap sync`. Riferimenti: documentazione ufficiale Capacitor [ambiente](https://capacitorjs.com/docs/getting-started/environment-setup), [installazione](https://capacitorjs.com/docs/getting-started) e [Android](https://capacitorjs.com/docs/android).
 
 ## Flusso CI
-Il workflow `.github/workflows/android-debug.yml`:
+Il workflow `.github/workflows/android-debug.yml` ha generato con successo un APK debug sul commit `c95d6603f54a27c71914a217291567709cd6a44e` (run Actions `48742486336`; artefatto `verdes-world-android-debug`, circa 4,3 MB, retention 14 giorni).
+
+Il workflow:
 1. installa le dipendenze Capacitor;
 2. copia gli asset web in `www/`;
 3. genera il progetto Android;
