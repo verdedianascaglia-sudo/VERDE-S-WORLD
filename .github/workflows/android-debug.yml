@@ -81,11 +81,12 @@ jobs:
             set -eu
             test -s android/app/build/outputs/apk/debug/app-debug.apk
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            adb shell monkey -p com.verdesworld.app 1
+            adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.verdesworld.app | tee android-launch-result.txt
+            grep -q 'Status: ok' android-launch-result.txt
             sleep 5
-            adb logcat -d -t 1200 > android-emulator-logcat.txt
+            adb logcat -d -t 2000 > android-emulator-logcat.txt
             adb shell dumpsys package com.verdesworld.app | grep -E 'versionName|versionCode|firstInstallTime'
-            adb shell dumpsys activity activities | grep -F 'com.verdesworld.app'
+            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -F 'com.verdesworld.app'
       - name: Upload emulator diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v4
