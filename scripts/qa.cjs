@@ -111,6 +111,9 @@ for (const area of areas) {
     topicsWithoutPlayableQuestions: unavailableTopics, playableQuestions: rows.filter(valid).length };
   if (!topics.length || unavailableTopics.length) fail.push(area + '-topic-without-playable-question');
 }
+const inlineHandlers=[...index.matchAll(/on(?:click|change|submit)="([A-Za-z_$][\\w$]*)\\s*\\(/g)].map(m=>m[1]);
+const declaredFunctions=new Set([...index.matchAll(/function\\s+([A-Za-z_$][\\w$]*)\\s*\\(/g)].map(m=>m[1]));
+for(const handler of new Set(inlineHandlers)) if(!declaredFunctions.has(handler)) fail.push('missing-inline-handler:'+handler);
 const inlineScripts = [...index.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
 for (let i = 0; i < inlineScripts.length; i++) {
   try { new vm.Script(inlineScripts[i], { filename: 'index.html:inline-script-' + i }); }
