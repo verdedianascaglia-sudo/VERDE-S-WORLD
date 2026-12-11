@@ -96,6 +96,7 @@ if(!localStorage.getItem('verdeWorldV1')) throw new Error('Answer did not persis
 globalThis.__smokeResult={topics:Object.fromEntries(areas.map(a=>[a,TOPICS[a].length])),loadedQuestions:questions.length,persisted:true};
 openStories();
 if(storyList.children.length!==STORIES.length) throw new Error('Story library did not render every story');
+if(STORIES.length<9||['it','pl','en'].some(lang=>STORIES.filter(story=>story.lang===lang).length<3)) throw new Error('The reading library must contain at least three stories in each language');
 const completedStories=[];
 for(const story of STORIES){
   openStory(story.id);
@@ -196,6 +197,9 @@ async function verifyOfflineNavigation() {
   await pending;
   const cachedHome=await caches.match('./index.html');
   if(!cachedHome)throw new Error('Service worker install did not precache the app shell');
+  for(const asset of ['./bank.js','./stories.js','./theme.css','./manifest.webmanifest','./assets/verde-photo.webp','./icons/icon-192.webp','./icons/icon-512.webp']){
+    if(!await caches.match(asset))throw new Error('Offline app shell is missing a required asset: '+asset);
+  }
   handlers.activate({waitUntil(p){pending=p;}});
   await pending;
   if(deletedCaches.length!==1||deletedCaches[0]!=='verdes-world-shell-v6')throw new Error('Service worker must preserve caches belonging to other apps and remove only its own previous version');
