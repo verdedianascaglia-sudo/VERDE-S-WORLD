@@ -1,3 +1,13 @@
+## Diagnosi emulatore e correzione CI — 11 dicembre 2026
+
+- Analizzati i log del run Android 48754201480: il runner Linux disattivava l'accelerazione hardware e l'emulatore terminava con l'errore esplicito che la CPU software TCG non era abilitata. Per questo ADB non vedeva mai emulator-5554; non era un crash dell'app.
+- Corretto il workflow Android nel commit d4ad54af40c622f530ae540c0cc2899a03009f2b: abilitata la variabile ANDROID_I_WANT_MY_TCG=yes, aumentato il boot timeout a 900 secondi e il timeout dello step a 25 minuti. È partita una nuova esecuzione per verificare la correzione.
+- La build APK precedente aveva comunque compilato e caricato il pacchetto; il test emulator era fallito prima dell'installazione dell'app.
+- Il lotto contenuti più recente ha superato smoke test e gate editoriale/strutturale; queue CSV verificata a 106 candidati in 8 famiglie, cluster_size ricalcolati.
+- Non dichiarare PASS emulatore finché il nuovo run non conclude. Il collaudo fisico Galaxy Tab resta necessario.
+
+---
+
 ## Ciclo successivo — 11 dicembre 2026
 
 - **Diversificazione:** riscritti 10 esercizi della famiglia delle sequenze numeriche, mantenendo gli ID: brain-0054, brain-0055, brain-0056, brain-0058, brain-0059, brain-0060, brain-0061, brain-0062, brain-0063 e brain-0065. Le regole ora includono incrementi alternati, conteggio decrescente, quadrati, raddoppio, differenze progressive, successione additiva e sottrazioni con quantità crescenti.
