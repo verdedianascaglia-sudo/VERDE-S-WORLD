@@ -108,7 +108,7 @@ function topicMatches(q,topic){return topicCategory(q,world)===topic;}
 const normalizeOption=value=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim();
 function isPlayableQuestion(q){return !!q&&typeof q.q==="string"&&q.q.trim()&&typeof q.a==="string"&&q.a.trim()&&typeof q.why==="string"&&q.why.trim()&&Array.isArray(q.opts)&&q.opts.length===4&&q.opts.every(o=>typeof o==="string"&&o.trim())&&q.opts.some(o=>normalizeOption(o)===normalizeOption(q.a))&&new Set(q.opts.map(normalizeOption)).size===4&&!q.opts.some(o=>/^(opzione|option|odpowiedź)\s*\d+$/i.test(o.trim()));}
 const STATE_VERSION=3;
-let state=loadState(),world="it",lesson=null,lessonLevel=1,questions=[],qi=0,right=0,answer="",done=false,activeStory=null,storyQi=0,storyScore=0;
+let state=loadState(),saveFailed=false,world="it",lesson=null,lessonLevel=1,questions=[],qi=0,right=0,answer="",done=false,activeStory=null,storyQi=0,storyScore=0;
 function safeCount(v){const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(1000000,Math.floor(n))):0}
 function normalizeState(x){
  const s=x&&typeof x==="object"&&!Array.isArray(x)?x:{};
@@ -132,16 +132,19 @@ function normalizeState(x){
 }
 function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem("verdeWorldV1")||"{}"))}catch(e){return normalizeState({})}}
 function save(){
- state.version=STATE_VERSION;state.lastSaved=new Date().toISOString();
- try{localStorage.setItem("verdeWorldV1",JSON.stringify(state));}
- catch(e){setConnectionStatus();console.error("Salvataggio locale non riuscito",e);alert("Non riesco a salvare i progressi. Esporta subito un backup e libera spazio.");}
- updateStars();
+ const timestamp=new Date().toISOString();
+ try{
+  localStorage.setItem("verdeWorldV1",JSON.stringify({...state,version:STATE_VERSION,lastSaved:timestamp}));
+  state.version=STATE_VERSION;state.lastSaved=timestamp;saveFailed=false;
+ }
+ catch(e){saveFailed=true;console.error("Salvataggio locale non riuscito",e);}
+ setConnectionStatus();updateStars();
 }
 function setConnectionStatus(){
  const el=document.getElementById("connectionStatus");if(!el)return;
  const online=navigator.onLine;
- el.textContent=(online?"● Online":"● Offline")+(state.lastSaved?" · salvato":"");
- el.style.color=online?"#f4ffe9":"#fff0c8";
+ el.textContent=(online?"● Online":"● Offline")+(saveFailed?" · ⚠ progressi non salvati":state.lastSaved?" · salvato":"");
+ el.style.color=saveFailed?"#ffd1a8":online?"#f4ffe9":"#fff0c8";
 }
 window.addEventListener("online",setConnectionStatus);
 window.addEventListener("offline",setConnectionStatus);
