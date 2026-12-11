@@ -1,0 +1,58 @@
+name: VERDE'S WORLD Android debug package
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/**']
+    paths:
+      - 'index.html'
+      - 'bank.js'
+      - 'stories.js'
+      - 'theme.css'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'assets/**'
+      - 'icons/**'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'scripts/build-android-web.cjs'
+      - '.github/workflows/android-debug.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build-debug-apk:
+    name: Build unsigned-debug APK for device testing
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Capacitor dependencies
+        run: npm install --no-audit --no-fund
+      - name: Stage application assets
+        run: npm run build:web
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Synchronize web assets
+        run: npx cap sync android
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdes-world-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
