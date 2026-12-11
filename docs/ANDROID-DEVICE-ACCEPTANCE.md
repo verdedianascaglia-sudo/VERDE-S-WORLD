@@ -1,12 +1,12 @@
 # Protocollo di installazione e collaudo Android
 
 ## Tipo di pacchetto disponibile
-VERDE'S WORLD è attualmente una PWA statica (manifest + service worker). Non è stato prodotto né firmato un APK/AAB nativo. Su Android può essere installata dalla versione HTTPS del sito tramite Chrome e aggiunta alla schermata Home, se i criteri PWA del browser sono soddisfatti.
+VERDE'S WORLD resta una PWA web impacchettata in un wrapper Capacitor 9 per i test Android. È stato generato un APK debug non firmato per collaudo; non è un APK release firmato né un AAB. Il pacchetto debug non deve essere distribuito pubblicamente. L'installazione da Chrome della PWA HTTPS è un percorso distinto dal test dell'APK.
 
 ## Prerequisiti
 - Samsung Galaxy Tab aggiornato e con spazio libero sufficiente.
 - Chrome aggiornato.
-- URL HTTPS definitivo della distribuzione approvata.
+- APK debug scaricato dall'artefatto Actions per il test locale, oppure URL HTTPS approvato per il test PWA.
 - Backup JSON iniziale e dispositivo connesso a Internet per il primo caricamento.
 - Annotare modello, versione Android, versione Chrome, data e commit distribuito.
 
@@ -34,8 +34,8 @@ Registrare esito PASS/FAIL/BLOCKED, data, dispositivo, versione, commit, note e 
 
 ## Stato corrente
 - PWA: configurata nel repository.
-- APK debug: generato tramite Capacitor CI; workflow esteso con installazione e avvio in emulatore Android API 35.
-- APK release/AAB: non generato.
+- APK debug: generato tramite Capacitor CI; workflow aggiornato per installazione e verifica del processo in emulatore Android API 35. Attendere l'esito del run `48743998944` prima di segnare PASS.
+- APK release/AAB: non generato né firmato.
 - Installazione reale su Samsung Galaxy Tab: non eseguita.
 - TalkBack e verifica delle voci offline: non eseguiti.
 - I test simulati in CI non sostituiscono questo protocollo.
