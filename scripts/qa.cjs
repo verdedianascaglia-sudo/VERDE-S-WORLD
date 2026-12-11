@@ -92,6 +92,7 @@ for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icon
 const index = read('index.html');
 if (index.indexOf('const STATE_VERSION=4;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
 if (!index.includes('verdeWorldV2') || !index.includes('localStorage.getItem("verdeWorldV2")') || !index.includes('localStorage.removeItem("verdeWorldV2")')) fail.push('fresh-progress-storage-key-missing');
+if (!index.includes('localStorage.removeItem("verdeWorldV1")')) fail.push('legacy-trial-progress-not-cleared');
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
 if (!index.includes('function topicCategory(q,area=world)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
 if (!index.includes('const sessionSize=Math.min(8,pool.length)') || !index.includes('state.recent[lessonId(topic)]=questions.map(q=>q.id)')) fail.push('mission-repeat-avoidance-missing');
