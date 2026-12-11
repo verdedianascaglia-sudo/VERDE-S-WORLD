@@ -1,3 +1,14 @@
+## Verifica operativa più recente — 11 dicembre 2026
+
+Questa sezione prevale sui riepiloghi storici più sotto quando conteggi o stato CI differiscono.
+
+- **Banca:** il gate `48747278418` sul commit `1ea9c9dfe1e78c767b6305b14e78d1646e274d1e` è PASS su entrambi i job: controllo editoriale/strutturale e smoke test di avvio/gioco. Il gate controlla struttura, unicità testuale, opzioni/risposte e controlli linguistici/arimetici automatici; non certifica unicità semantica o revisione madrelingua.
+- **Coda semantica:** il CSV corrente contiene 131 record in 8 famiglie. Sono candidati da valutare, non duplicati confermati. Quindici riscritture sono documentate in tre lotti; gli ID sono stati conservati.
+- **Emulatore:** il run `48745168330` ha compilato correttamente l'APK, ma il test emulatore è fallito per mancato avvio del dispositivo virtuale (`emulator-5554` assente e timeout di boot). Non è un errore Gradle o di compilazione.
+- **Build debug successiva:** il run `48746761316` ha compilato e caricato `verdes-world-android-debug` (4.331.594 byte; scadenza 25 dicembre 2026). All'ultima lettura, lo step di installazione/avvio in emulatore era ancora in corso: non registrare PASS finché il run non termina con esito positivo.
+- **Sicurezza:** il PIN resta nel livello JavaScript/localStorage; Android Keystore/BiometricPrompt non è implementato. Nessuna release firmata/AAB o prova su Galaxy Tab è attestata.
+- **Privacy:** repository ancora pubblico; la rimozione dal tree corrente non elimina i blob storici raggiungibili tramite vecchi SHA. La purga server-side resta da completare con l'intervento dell'amministratore del repository e GitHub Support.
+
 # Stato operativo — aggiornamento 11 dicembre 2026
 
 ## Ultimo ciclo verificato
