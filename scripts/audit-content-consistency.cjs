@@ -12,6 +12,9 @@ const forbidden = {
   en: /\b(?:ponieważ|dlatego|mówimy|artykuł|rodzaj|rzeczownik|czasownik|zdanie|odpowiedź|wybierz|uzupełnij|który|która|jest|są|tego|też)\b/i
 };
 const failures = [];
+const englishItalianLeak = /\\b(?:mela|cane|scuola|rosso|rossa|blu|giallo|acqua|succo|latte|pane|finestra|porta|sedia|tavolo|felice|arrabbiato|triste|stanco|insegnante|cuoco|pilota|medico|bello|bella|brutto|brutta|farfalla|formica|ape|ragno|sopra|sotto|davanti|silenzioso|rumoroso|affamato|assetato|freddo|figlia|madre|figlio|sorella|nuvola|neve|pioggia|vento|ponte|strada|fiume|treno|sempre|ieri|mai|mattina|sera|pomeriggio|notte|perché|di solito)\\b/i;
+for (const q of bank.en || []) for (const [field, value] of [['q',q.q],['a',q.a],['why',q.why],...(q.opts||[]).map((v,i)=>['option'+i,v])]) if (englishItalianLeak.test(String(value||''))) failures.push('english-italian-content:' + q.id + ':' + field);
+
 const counts = { plScanned: 0, enScanned: 0, languageMarkerHits: 0, arithmeticChecks: 0, arithmeticMismatches: 0 };
 for (const area of ['pl', 'en']) {
   for (const q of bank[area] || []) {
