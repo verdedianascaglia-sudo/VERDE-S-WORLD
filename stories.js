@@ -208,6 +208,57 @@ window.STORIES = [
       { q: 'How did Ella know the breeze was gentle?', a: 'She watched the leaves move', o: ['She watched the leaves move', 'She heard thunder', 'She saw the rain fall'], ex: 'They watched the trees, and the leaves moved gently.' },
       { q: 'What helped Ella bring the kite back?', a: 'Waiting and guiding it gently', o: ['Pulling the string as hard as she could', 'Waiting and guiding it gently', 'Climbing over the fence'], ex: 'Ella waited for the breeze to change and guided the kite gently.' }
     ]
+  },
+  {
+    id: 'st_it_5',
+    lang: 'it',
+    badge: '🇮🇹 Italiano · Livello 5',
+    title: 'Il seme che aveva fretta',
+    icon: '🌱',
+    paragraphs: [
+      'Nel cortile della scuola, Verde trovò un piccolo seme vicino a un vaso vuoto. Lo mise nella terra morbida e gli diede un po’ d’acqua. «Quando diventerai una pianta?» gli chiese con curiosità.',
+      'Ogni mattina Verde controllava il vaso. Per alcuni giorni non vide nulla e pensò che il seme si fosse addormentato. La maestra le spiegò che sotto la terra le radici stavano crescendo piano piano.',
+      'Una settimana dopo spuntò un piccolo germoglio verde. Verde sorrise: aveva capito che le piante hanno bisogno di tempo, acqua, luce e pazienza.'
+    ],
+    quiz: [
+      { q: 'Dove trovò Verde il seme?', a: 'Nel cortile della scuola', o: ['Nel cortile della scuola', 'Sulla spiaggia', 'Dentro una scatola'], ex: 'Verde trovò il piccolo seme nel cortile della scuola.' },
+      { q: 'Che cosa cresceva sotto la terra?', a: 'Le radici', o: ['Le foglie rosse', 'Le radici', 'I fiori gialli'], ex: 'La maestra spiegò che sotto la terra stavano crescendo le radici.' },
+      { q: 'Di che cosa hanno bisogno le piante?', a: 'Tempo, acqua, luce e pazienza', o: ['Solo vento forte', 'Tempo, acqua, luce e pazienza', 'Dolci e musica'], ex: 'Alla fine Verde capì che le piante hanno bisogno di tempo, acqua, luce e pazienza.' }
+    ]
+  },
+  {
+    id: 'st_pl_5',
+    lang: 'pl',
+    badge: '🇵🇱 Polski · Poziom 5',
+    title: 'Jeżyk i jesienny ogród',
+    icon: '🦔',
+    paragraphs: [
+      'Na skraju parku mieszkał mały jeż o imieniu Ignaś. Pewnego jesiennego poranka znalazł pod krzakiem błyszczący kasztan. Chciał zabrać go do swojej kryjówki, ale zauważył obok małego ślimaka.',
+      'Ślimak szukał suchego miejsca, ponieważ po nocnym deszczu ścieżka była mokra. Ignaś zaprowadził go pod szeroki liść łopianu, gdzie było spokojnie i sucho.',
+      'Potem jeż zaniósł kasztan do swojej kryjówki. Ucieszył się, że pomógł ślimakowi, zanim zajął się własnym skarbem. Zrozumiał, że życzliwość potrafi rozgrzać nawet chłodny jesienny dzień.'
+    ],
+    quiz: [
+      { q: 'Jak miał na imię mały jeż?', a: 'Ignaś', o: ['Ignaś', 'Kuba', 'Marek'], ex: 'Mały jeż miał na imię Ignaś.' },
+      { q: 'Czego szukał ślimak?', a: 'Suchego miejsca', o: ['Kolorowego kamienia', 'Suchego miejsca', 'Dużej kałuży'], ex: 'Ślimak szukał suchego miejsca po nocnym deszczu.' },
+      { q: 'Gdzie Ignaś zaprowadził ślimaka?', a: 'Pod szeroki liść łopianu', o: ['Pod szeroki liść łopianu', 'Na wysokie drzewo', 'Do głębokiej rzeki'], ex: 'Ignaś zaprowadził ślimaka pod szeroki liść łopianu, gdzie było sucho.' }
+    ]
+  },
+  {
+    id: 'st_en_5',
+    lang: 'en',
+    badge: '🇬🇧 English · Level 5',
+    title: 'The Bird Feeder Surprise',
+    icon: '🐦',
+    paragraphs: [
+      'On Saturday morning, Ava and her grandad made a bird feeder from an empty milk carton. They washed it, cut a small window, and tied a strong string to the top.',
+      'They filled the feeder with seeds and hung it on a branch near the kitchen window. At first, no birds came. Ava waited quietly and watched from inside the house.',
+      'Soon a little robin landed on the branch. Then two sparrows came to share the seeds. Ava smiled because she had made a safe place where birds could find food.'
+    ],
+    quiz: [
+      { q: 'What did Ava and her grandad make?', a: 'A bird feeder', o: ['A paper boat', 'A bird feeder', 'A toy train'], ex: 'Ava and her grandad made a bird feeder from an empty milk carton.' },
+      { q: 'Where did they hang the feeder?', a: 'On a branch near the kitchen window', o: ['On a branch near the kitchen window', 'Inside a cupboard', 'Beside the front door'], ex: 'They hung the feeder on a branch near the kitchen window.' },
+      { q: 'Which bird landed first?', a: 'A little robin', o: ['A little robin', 'A large owl', 'A blue parrot'], ex: 'The story says that a little robin landed on the branch first.' }
+    ]
   }
 
 ];
