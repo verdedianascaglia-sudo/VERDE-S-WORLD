@@ -53,7 +53,8 @@ for (const q of bank.brain || []) {
   m = q.q.match(/^You have (\d+) stickers and share them equally among (\d+) friends/);
   if (m) { check(q.id, q.q, q.a, Number(m[1]) / Number(m[2])); continue; }
   if (q.id === 'brain-0101') { check(q.id, q.q, q.a, 47); continue; }
-  if (q.id === 'brain-0104') { checkExact(q.id, q.q, q.a, '36'); continue; }
+  if (q.id === 'brain-0104') { checkExact(q.id, q.q, q.a, '30'); continue; }
+  if (q.id === 'brain-0107') { checkExact(q.id, q.q, q.a, 'They weigh the same'); continue; }
   m = q.q.match(/^A clock shows (\d{1,2}):(\d{2})\. What time will it show (\d+) minutes later\?/);
   if (m) {
     const total = Number(m[1]) * 60 + Number(m[2]) + Number(m[3]);
