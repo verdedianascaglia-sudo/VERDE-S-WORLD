@@ -90,9 +90,21 @@ for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icon
   if (imageBytes.length < 6000 || imageBytes.toString('ascii', 0, 4) !== 'RIFF' || imageBytes.toString('ascii', 8, 12) !== 'WEBP' || imageBytes.readUInt32LE(4) + 8 !== imageBytes.length) fail.push('webp-missing-or-truncated:' + imagePath);
 }
 const index = read('index.html');
-if (index.indexOf('const STATE_VERSION=2;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
+if (index.indexOf('const STATE_VERSION=3;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
-if (!index.includes('function topicCategory(q)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
+if (!index.includes('function topicCategory(q,area=world)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
+if (!index.includes('const sessionSize=Math.min(8,Math.max(3,Math.floor(pool.length/2)))') || !index.includes('state.recent[lessonId(topic)]=questions.map(q=>q.id)')) fail.push('mission-repeat-avoidance-missing');
+if (!index.includes('let key=lessonId(topicCategory(q,world))')) fail.push('mission-mastery-category-key-missing');
+const categoryStart=index.indexOf('function topicCategory(q,area=world){');
+const categoryEnd=index.indexOf('const TOPIC_PREFERENCE=',categoryStart);
+if(categoryStart<0||categoryEnd<0) fail.push('mission-category-function-missing');
+else {
+ const categoryContext={world:'it'};
+ try {
+  vm.runInNewContext(index.slice(categoryStart,categoryEnd)+';globalThis.__category=topicCategory;',categoryContext);
+  for(const area of areas){const counts={};for(const q of bank[area]){const k=categoryContext.__category(q,area);counts[k]=(counts[k]||0)+1;}if(Object.values(counts).some(n=>n<8)||Object.keys(counts).length<4)fail.push('mission-category-too-small:'+area+':'+JSON.stringify(counts));}
+ } catch(e){fail.push('mission-category-runtime:'+e.message);}
+}
 if (!index.includes('function isPlayableQuestion(q)')) fail.push('playable-question-validator-missing');
 if (!index.includes('function goWorld(){renderLessons();screen("world")}')) fail.push('world-return-navigation-missing');
 if (!index.includes('function startErrorReview()') || !index.includes('function updateReviewErrors()')) fail.push('dedicated-mistake-review-missing');
@@ -168,7 +180,7 @@ const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechSta
 if (!storySpeechBody.includes('La lettura vocale non è disponibile in questo browser.') || !storySpeechBody.includes('voice-unavailable')) fail.push('story-tts-fallback-missing');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v37")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v38")) fail.push('service-worker-cache-version-not-bumped');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
 
