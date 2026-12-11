@@ -46,9 +46,9 @@ vm.createContext(context);
 vm.runInContext(read('bank.js')+'\n'+read('stories.js')+'\nglobalThis.STORIES=window.STORIES;\n'+scripts[0]+String.raw`
 const areas=['it','pl','en','brain'];
 if(TOPICS.brain.length!==10) throw new Error('Logic missions must be grouped into ten clear categories');
-if(BANK.brain.some(q=>!TOPICS.brain.includes(topicCategory(q)))) throw new Error('A logic exercise is not assigned to a visible category');
+if(BANK.brain.some(q=>!TOPICS.brain.includes(topicCategory(q,'brain')))) throw new Error('A logic exercise is not assigned to a visible category');
 const legacyCategory={};
-for(const q of BANK.brain){const category=topicCategory(q);if(legacyCategory[q.topic]&&legacyCategory[q.topic]!==category)throw new Error('A legacy topic splits across categories: '+q.topic);legacyCategory[q.topic]=category;}
+for(const q of BANK.brain){const category=topicCategory(q,'brain');if(legacyCategory[q.topic]&&legacyCategory[q.topic]!==category)throw new Error('A legacy topic splits across categories: '+q.topic);legacyCategory[q.topic]=category;}
 world='brain';
 state.mastery['brain::Deduzione']={right:15,total:20};
 if(mastery('Logic and deduction')!==75) throw new Error('Legacy logic-topic mastery was not preserved after grouping');
@@ -58,9 +58,9 @@ if(!questions.some(q=>q.id==='brain-0334')) throw new Error('Legacy logic error 
 for(const area of areas){
   if(!TOPICS[area].length) throw new Error('No mission topics for '+area);
   for(const topic of TOPICS[area]){
-    if(!BANK[area].some(q=>area==='brain'?topicCategory(q)===topic:q.topic===topic)) throw new Error('Topic not reachable: '+area+'/'+topic);
+    if(!BANK[area].some(q=>topicCategory(q,area)===topic)) throw new Error('Topic not reachable: '+area+'/'+topic);
   }
-  if(!TOPICS[area].some(topic=>BANK[area].some(q=>q.topic===topic&&isPlayableQuestion(q)))) throw new Error('No playable mission in '+area);
+  if(!TOPICS[area].some(topic=>BANK[area].some(q=>topicCategory(q,area)===topic&&isPlayableQuestion(q)))) throw new Error('No playable mission in '+area);
 }
 for(const area of areas){
   openWorld(area);
@@ -68,6 +68,14 @@ for(const area of areas){
     startLesson(topic);
     if(!questions.length) throw new Error('Mission cannot start for '+area+'/'+topic+' at the initial progress level');
     if(questions.some(q=>Number(q.level||1)>lessonLevel)) throw new Error('Lesson level does not match selected questions for '+area+'/'+topic);
+  if(area==='it'&&topic==='Lessico e vocabolario'){
+    const firstIds=questions.map(q=>q.id);
+    startLesson(topic);
+    const secondIds=questions.map(q=>q.id);
+    if(firstIds.some(id=>secondIds.includes(id)))throw new Error('Italian vocabulary repeats questions immediately across consecutive missions');
+    const vocabulary= BANK.it.filter(q=>topicCategory(q,'it')===topic);
+    if(vocabulary.length<30)throw new Error('Italian vocabulary mission was not properly consolidated');
+  }
   }
 }
 openWorld('pl');
