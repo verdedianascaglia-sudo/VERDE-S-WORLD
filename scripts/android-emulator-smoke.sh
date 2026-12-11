@@ -6,7 +6,7 @@ APK="$ROOT/android/app/build/outputs/apk/debug/app-debug.apk"
 LOG="$ROOT/android-emulator-logcat.txt"
 RESULT="$ROOT/android-launch-result.txt"
 PACKAGE="com.verdesworld.app"
-ACTIVITY="$PACKAGE/.MainActivity"
+ACTIVITY=".MainActivity"
 
 mkdir -p "$ROOT"
 trap 'adb logcat -d -t 5000 > "$LOG" 2>/dev/null || true' EXIT
