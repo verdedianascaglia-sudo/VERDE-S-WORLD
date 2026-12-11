@@ -3,16 +3,16 @@
 ## Ultimo ciclo verificato
 - Cronologia: branch di lavoro ricostruito su `main` con snapshot corrente; il diff è ora un solo commit ahead. Il repository è tuttora pubblico e i vecchi file raster sono ancora leggibili usando i vecchi SHA dei commit: la bonifica server-side non è completa. Consultare `FORENSIC-HISTORY-REWRITE-2026-12-11.md`.
 - Riferimenti enumerati: due branch, nessun tag, PR #1 head/merge refs. I tree correnti di main, branch e merge ref non contengono file raster.
-- Area logica: creato `SEMANTIC-REVIEW-QUEUE.csv` con 162 candidati in 8 famiglie di template numerici; non sono duplicati confermati e non sono ancora stati sostituiti.
+- Area logica: creato `SEMANTIC-REVIEW-QUEUE.csv`; dopo la prima sostituzione di 8 problemi ripetitivi restano 154 candidati in 8 famiglie di template numerici. Non sono duplicati confermati.
 - Revisione PL/EN: creato `PL-EN-EDITORIAL-REVIEW.csv` con tutti gli 800 record.
 - Revisione pedagogica: creato `PEDAGOGICAL-REVIEW-1600.csv` con tutti i 1.600 record.
 - Sicurezza: documentato che il PIN client-side non può fornire autenticazione forte. Per protezione reale offline è necessario un componente Android nativo con Android Keystore/BiometricPrompt o un'altra architettura fidata.
-- Android: PWA esistente; nessun APK/AAB generato e nessun collaudo fisico eseguito.
+- Android: aggiunti wrapper Capacitor 9 e workflow CI per APK debug. Un primo APK debug è stato generato con successo sul commit `c739bd3`; il build sul commit con gli ultimi 8 quesiti sostituiti è in corso/verifica. Nessun APK release firmato, AAB o collaudo fisico eseguito.
 
 ## Gate ancora aperti
 1. Rendere temporaneamente privato il repository e richiedere a GitHub Support la purga dei due blob storici; verificare che i vecchi URL non siano più recuperabili.
 2. Ottenere revisione effettiva da revisori indipendenti PL/EN e pedagogici; i CSV sono strumenti di lavoro, non certificazioni.
-3. Valutare i 162 candidati e sostituire le varianti non didatticamente distinte, mantenendo compatibilità dei progressi.
+3. Valutare i 154 candidati e sostituire le varianti non didatticamente distinte, mantenendo compatibilità dei progressi.
 4. Sviluppare l'autenticazione nativa e cifratura locale se il requisito di sicurezza reale resta obbligatorio.
 5. Generare, firmare e installare il pacchetto Android; completare test Galaxy Tab, TalkBack, voci offline, backup/ripristino.
 
