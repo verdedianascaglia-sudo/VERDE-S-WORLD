@@ -192,5 +192,23 @@ for (const s of stories) {
   storyIds.add(s.id);
   for (const q of s.quiz || []) if (!q.q || !q.a || !Array.isArray(q.o) || !q.o.includes(q.a) || !q.ex) fail.push('story-quiz-invalid:' + s.id);
 }
+const logicEditorialExpected = {
+  'brain-0067': 'transparent', 'brain-0068': 'magnet', 'brain-0069': 'dark cupboard',
+  'brain-0070': 'crossing a road', 'brain-0072': 'sunny days', 'brain-0073': 'mammal',
+  'brain-0074': 'life cycle of a butterfly', 'brain-0075': 'One third',
+  'brain-0076': 'save water', 'brain-0077': '1 litre'
+};
+for (const [id, phrase] of Object.entries(logicEditorialExpected)) {
+  const q = (bank.brain || []).find(item => item.id === id);
+  if (!q || !q.q.toLocaleLowerCase().includes(phrase.toLocaleLowerCase()) || !q.opts?.includes(q.a)) fail.push('logic-editorial-regression:' + id);
+}
+for (const id of [...Array.from({ length: 13 }, (_, i) => 'pl-' + String(i + 1).padStart(4, '0')), 'pl-0016', 'pl-0017', 'pl-0018', 'pl-0019', 'pl-0020']) {
+  const q = (bank.pl || []).find(item => item.id === id);
+  if (!q || !q.q.startsWith('Jak zapisujemy wyraz ')) fail.push('polish-spelling-prompt-regression:' + id);
+}
+if (!(bank.en || []).find(q => q.id === 'en-0004')?.q.includes('Which colour do grass and most leaves')) fail.push('english-colour-question-regression');
+if (!(bank.en || []).find(q => q.id === 'en-0016')?.q.includes('A girl is her parents')) fail.push('english-family-question-regression');
+const polishBellStory = stories.find(s => s.id === 'st_pl_4');
+if (!polishBellStory?.paragraphs?.some(p => p.includes('Wstążka od dzwonka zaplątała się w gałązki')) || !polishBellStory?.quiz?.[2]?.a.includes('Wstążka od dzwonka')) fail.push('polish-bell-story-continuity-regression');
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
