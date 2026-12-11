@@ -10,7 +10,9 @@ const files = [
   'theme.css',
   'manifest.webmanifest',
   'sw.js',
-  'assets/verde-avatar.svg',
+  'assets/verde-photo.webp',
+  'icons/icon-192.webp',
+  'icons/icon-512.webp',
   'icons/icon.svg'
 ];
 fs.rmSync(out, { recursive: true, force: true });
