@@ -1,48 +1,48 @@
-# Installazione di prova su Samsung Galaxy Tab
+# Installazione di VERDE'S WORLD su Samsung Galaxy Tab
 
-Questa procedura installa il pacchetto **APK debug** prodotto da GitHub Actions. È una build di collaudo, non una release Play Store e non un APK firmato con una chiave di distribuzione.
+## Scaricare direttamente l'APK dal tablet
 
-## Scaricare il pacchetto
+La pipeline Android carica ora il file APK come **artefatto singolo non compresso**: non serve più scaricare ed estrarre uno ZIP. L'artefatto viene conservato fino a 90 giorni (nei limiti delle impostazioni GitHub del repository).
 
-1. Aprire il run Android: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48756318622
-2. Nella sezione **Artifacts**, scaricare `verdes-world-android-debug` (file ZIP).
-3. Estrarre lo ZIP: il file da installare è `app-debug.apk`.
-4. Verificare che il run sia quello previsto: commit `d4ad54af40c622f530ae540c0cc2899a03009f2b`. Non usare un APK di un run precedente.
+1. Sul Galaxy Tab aprire Chrome e visitare: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD
+2. Toccare **Actions**.
+3. Aprire il workflow **VERDE'S WORLD Android debug package**.
+4. Selezionare il run più recente con stato verde **Success**. Se è ancora in esecuzione, attendere che finisca.
+5. Scorrere fino a **Artifacts** e toccare **app-debug.apk**: il browser scarica direttamente il file APK.
+6. Aprire **Archivio / My Files > Download** e toccare `app-debug.apk`.
 
-L'artefatto del run `48756318622` è stato caricato il 11 dicembre 2026 ed è disponibile fino al 25 dicembre 2026 (4.332.521 byte).
+Link diretto alla pagina dei run Android: https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/workflows/android-debug.yml
 
-## Prima di installare o aggiornare
-
-- Se sul tablet è già presente una versione dell'app, aprirla ed esportare un backup dall'Area genitore.
-- Conservare il JSON in una posizione privata. Non inviarlo in chat pubbliche o repository.
-- Non disinstallare la versione esistente prima di aver verificato che il backup sia stato creato e sia leggibile.
-
-Le build debug generate in CI possono essere firmate con una chiave debug diversa. Se Android rifiuta l'aggiornamento per firma incompatibile, la disinstallazione della vecchia app può cancellare i dati locali: procedere solo dopo il backup.
+Per scaricare l'artefatto è necessario essere autenticati su GitHub e avere accesso in lettura al repository. GitHub richiede l'accesso per i download degli artefatti Actions.
 
 ## Installare
 
-1. Trasferire `app-debug.apk` sul Galaxy Tab tramite USB, Quick Share o altro metodo locale.
-2. Aprire **Archivio / My Files**, individuare il file e toccarlo.
-3. Se richiesto, autorizzare temporaneamente l'installazione da quella specifica origine (per esempio My Files). Non disattivare globalmente Play Protect o altre protezioni.
-4. Toccare **Installa**, attendere il completamento e aprire VERDE'S WORLD.
+1. Aprire `app-debug.apk` dalla cartella Download.
+2. Se Android lo richiede, consentire a Chrome o My Files di installare app da questa origine specifica.
+3. Tornare all'installazione e premere **Installa**.
+4. Al termine premere **Apri**.
 
-L'APK contiene già i file web dell'app: il primo avvio e i contenuti inclusi dovrebbero funzionare anche senza Internet. Le voci vocali TTS possono dipendere dai pacchetti lingua installati o dalla rete.
+Non disattivare globalmente Play Protect. Se Android mostra un avviso, verificare che il file provenga dal repository VERDE-S-WORLD e dal run Android più recente completato con successo.
 
-## Prova iniziale
+## Prima di aggiornare una versione già installata
+
+- Aprire la vecchia app ed esportare un backup dall'Area genitore.
+- Conservare il file JSON in una posizione privata.
+- Le build debug CI possono usare una firma diversa. Se Android segnala un conflitto di firma, non disinstallare subito: la disinstallazione può cancellare i dati locali. Prima assicurarsi di avere un backup valido.
+
+## Prova iniziale sul tablet
 
 1. Aprire ciascuno dei quattro mondi.
 2. Avviare almeno una missione in italiano, polacco, inglese e logica/matematica.
-3. Verificare domanda, quattro risposte, correzione, spiegazione, stelle e progressi.
-4. Chiudere forzatamente e riaprire l'app: i progressi devono restare.
-5. Attivare la modalità aereo e ripetere avvio, navigazione e alcune missioni.
-6. Provare export e import usando un backup di prova, senza cancellare i progressi originali.
-7. Controllare orientamento, dimensione del testo, touch, tastiera, audio e TalkBack.
+3. Verificare domanda, risposte, correzione, spiegazione, stelle e progressi.
+4. Chiudere e riaprire l'app: verificare che i progressi restino.
+5. Attivare la modalità aereo e provare avvio, navigazione e alcune missioni.
+6. Provare export e import con un backup di prova, senza cancellare i progressi originali.
+7. Controllare touch, dimensione del testo, audio, TTS e TalkBack.
 
-Se un problema compare, annotare modello del tablet, versione Android, fase e messaggio mostrato. Non condividere PIN, backup reali o screenshot con dati personali.
+## Stato e limiti
 
-## Limiti
-
-- APK debug: solo per test, non per distribuzione pubblica.
-- Nessun APK release firmato o AAB è attualmente disponibile.
-- La build Gradle e il caricamento dell'APK del run `48756318622` sono PASS; il test automatico nell'emulatore è terminato con FAIL: `adb install` ha restituito `Success` e il comando di avvio è stato eseguito, ma l'emulatore CI ha mostrato ANR dei servizi Android di sistema e il controllo del processo si è interrotto per un errore di shell nello script. Non è quindi una prova valida di avvio stabile dell'app. Il collaudo fisico sul Galaxy Tab è da eseguire.
-- La protezione nativa avanzata dell'Area genitore è esplicitamente rinviata e non è un blocco per questa prova: il genitore controllerà direttamente i progressi insieme a Verde. Il PIN attuale resta un semplice blocco locale dell'interfaccia.
+- Questo è un **APK debug per collaudo**, non una release firmata per distribuzione pubblica e non un AAB per Play Store.
+- Il workflow costruisce il pacchetto Android e prova installazione/avvio in emulatore. Un esito verde dell'emulatore non sostituisce il test fisico sul Galaxy Tab.
+- La revisione madrelingua indipendente di polacco e inglese e l'audit semantico completo dei 1.600 esercizi restano controlli editoriali distinti dai test automatici.
+- La protezione nativa avanzata dell'Area genitore è rinviata e non è un blocco per questa prova: il genitore controllerà i progressi direttamente insieme a Verde.
