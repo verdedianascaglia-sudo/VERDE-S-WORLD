@@ -15,7 +15,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Dove viveva la civetta Olivia?', a: 'In cima a una grande quercia', o: ['In cima a una grande quercia', 'Dentro una grotta al mare', 'Sopra il tetto di un castello'], ex: 'Il primo paragrafo racconta che Olivia viveva in cima a una grande quercia.' },
-      { q: 'Cosa scriveva Olivia nel suo taccuino?', a: 'Le parole nuove', o: ['Le parole nuove', 'I numeri delle case', 'I nomi dei fiori'], ex: 'Olivia scriveva nel taccuino le parole nuove che ascoltava a scuola.' }
+      { q: 'Cosa scriveva Olivia nel suo taccuino?', a: 'Le parole nuove', o: ['Le parole nuove', 'I numeri delle case', 'I nomi dei fiori'], ex: 'Olivia scriveva nel taccuino le parole nuove che ascoltava a scuola.' },
+      { q: 'Quale parola difficile viene citata nel racconto?', a: 'Tartaruga', o: ['Tartaruga', 'Bicicletta', 'Ombrello'], ex: 'Olivia annotava parole difficili come «arcobaleno» e «tartaruga».' }
     ]
   },
   {
@@ -31,7 +32,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Quale lettera era scappata nel prato?', a: 'La lettera H', o: ['La lettera H', 'La lettera Z', 'La lettera Q'], ex: 'Tutte le lettere H erano scappate a fare una passeggiata!' },
-      { q: 'Dove rimise Verde le lettere H?', a: 'In ho, hai, ha, hanno e in chi, che, ghi, ghe', o: ['In ho, hai, ha, hanno e in chi, che, ghi, ghe', 'Alla fine di tutte le parole', 'Solo all’inizio dei nomi'], ex: 'Verde rimise la H nelle forme del verbo avere e nei gruppi chi, che, ghi e ghe.' }
+      { q: 'Dove rimise Verde le lettere H?', a: 'In ho, hai, ha, hanno e in chi, che, ghi, ghe', o: ['In ho, hai, ha, hanno e in chi, che, ghi, ghe', 'Alla fine di tutte le parole', 'Solo all’inizio dei nomi'], ex: 'Verde rimise la H nelle forme del verbo avere e nei gruppi chi, che, ghi e ghe.' },
+      { q: 'Che cosa successe quando la H tornò al suo posto?', a: 'Tutto tornò finalmente chiaro', o: ['Tutto tornò finalmente chiaro', 'Le parole scomparvero', 'Il retino diventò invisibile'], ex: 'Il racconto dice che, dopo aver rimesso a posto le H, tutto tornò finalmente chiaro.' }
     ]
   },
   {
@@ -47,7 +49,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Gdzie mieszkał mały smok?', a: 'W starym zamku na górze', o: ['W starym zamku na górze', 'Nad wielkim morzem', 'W małym lesie'], ex: 'Mały smok mieszkał w starym zamku na wysokiej górze.' },
-      { q: 'Co robił wróbel każdego ranka?', a: 'Śpiewał wesołą piosenkę', o: ['Śpiewał wesołą piosenkę', 'Budował zamek', 'Pływał w rzece'], ex: 'Każdego ranka wróbel przylatywał do róży i śpiewał wesołą piosenkę.' }
+      { q: 'Co robił wróbel każdego ranka?', a: 'Śpiewał wesołą piosenkę', o: ['Śpiewał wesołą piosenkę', 'Budował zamek', 'Pływał w rzece'], ex: 'Każdego ranka wróbel przylatywał do róży i śpiewał wesołą piosenkę.' },
+      { q: 'Czym smok chronił różę i wróbla przed deszczem?', a: 'Dużym parasolem', o: ['Dużym parasolem', 'Czerwonym kocem', 'Liśćmi dębu'], ex: 'Kiedy padał deszcz, smok otwierał duży parasol, aby chronić różę i wróbla.' }
     ]
   },
   {
@@ -63,7 +66,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Kto siedział na dużym kamieniu?', a: 'Zielona żaba', o: ['Zielona żaba', 'Biały królik', 'Czarny kot'], ex: 'Na dużym kamieniu siedziała zielona żaba.' },
-      { q: 'Dlaczego Burek szczekał wesoło?', a: 'Chciał się przywitać, ale nie chciał ich wystraszyć', o: ['Chciał się przywitać, ale nie chciał ich wystraszyć', 'Zobaczył wielki statek', 'Szukał swojej miski'], ex: 'Burek zaszczekał wesoło, ale nie chciał wystraszyć żaby ani jeża.' }
+      { q: 'Dlaczego Burek szczekał wesoło?', a: 'Chciał się przywitać, ale nie chciał ich wystraszyć', o: ['Chciał się przywitać, ale nie chciał ich wystraszyć', 'Zobaczył wielki statek', 'Szukał swojej miski'], ex: 'Burek zaszczekał wesoło, ale nie chciał wystraszyć żaby ani jeża.' },
+      { q: 'Gdzie Kasia, Burek i pozostali odpoczęli po spacerze?', a: 'Na trawie', o: ['Na trawie', 'W starej stodole', 'Na łodzi'], ex: 'Po spacerze usiedli na trawie i zjedli kanapki oraz jabłka.' }
     ]
   },
   {
@@ -79,7 +83,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'What colour are Pip’s eyes?', a: 'Green', o: ['Green', 'Blue', 'Brown'], ex: 'Pip has a red tail and bright green eyes.' },
-      { q: 'Where does Pip sit in the afternoon?', a: 'Under a big palm tree', o: ['Under a big palm tree', 'Inside a blue boat', 'On top of a mountain'], ex: 'In the afternoon Pip sits under a big palm tree.' }
+      { q: 'Where does Pip sit in the afternoon?', a: 'Under a big palm tree', o: ['Under a big palm tree', 'Inside a blue boat', 'On top of a mountain'], ex: 'In the afternoon Pip sits under a big palm tree.' },
+      { q: 'Who sometimes jumps out of the water?', a: 'A friendly blue dolphin', o: ['A friendly blue dolphin', 'A little green turtle', 'A yellow fish'], ex: 'Pip sometimes meets a friendly blue dolphin that jumps out of the water.' }
     ]
   },
   {
@@ -95,7 +100,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Where are Maya and Leo?', a: 'In their treehouse', o: ['In their treehouse', 'At the beach', 'In the kitchen'], ex: 'Maya and her brother Leo are in their wooden treehouse.' },
-      { q: 'What does Maya draw?', a: 'A purple elephant', o: ['A purple elephant', 'A yellow train', 'A green robot'], ex: 'Maya draws a purple elephant with big ears.' }
+      { q: 'What does Maya draw?', a: 'A purple elephant', o: ['A purple elephant', 'A yellow train', 'A green robot'], ex: 'Maya draws a purple elephant with big ears.' },
+      { q: 'What happens after the rain stops?', a: 'A huge rainbow appears', o: ['A huge rainbow appears', 'The sun disappears', 'It starts snowing'], ex: 'When the rain stops, a huge rainbow appears in the sky.' }
     ]
   }
   ,
@@ -112,7 +118,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Perché la lucciola era sola?', a: 'Aveva perso il gruppo', o: ['Aveva perso il gruppo', 'Non voleva volare', 'Cercava una torcia'], ex: 'La prima parte racconta che la lucciola aveva perso il gruppo e non trovava il prato.' },
-      { q: 'Che cosa fece Nora per aiutare?', a: 'Spense la torcia e rimase in silenzio', o: ['Accese tutte le luci', 'Spense la torcia e rimase in silenzio', 'Chiamò forte gli animali'], ex: 'Nora spense la torcia e aspettò in silenzio: così vide le altre lucciole.' }
+      { q: 'Che cosa fece Nora per aiutare?', a: 'Spense la torcia e rimase in silenzio', o: ['Accese tutte le luci', 'Spense la torcia e rimase in silenzio', 'Chiamò forte gli animali'], ex: 'Nora spense la torcia e aspettò in silenzio: così vide le altre lucciole.' },
+      { q: 'Dove si accesero le altre lucine?', a: 'Vicino al vecchio salice', o: ['Vicino al vecchio salice', 'Sopra il tetto', 'Dentro la casa'], ex: 'Dopo qualche istante, altre lucciole si accesero vicino al vecchio salice.' }
     ]
   },
   {
@@ -128,7 +135,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Jakich skarbów szukały dzieci?', a: 'Miękkiego, pachnącego i o ciekawym kształcie', o: ['Złota, srebra i diamentów', 'Miękkiego, pachnącego i o ciekawym kształcie', 'Trzech kolorowych kamieni'], ex: 'Dziadek poprosił o coś miękkiego, coś pachnącego i coś o ciekawym kształcie.' },
-      { q: 'Co przypominał trzeci skarb?', a: 'Małą gwiazdę', o: ['Małą gwiazdę', 'Duże serce', 'Okrągłe słońce'], ex: 'Liść pod starym dębem przypominał małą gwiazdę.' }
+      { q: 'Co przypominał trzeci skarb?', a: 'Małą gwiazdę', o: ['Małą gwiazdę', 'Duże serce', 'Okrągłe słońce'], ex: 'Liść pod starym dębem przypominał małą gwiazdę.' },
+      { q: 'Dlaczego dzieci zostawiły skarby w lesie?', a: 'Aby inni też mogli je podziwiać', o: ['Aby inni też mogli je podziwiać', 'Bo nie miały plecaków', 'Bo zaczął padać śnieg'], ex: 'Dziadek wyjaśnił, że skarby natury należy zostawiać na miejscu, aby cieszyły także innych.' }
     ]
   },
   {
@@ -144,7 +152,8 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'What was Dot’s important rule?', a: 'Plants need time, water, and sunlight', o: ['Plants need sweets and music', 'Plants need time, water, and sunlight', 'Plants grow best in the dark'], ex: 'Dot explained that plants need time, water, and sunlight to grow.' },
-      { q: 'Why did Ben and Dot leave the seeds in the soil?', a: 'Because plants need time to grow', o: ['Because they forgot the seeds', 'Because plants need time to grow', 'Because the garden was closed'], ex: 'They did not pull up the seeds; they waited patiently for the green shoots.' }
+      { q: 'Why did Ben and Dot leave the seeds in the soil?', a: 'Because plants need time to grow', o: ['Because they forgot the seeds', 'Because plants need time to grow', 'Because the garden was closed'], ex: 'They did not pull up the seeds; they waited patiently for the green shoots.' },
+      { q: 'What appeared after many sunny days?', a: 'Green shoots', o: ['Green shoots', 'Blue flowers', 'Red apples'], ex: 'After many sunny days, green shoots appeared in the garden.' }
     ]
   }
 
