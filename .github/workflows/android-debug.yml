@@ -66,8 +66,10 @@ jobs:
           retention-days: 14
       - name: Install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 15
         with:
           api-level: 35
+          emulator-options: -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot
           target: google_apis
           arch: x86_64
           profile: pixel_2
