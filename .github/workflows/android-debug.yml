@@ -1,0 +1,102 @@
+name: VERDE'S WORLD Android debug package
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/**']
+    paths:
+      - 'index.html'
+      - 'bank.js'
+      - 'stories.js'
+      - 'theme.css'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'assets/**'
+      - 'icons/**'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'scripts/build-android-web.cjs'
+      - 'scripts/ensure-android-launcher.cjs'
+      - '.github/workflows/android-debug.yml'
+permissions:
+  contents: read
+jobs:
+  build-debug-apk:
+    name: Build and emulator-smoke-test debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools emulator'
+      - name: Install Capacitor dependencies
+        run: npm install --no-audit --no-fund
+      - name: Stage application assets
+        run: npm run build:web
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Synchronize web assets
+        run: npx cap sync android
+      - name: Ensure Android launcher activity exists
+        run: node scripts/ensure-android-launcher.cjs
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon --stacktrace assembleDebug; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then echo "Gradle build failed (attempt $attempt); retrying after dependency-service backoff."; sleep 25; fi
+          done
+          exit 1
+      - name: Upload debug APK for device testing
+        uses: actions/upload-artifact@v7
+        with:
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 90
+          archive: false
+      - name: Install and launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 25
+        env:
+          ANDROID_I_WANT_MY_TCG: 'yes'
+        with:
+          api-level: 35
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            set -eu
+            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+            test -s "$APK"
+            trap 'adb logcat -d -t 3000 > android-emulator-logcat.txt || true' EXIT
+            adb install -r "$APK"
+            adb shell am force-stop com.verdesworld.app || true
+            adb shell am start -W -n com.verdesworld.app/com.verdesworld.app.MainActivity | tee android-launch-result.txt
+            grep -q 'Status: ok' android-launch-result.txt
+            sleep 8
+            adb shell pidof com.verdesworld.app
+            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -F 'com.verdesworld.app'
+            adb shell dumpsys package com.verdesworld.app | grep -E 'versionName|versionCode|firstInstallTime'
+            adb logcat -d -t 3000 > android-emulator-logcat.txt
+      - name: Upload emulator diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: verdes-world-emulator-diagnostics
+          path: android-emulator-logcat.txt
+          if-no-files-found: ignore
+          retention-days: 7

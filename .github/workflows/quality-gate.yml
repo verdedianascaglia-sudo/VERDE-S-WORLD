@@ -1,0 +1,40 @@
+name: VERDE'S WORLD quality checks
+on:
+  push:
+    branches: [main, 'work/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  app-smoke:
+    name: App startup and gameplay smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Run app startup and gameplay smoke test
+        run: node scripts/smoke.cjs
+  editorial-quality-gate:
+    name: Editorial and structural release gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Run release quality gate
+        run: node scripts/qa.cjs
+      - name: Report logic template candidates (non-blocking triage)
+        run: node scripts/audit-logic-candidates.cjs
+      - name: Verify expanded semantic review queue (non-blocking triage)
+        run: node scripts/audit-semantic-review-queue.cjs
+      - name: Check language contamination and arithmetic consistency
+        run: node scripts/audit-content-consistency.cjs

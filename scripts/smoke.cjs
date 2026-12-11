@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+// Lightweight browser-free smoke test for app boot and one playable answer.
+const fs = require('node:fs');
+const vm = require('node:vm');
+const root = require('node:path').resolve(__dirname, '..');
+const read = p => fs.readFileSync(require('node:path').join(root, p), 'utf8');
+const index = read('index.html');
+const scripts = [...index.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+if (scripts.length !== 1) throw new Error('Expected exactly one inline application script');
+const elements = new Map();
+function element() {
+  const classes = new Set();
+  const classList = {
+    add(...names){ names.forEach(name=>classes.add(name)); },
+    remove(...names){ names.forEach(name=>classes.delete(name)); },
+    contains(name){ return classes.has(name); },
+    toggle(name, force){ const next=force===undefined?!classes.has(name):!!force; if(next)classes.add(name);else classes.delete(name);return next; }
+  };
+  const el = { children: [], style: {}, classList,
+    appendChild(child){ this.children.push(child); return child; },
+    querySelectorAll(){ return this.children; }, addEventListener(){}, textContent:'', innerHTML:'', value:'',
+    disabled:false, className:'' };
+  return el;
+}
+const local = new Map();
+let lastBlob=null;
+class FakeBlob { constructor(parts, options={}) { this.parts=parts; this.type=options.type||''; } }
+class FakeFileReader { readAsText(file) { this.result=file.content; if(this.onload)this.onload(); } }
+const document = {
+  visibilityState:'visible', documentElement:{dataset:{}},
+  getElementById(id){ if(!elements.has(id)) elements.set(id, element()); return elements.get(id); },
+  createElement(){ const el=element(); el.click=()=>{}; return el; }, addEventListener(){}, 
+};
+const context = {
+  __getLastBlob(){return lastBlob;},
+  console, document, navigator:{onLine:true}, localStorage:{
+    getItem(k){return local.get(k)||null;}, setItem(k,v){local.set(k,String(v));}, removeItem(k){local.delete(k);}
+  },
+  window:{addEventListener(){}}, URL:{createObjectURL(blob){lastBlob=blob;return 'blob:smoke';},revokeObjectURL(){}}, Blob:FakeBlob, FileReader:FakeFileReader, setTimeout(){}, alert(){}, confirm(){return true;}, location:{reload(){}}, Date, Math, JSON, Object, Array, String, Number, Set,
+};
+context.window.addEventListener = () => {}; 
+for (const match of index.matchAll(/\bid=[\"']([^\"']+)[\"']/g)) context[match[1]] = document.getElementById(match[1]);
+vm.createContext(context);
+vm.runInContext(read('bank.js')+'\n'+read('stories.js')+'\nglobalThis.STORIES=window.STORIES;\n'+scripts[0]+String.raw`
+const areas=['it','pl','en','brain'];
+if(TOPICS.brain.length!==10) throw new Error('Logic missions must be grouped into ten clear categories');
+if(BANK.brain.some(q=>!TOPICS.brain.includes(topicCategory(q)))) throw new Error('A logic exercise is not assigned to a visible category');
+const legacyCategory={};
+for(const q of BANK.brain){const category=topicCategory(q);if(legacyCategory[q.topic]&&legacyCategory[q.topic]!==category)throw new Error('A legacy topic splits across categories: '+q.topic);legacyCategory[q.topic]=category;}
+world='brain';
+state.mastery['brain::Deduzione']={right:15,total:20};
+if(mastery('Logic and deduction')!==75) throw new Error('Legacy logic-topic mastery was not preserved after grouping');
+state.errors['brain::Deduzione']=['brain-0334'];
+startLesson('Logic and deduction');
+if(!questions.some(q=>q.id==='brain-0334')) throw new Error('Legacy logic error was not carried into the grouped review');
+for(const area of areas){
+  if(!TOPICS[area].length) throw new Error('No mission topics for '+area);
+  for(const topic of TOPICS[area]){
+    if(!BANK[area].some(q=>area==='brain'?topicCategory(q)===topic:q.topic===topic)) throw new Error('Topic not reachable: '+area+'/'+topic);
+  }
+  if(!TOPICS[area].some(topic=>BANK[area].some(q=>q.topic===topic&&isPlayableQuestion(q)))) throw new Error('No playable mission in '+area);
+}
+for(const area of areas){
+  openWorld(area);
+  for(const topic of TOPICS[area]){
+    startLesson(topic);
+    if(!questions.length) throw new Error('Mission cannot start for '+area+'/'+topic+' at the initial progress level');
+    if(questions.some(q=>Number(q.level||1)>lessonLevel)) throw new Error('Lesson level does not match selected questions for '+area+'/'+topic);
+  }
+}
+openWorld('en');
+const playableTopic=TOPICS.en.find(topic=>BANK.en.some(q=>q.topic===topic&&isPlayableQuestion(q)));
+startLesson(playableTopic);
+if(!questions.length) throw new Error('Lesson did not load a question');
+const q=questions[0];
+const shownAnswer=q.a.toUpperCase();
+questions[0]={...q,a:q.a.toLowerCase(),opts:q.opts.map(option=>option===q.a?shownAnswer:option)};
+answerArea.children=[];
+showQuestion();
+const buttons=answerArea.children[0].children;
+const correct=buttons.find(button=>button.textContent===shownAnswer);
+if(!correct) throw new Error('Correct answer button missing');
+correct.onclick();
+checkAnswer();
+if(!localStorage.getItem('verdeWorldV1')) throw new Error('Answer did not persist to local storage');
+globalThis.__smokeResult={topics:Object.fromEntries(areas.map(a=>[a,TOPICS[a].length])),loadedQuestions:questions.length,persisted:true};
+openStories();
+if(storyList.children.length!==STORIES.length) throw new Error('Story library did not render every story');
+const completedStories=[];
+for(const story of STORIES){
+  openStory(story.id);
+  startStoryQuiz();
+  for(let i=0;i<story.quiz.length;i++){
+    const storyQuestion=story.quiz[i];
+    const visibleOptions=storyQuiz.children.slice(-storyQuestion.o.length);
+    const correctOption=visibleOptions.find(button=>button.textContent===storyQuestion.a);
+    if(!correctOption) throw new Error('Story quiz answer missing for '+story.id+' question '+i);
+    correctOption.onclick();
+    const nextStoryButton=storyQuiz.children[storyQuiz.children.length-1];
+    if(!nextStoryButton||typeof nextStoryButton.onclick!=='function') throw new Error('Story quiz next button missing for '+story.id);
+    nextStoryButton.onclick();
+  }
+  if(!state.readStories.includes(story.id)) throw new Error('Completed story was not saved: '+story.id);
+  completedStories.push(story.id);
+}
+globalThis.__smokeResult.stories={count:completedStories.length,allCompleted:true,languages:[...new Set(STORIES.map(story=>story.lang))]};
+`, context, {filename:'app-smoke.js'});
+
+if(index.includes('PIN iniziale: 1234') || index.includes('entra con PIN 1234')) throw new Error('Known default parent PIN is still exposed in the UI');
+vm.runInContext(String.raw`
+if(state.pin!==null) throw new Error('Fresh install must not create a default parent PIN');
+showParent();
+setupPin.value='8642';
+setupPinConfirm.value='8642';
+setupParentPin();
+if(state.pin!=='8642') throw new Error('First-use parent PIN setup did not persist the personal PIN');
+newPin.value='1234';
+newPinConfirm.value='1234';
+changePin();
+if(state.pin!=='8642') throw new Error('Changing the parent PIN must reject the legacy default');
+newPin.value='2468';
+newPinConfirm.value='1357';
+changePin();
+if(state.pin!=='8642') throw new Error('Mismatched confirmation must not change the parent PIN');
+newPin.value='2468';
+newPinConfirm.value='2468';
+changePin();
+if(state.pin!=='2468') throw new Error('Changing to a valid personal PIN failed');
+showParent();
+pinInput.value='1234';
+unlockParent();
+if(!parentData.classList.contains('hidden')||pinArea.classList.contains('hidden')) throw new Error('The legacy default PIN unlocked the parent area');
+pinInput.value='2468';
+unlockParent();
+if(parentData.classList.contains('hidden')) throw new Error('The configured personal PIN did not unlock the parent area');
+
+if(normalizeState({pin:'1234'}).pin!==null) throw new Error('Legacy default PIN must require reconfiguration');
+pinInput.value='1234';
+unlockParent();
+if(state.pin!=='2468') throw new Error('A failed default-PIN attempt changed the configured PIN');
+globalThis.__smokeResult.parentPin={noDefault:true,firstUseSetup:true,legacyDefaultRequiresSetup:true};
+`, context);
+
+vm.runInContext(String.raw`exportData();
+const backupBlob=__getLastBlob();
+if(!backupBlob || backupBlob.type!=='application/json') throw new Error('Backup export did not create a JSON blob');
+const exported=JSON.parse(backupBlob.parts.join(''));
+if(exported.app!=='VERDES-WORLD'||exported.formatVersion!==1||!exported.data) throw new Error('Backup envelope is invalid');
+if(Object.prototype.hasOwnProperty.call(exported.data,'pin')) throw new Error('Backup export must not contain the local parent PIN');
+const validBackup={app:'VERDES-WORLD',formatVersion:1,exportedAt:new Date().toISOString(),data:{stars:42,sessions:5,mastery:{'en::Grammar':{right:4,total:5}},errors:{'en::Grammar':['en-0001']},readStories:['story-1'],pin:'4321'}};
+importData({target:{files:[{size:JSON.stringify(validBackup).length,content:JSON.stringify(validBackup)}],value:'selected'}});
+if(state.stars!==42||state.sessions!==5||state.mastery['en::Grammar'].right!==4||state.pin!=='2468') throw new Error('Valid backup did not restore progress while preserving the device-local parent PIN');
+const backupWithoutPin={app:'VERDES-WORLD',formatVersion:1,exportedAt:new Date().toISOString(),data:{stars:43,sessions:6,mastery:{'en::Grammar':{right:5,total:6}},errors:{},readStories:[]}};
+importData({target:{files:[{size:JSON.stringify(backupWithoutPin).length,content:JSON.stringify(backupWithoutPin)}],value:'selected'}});
+if(state.stars!==43||state.sessions!==6||state.pin!=='2468') throw new Error('Local PIN was not preserved when importing a backup without a PIN');
+const before=localStorage.getItem('verdeWorldV1');
+importData({target:{files:[{size:14,content:'{"broken":'}],value:'selected'}});
+if(localStorage.getItem('verdeWorldV1')!==before) throw new Error('Malformed backup modified existing progress');
+importData({target:{files:[{size:1024*1024+1,content:'{}'}],value:'selected'}});
+if(localStorage.getItem('verdeWorldV1')!==before) throw new Error('Oversized backup modified existing progress');
+globalThis.__smokeResult.backup={exported:true,validRestore:true,malformedPreservesProgress:true,oversizePreservesProgress:true};
+
+`, context);
+
+async function verifyOfflineNavigation() {
+  const handlers={};
+  const store=new Map();
+  const deletedCaches=[];
+  const self={location:{origin:'https://app.test'},clients:{claim:async()=>{}},addEventListener:(name,fn)=>{handlers[name]=fn;},skipWaiting:async()=>{}};
+  const keyOf=request=>typeof request==='string'?request:request.url;
+  const caches={
+    async open(name){return {async addAll(paths){for(const path of paths)store.set(new URL(path,'https://app.test/').href,{cached:path});},async put(request,response){store.set(keyOf(request),response);}};},
+    async keys(){return ['unrelated-app-cache','verdes-world-shell-v6'];},
+    async delete(name){deletedCaches.push(name);return true;},
+    async match(request){const key=keyOf(request);return store.get(key)||[...store.entries()].find(([k])=>k.endsWith(new URL(key,'https://app.test/').pathname))?.[1]||null;}
+  };
+  vm.runInNewContext(read('sw.js'),{self,caches,fetch:async()=>{throw new Error('simulated offline');},URL,Response:{error:()=>({offlineError:true})},Promise});
+  let pending;
+  handlers.install({waitUntil(p){pending=p;}});
+  await pending;
+  const cachedHome=await caches.match('./index.html');
+  if(!cachedHome)throw new Error('Service worker install did not precache the app shell');
+  handlers.activate({waitUntil(p){pending=p;}});
+  await pending;
+  if(deletedCaches.length!==1||deletedCaches[0]!=='verdes-world-shell-v6')throw new Error('Service worker must preserve caches belonging to other apps and remove only its own previous version');
+  let responsePromise=null;
+  handlers.fetch({request:{method:'GET',mode:'navigate',url:'https://app.test/'},respondWith(p){responsePromise=p;}});
+  if(!responsePromise)throw new Error('Service worker did not intercept same-origin navigation');
+  const response=await responsePromise;
+  if(response!==cachedHome)throw new Error('Offline navigation did not return cached app shell');
+  let intercepted=false;
+  handlers.fetch({request:{method:'GET',mode:'navigate',url:'https://outside.test/'},respondWith(){intercepted=true;}});
+  if(intercepted)throw new Error('Service worker intercepted cross-origin navigation');
+  context.__smokeResult.offline={shellPrecached:true,navigationFallback:true,crossOriginIgnored:true,unrelatedCachesPreserved:true};
+}
+verifyOfflineNavigation().then(()=>console.log(JSON.stringify(context.__smokeResult,null,2))).catch(error=>{console.error(error);process.exitCode=1;});
