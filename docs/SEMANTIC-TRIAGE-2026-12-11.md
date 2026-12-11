@@ -13,11 +13,11 @@ La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 131 record distribuiti in 8 fa
 | BRAIN-TEMPLATE-81 | 31 | Sottrazioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
 | BRAIN-TEMPLATE-112 | 3 | Tabelline dell'8 | Ripasso mirato di fatti moltiplicativi; mantenere varietà di strategie |
 | BRAIN-TEMPLATE-115 | 7 | Divisione in parti uguali con adesivi | Stessa struttura di condivisione; variare contesti o richiedere ragionamento aggiuntivo |
-| BRAIN-TEMPLATE-122 | 20 | Gruppi uguali descritti come sacchetti di biglie | Famiglia prioritaria: ridurre la ripetizione del contesto e alternare rappresentazioni e problemi inversi |
+| BRAIN-TEMPLATE-122 | 15 | Gruppi uguali descritti come sacchetti di biglie | Famiglia prioritaria: ridurre la ripetizione del contesto e alternare rappresentazioni e problemi inversi |
 
 ## Aggiornamento dopo diversificazione
 
-Cinque esercizi della famiglia delle sequenze sono stati riscritti con gli stessi ID (`brain-0039`, `brain-0044`, `brain-0045`, `brain-0046`, `brain-0047`): pattern alternato, conteggio all'indietro, termine mancante, alternanza di incrementi e due sequenze intrecciate. Le risposte sono state ricontrollate rispetto alle opzioni (quattro opzioni distinte e una sola risposta corretta). La coda automatica è stata rigenerata: 131 record candidati restano da valutare; la riduzione di cinque candidati non certifica l'intera famiglia come semanticamente distinta.
+Cinque esercizi della famiglia delle sequenze sono stati riscritti con gli stessi ID (`brain-0039`, `brain-0044`, `brain-0045`, `brain-0046`, `brain-0047`): pattern alternato, conteggio all'indietro, termine mancante, alternanza di incrementi e due sequenze intrecciate. Le risposte sono state ricontrollate rispetto alle opzioni (quattro opzioni distinte e una sola risposta corretta). La coda automatica è stata rigenerata: 126 record candidati restano da valutare; la riduzione di cinque candidati non certifica l'intera famiglia come semanticamente distinta.
 
 ## Decisioni di triage
 
@@ -44,3 +44,8 @@ Altri cinque esercizi della famiglia delle sequenze sono stati riscritti, conser
 ### Diversificazione dei problemi a gruppi uguali
 
 Cinque problemi della famiglia delle biglie sono stati trasformati in contesti distinti, mantenendo gli ID: biscotti distribuiti su piatti (`brain-0213`), posti in file di teatro (`brain-0215`), matite in confezioni (`brain-0217`), fiori in vasi (`brain-0219`) e conchiglie raccolte da bambini (`brain-0221`). La struttura matematica resta la moltiplicazione come gruppi uguali; cambiano contesto e formulazione. Risposte e distrattori sono stati verificati. La coda scende da 136 a 131 record, non certificati come duplicati.
+
+
+### Terzo lotto di diversificazione — problemi a gruppi uguali
+
+Cinque record della famiglia `BRAIN-TEMPLATE-122` sono stati riscritti conservando gli ID: `brain-0223` (divisione equa tra bambini), `brain-0225` (ripartizione in scatole), `brain-0227` (numero di gruppi da un totale), `brain-0229` (confronto tra prodotti commutati) e `brain-0231` (ragionamento su righe coperte). Sono stati verificati calcoli, risposta corretta, quattro opzioni distinte e livello. La coda passa da 131 a 126 record; la revisione semantica indipendente resta aperta.
