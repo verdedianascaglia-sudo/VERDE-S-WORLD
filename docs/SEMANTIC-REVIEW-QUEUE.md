@@ -5,10 +5,10 @@ La banca contiene 1.600 record (400 per area). Un raggruppamento aggiuntivo dei 
 
 Dimensioni delle famiglie:
 - 52 record: modello di consegna "What number comes next?" (include sequenze e alcuni item che richiedono classificazione/problemi; necessita separazione editoriale).
-- 32 record: modello di calcolo mentale additivo.
+- 24 record: modello di calcolo mentale additivo.
 - 31 record: modello di sottrazione mentale.
-- 31 record: problemi di gruppi di biglie in sacchetti.
-- 9 record: problemi di divisione equa di adesivi.
+- 25 record: problemi di gruppi di biglie in sacchetti.
+- 7 record: problemi di divisione equa di adesivi.
 - 3 record: moltiplicazioni mentali con consegna a schema fisso.
 - 2 record: riconoscimento di multipli di 5.
 - 2 record: altra consegna di sequenza numerica.
