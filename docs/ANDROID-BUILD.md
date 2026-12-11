@@ -64,3 +64,8 @@ Una build precedente è fallita per risposte HTTP 429 (rate limit) da Maven Cent
 ## Distribuzione anticipata dell'APK debug — 11 dicembre 2026
 
 Il workflow ora carica l'artefatto APK debug immediatamente dopo la compilazione e prima del test emulatore. In questo modo il pacchetto di prova rimane disponibile anche se l'avvio dell'emulatore impiega troppo tempo o fallisce. Il file resta non firmato per distribuzione: serve solo a collaudi tecnici. Il run `48746669321` è stato avviato con questa modifica ed è ancora in corso; nessun esito di build/emulatore è ancora attribuito.
+
+
+## Controllo emulatore con timeout controllato
+
+Il runner emulatore ora usa configurazione headless esplicita (GPU software, niente audio/animazioni/snapshot) e timeout di 15 minuti per il singolo passaggio. Questo evita che il job resti indefinitamente bloccato; un timeout resta un fallimento del test, non un PASS. Il workflow pubblica l'APK debug prima del test emulatore, così l'artefatto resta disponibile anche se il test fallisce.
