@@ -1,5 +1,5 @@
 // =========================================================================
-// STORIE ILLUSTRATE CON LETTURA VOCALE INTEGRALE (IT / PL / EN)
+// STORIE INTERATTIVE CON LETTURA VOCALE (IT / PL / EN)
 // =========================================================================
 window.STORIES = [
   {
@@ -15,7 +15,7 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Dove viveva la civetta Olivia?', a: 'In cima a una grande quercia', o: ['In cima a una grande quercia', 'Dentro una grotta al mare', 'Sopra il tetto di un castello'], ex: 'Il primo paragrafo racconta che Olivia viveva in cima a una grande quercia.' },
-      { q: 'Cosa faceva apparire le parole nel libro misterioso?', a: 'Sussurrare una storia gentile', o: ['Sussurrare una storia gentile', 'Bagnare le pagine con l’acqua', 'Disegnare con un gessetto'], ex: 'Appena Olivia sussurrava una storia gentile, le parole apparivano luminose.' }
+      { q: 'Cosa scriveva Olivia nel suo taccuino?', a: 'Le parole nuove', o: ['Le parole nuove', 'I numeri delle case', 'I nomi dei fiori'], ex: 'Olivia scriveva nel taccuino le parole nuove che ascoltava a scuola.' }
     ]
   },
   {
@@ -31,7 +31,7 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Quale lettera era scappata nel prato?', a: 'La lettera H', o: ['La lettera H', 'La lettera Z', 'La lettera Q'], ex: 'Tutte le lettere H erano scappate a fare una passeggiata!' },
-      { q: 'Quale di queste parole si scrive con la H?', a: 'formiche', o: ['formiche', 'formice', 'fiori'], ex: 'Formica al plurale diventa formiche, con la H per mantenere il suono duro.' }
+      { q: 'Dove rimise Verde le lettere H?', a: 'In ho, hai, ha, hanno e in chi, che, ghi, ghe', o: ['In ho, hai, ha, hanno e in chi, che, ghi, ghe', 'Alla fine di tutte le parole', 'Solo all’inizio dei nomi'], ex: 'Verde rimise la H nelle forme del verbo avere e nei gruppi chi, che, ghi e ghe.' }
     ]
   },
   {
@@ -47,7 +47,7 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Gdzie mieszkał mały smok?', a: 'W starym zamku na górze', o: ['W starym zamku na górze', 'Nad wielkim morzem', 'W małym lesie'], ex: 'Mały smok mieszkał w starym zamku na wysokiej górze.' },
-      { q: 'Co bardzo lubił robić smok?', a: 'Czytać książki i pić herbatę', o: ['Czytać książki i pić herbatę', 'Grać w piłkę nożną', 'Spać cały dzień'], ex: 'Smok bardzo lubił czytać książki i pić ciepłą herbatę.' }
+      { q: 'Co robił wróbel każdego ranka?', a: 'Śpiewał wesołą piosenkę', o: ['Śpiewał wesołą piosenkę', 'Budował zamek', 'Pływał w rzece'], ex: 'Każdego ranka wróbel przylatywał do róży i śpiewał wesołą piosenkę.' }
     ]
   },
   {
@@ -63,7 +63,7 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Kto siedział na dużym kamieniu?', a: 'Zielona żaba', o: ['Zielona żaba', 'Biały królik', 'Czarny kot'], ex: 'Na dużym kamieniu siedziała zielona żaba.' },
-      { q: 'Co zjedli na trawie?', a: 'Kanapki z serem i jabłka', o: ['Kanapki z serem i jabłka', 'Lody i czekoladę', 'Zupę i chleb'], ex: 'Zjedli kanapki z serem oraz czerwone jabłka.' }
+      { q: 'Dlaczego Burek szczekał wesoło?', a: 'Chciał się przywitać, ale nie chciał ich wystraszyć', o: ['Chciał się przywitać, ale nie chciał ich wystraszyć', 'Zobaczył wielki statek', 'Szukał swojej miski'], ex: 'Burek zaszczekał wesoło, ale nie chciał wystraszyć żaby ani jeża.' }
     ]
   },
   {
@@ -79,7 +79,7 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'What colour are Pip’s eyes?', a: 'Green', o: ['Green', 'Blue', 'Brown'], ex: 'Pip has a red tail and bright green eyes.' },
-      { q: 'What does Pip eat in the afternoon?', a: 'A sweet banana', o: ['A sweet banana', 'A red apple', 'Chocolate cake'], ex: 'In the afternoon Pip eats a sweet banana.' }
+      { q: 'Where does Pip sit in the afternoon?', a: 'Under a big palm tree', o: ['Under a big palm tree', 'Inside a blue boat', 'On top of a mountain'], ex: 'In the afternoon Pip sits under a big palm tree.' }
     ]
   },
   {
@@ -95,7 +95,7 @@ window.STORIES = [
     ],
     quiz: [
       { q: 'Where are Maya and Leo?', a: 'In their treehouse', o: ['In their treehouse', 'At the beach', 'In the kitchen'], ex: 'Maya and her brother Leo are in their wooden treehouse.' },
-      { q: 'How many colours do they count in the rainbow?', a: 'Seven', o: ['Seven', 'Five', 'Ten'], ex: 'They count seven colours together!' }
+      { q: 'What does Maya draw?', a: 'A purple elephant', o: ['A purple elephant', 'A yellow train', 'A green robot'], ex: 'Maya draws a purple elephant with big ears.' }
     ]
   }
   ,
