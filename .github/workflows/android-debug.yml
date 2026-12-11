@@ -53,10 +53,15 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: |
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             if ./gradlew --no-daemon --stacktrace assembleDebug; then exit 0; fi
-            if [ "$attempt" -lt 3 ]; then echo "Gradle build failed (attempt $attempt); retrying after dependency-service backoff."; sleep 25; fi
+            if [ "$attempt" -lt 5 ]; then
+              delay=$((attempt * 45))
+              echo "Gradle build failed (attempt $attempt/5); waiting ${delay}s before retrying after a Maven repository rate limit or transient dependency outage."
+              sleep "$delay"
+            fi
           done
+          echo "Android build failed after five attempts; inspect dependency repository availability and Gradle logs."
           exit 1
       - name: Upload debug APK for device testing
         uses: actions/upload-artifact@v7
