@@ -62,28 +62,18 @@ for(const area of areas){
   }
   if(!TOPICS[area].some(topic=>BANK[area].some(q=>topicCategory(q,area)===topic&&isPlayableQuestion(q)))) throw new Error('No playable mission in '+area);
 }
+state.errors={};state.recent={};
 for(const area of areas){
   openWorld(area);
   for(const topic of TOPICS[area]){
     startLesson(topic);
     if(!questions.length) throw new Error('Mission cannot start for '+area+'/'+topic+' at the initial progress level');
     if(questions.some(q=>Number(q.level||1)>lessonLevel)) throw new Error('Lesson level does not match selected questions for '+area+'/'+topic);
-  if(area==='it'&&topic==='Lessico e vocabolario'){
-    const firstIds=questions.map(q=>q.id);
+    const firstMissionIds=questions.map(q=>q.id);
     startLesson(topic);
-    const secondIds=questions.map(q=>q.id);
-    if(firstIds.some(id=>secondIds.includes(id)))throw new Error('Italian vocabulary repeats questions immediately across consecutive missions');
-    const vocabulary=BANK.it.filter(q=>topicCategory(q,'it')===topic);
-    if(vocabulary.length<30)throw new Error('Italian vocabulary mission was not properly consolidated');
-  }
-  if(area==='it'&&topic==='Lessico e vocabolario'){
-    const firstIds=questions.map(q=>q.id);
-    startLesson(topic);
-    const secondIds=questions.map(q=>q.id);
-    if(firstIds.some(id=>secondIds.includes(id)))throw new Error('Italian vocabulary repeats questions immediately across consecutive missions');
-    const vocabulary= BANK.it.filter(q=>topicCategory(q,'it')===topic);
-    if(vocabulary.length<30)throw new Error('Italian vocabulary mission was not properly consolidated');
-  }
+    const secondMissionIds=questions.map(q=>q.id);
+    if(firstMissionIds.some(id=>secondMissionIds.includes(id))) throw new Error('Immediate repeat found in consecutive missions for '+area+'/'+topic);
+    if(area==='it'&&topic==='Lessico e vocabolario'&&BANK.it.filter(q=>topicCategory(q,'it')===topic).length<30) throw new Error('Italian vocabulary mission was not properly consolidated');
   }
 }
 openWorld('pl');
