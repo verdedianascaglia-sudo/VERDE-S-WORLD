@@ -31,3 +31,11 @@ Il workflow si attiva manualmente o quando cambiano file applicativi sul branch 
 
 ## Collaudo
 Installare l'APK debug solo su un dispositivo di test. Eseguire il protocollo in `ANDROID-DEVICE-ACCEPTANCE.md`, registrare modello, Android, WebView/Chrome, commit e risultato di ogni test. Non inserire APK debug in una release pubblica.
+
+
+## Aggiornamento 11 dicembre 2026 — run più recente
+
+- Quality gate sul commit `0de02f46926d21b946decec31016e5429f4d8b9e`: entrambi i job completati con successo (smoke test di avvio/gioco; gate editoriale/strutturale, inclusa la coerenza della coda semantica).
+- Run Android `48745168330`: generazione e sincronizzazione del progetto Capacitor completate; build APK ancora in esecuzione all'ultima verifica. Installazione/avvio in emulatore non ancora iniziati; nessun PASS emulator attribuito.
+- Il run Android precedente `48743998944` non ha fornito un esito conclusivo del test emulatore al momento della verifica.
+- La firma release richiede una chiave custodita fuori dal repository e segreti Actions configurati dal proprietario. Procedura e prerequisiti in `docs/ANDROID-RELEASE-SIGNING.md`.
