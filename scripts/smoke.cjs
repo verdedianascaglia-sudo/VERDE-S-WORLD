@@ -18,7 +18,7 @@ function element() {
   };
   const el = { children: [], style: {}, classList,
     appendChild(child){ this.children.push(child); return child; },
-    querySelectorAll(){ return this.children; }, addEventListener(){}, textContent:'', innerHTML:'', value:'',
+    querySelectorAll(){ return this.children; }, setAttribute(name,value){ this[name]=String(value); }, getAttribute(name){ return this[name]??null; }, addEventListener(){}, textContent:'', innerHTML:'', value:'',
     disabled:false, className:'' };
   return el;
 }
