@@ -1,0 +1,26 @@
+# Build Android — primo APK di collaudo
+
+## Tecnologia
+La PWA viene impacchettata con Capacitor 9. Il progetto Android è generato in CI a partire dai file web correnti; il wrapper non converte l'app in un'applicazione nativa completa e non fornisce da solo autenticazione forte. Capacitor richiede Node 24 o superiore e Android SDK/Android Studio per il target Android; il progetto Android può essere generato con `npx cap add android` e sincronizzato con `npx cap sync`. Riferimenti: documentazione ufficiale Capacitor [ambiente](https://capacitorjs.com/docs/getting-started/environment-setup), [installazione](https://capacitorjs.com/docs/getting-started) e [Android](https://capacitorjs.com/docs/android).
+
+## Flusso CI
+Il workflow `.github/workflows/android-debug.yml`:
+1. installa le dipendenze Capacitor;
+2. copia gli asset web in `www/`;
+3. genera il progetto Android;
+4. sincronizza gli asset;
+5. esegue `assembleDebug`;
+6. pubblica l'APK debug come artefatto GitHub Actions per 14 giorni.
+
+Il workflow si attiva manualmente o quando cambiano file applicativi sul branch `work/**`.
+
+## Limiti del primo artefatto
+- È un APK debug per test interni, non una release firmata per distribuzione.
+- Non è un AAB per Google Play.
+- Non contiene una configurazione di firma release né segreti.
+- Non sostituisce installazione e prova su Samsung Galaxy Tab.
+- La generazione del progetto in CI deve essere verificata al primo run; il successo della PWA non garantisce quello del wrapper nativo.
+- La protezione dell'area genitore rimane quella della PWA finché non viene implementata una componente nativa con Android Keystore/BiometricPrompt.
+
+## Collaudo
+Installare l'APK debug solo su un dispositivo di test. Eseguire il protocollo in `ANDROID-DEVICE-ACCEPTANCE.md`, registrare modello, Android, WebView/Chrome, commit e risultato di ogni test. Non inserire APK debug in una release pubblica.
