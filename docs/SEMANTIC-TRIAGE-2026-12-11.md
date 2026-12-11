@@ -1,0 +1,32 @@
+# Triage semantico dei candidati logici — 11 dicembre 2026
+
+## Esito della ricognizione
+
+La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 146 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
+
+| Famiglia | Record | Contenuto osservato | Valutazione preliminare |
+|---|---:|---|---|
+| BRAIN-TEMPLATE-01 | 24 | Addizioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
+| BRAIN-TEMPLATE-25 | 2 | Proprietà dei multipli (5 e 3) | Obiettivi distinti; non sostituire per sola somiglianza |
+| BRAIN-TEMPLATE-27 | 52 | Sequenze numeriche con incrementi variabili | Famiglia prioritaria: verificare distribuzione, strategie e progressione; variare una parte dei quesiti se il percorso risulta monotono |
+| BRAIN-TEMPLATE-79 | 2 | Pattern numerici con multipli | Contenuto affine alle sequenze, ma non duplicato testuale |
+| BRAIN-TEMPLATE-81 | 31 | Sottrazioni a mente con operandi variabili | Esercizi di fluenza intenzionali; controllare la concentrazione nel percorso |
+| BRAIN-TEMPLATE-112 | 3 | Tabelline dell'8 | Ripasso mirato di fatti moltiplicativi; mantenere varietà di strategie |
+| BRAIN-TEMPLATE-115 | 7 | Divisione in parti uguali con adesivi | Stessa struttura di condivisione; variare contesti o richiedere ragionamento aggiuntivo |
+| BRAIN-TEMPLATE-122 | 25 | Gruppi uguali descritti come sacchetti di biglie | Famiglia prioritaria: ridurre la ripetizione del contesto e alternare rappresentazioni e problemi inversi |
+
+## Decisioni di triage
+
+1. Nessuno dei 146 record viene etichettato come duplicato semantico confermato sulla sola base del template.
+2. Le famiglie di fluenza (addizione, sottrazione e tabelline) possono essere utili per automatizzare i calcoli; la revisione deve controllare dose, distribuzione e progressione, non eliminare la pratica ripetuta in quanto tale.
+3. Le famiglie di sequenze e gruppi uguali meritano la prima revisione editoriale: variare strategie richieste, rappresentazioni, contesti e trasferimento, non soltanto numeri e nomi.
+4. Le modifiche devono conservare gli ID esistenti, i tag storici e la mappatura dei progressi.
+5. Ogni sostituzione richiede controllo di risposta corretta, distrattori, spiegazione e livello. La verifica automatica resta un controllo di regressione, non una certificazione pedagogica.
+
+## Prossimo protocollo di revisione
+
+Per ogni record, un revisore deve registrare: `KEEP`, `REWRITE` o `REPLACE`; abilità effettivamente esercitata; differenza rispetto agli altri record della famiglia; livello cognitivo; eventuale ambiguità; verifica indipendente della soluzione. Le sostituzioni devono introdurre un obiettivo o una strategia realmente diversa, mantenendo la difficoltà adatta alla progressione.
+
+## Limiti
+
+Questa è una ricognizione strutturale della coda corrente, non una revisione pedagogica indipendente. Non certifica che i 1.600 esercizi siano semanticamente tutti distinti e non sostituisce la valutazione di un pedagogista.
