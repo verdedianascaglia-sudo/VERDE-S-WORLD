@@ -1,26 +1,28 @@
-VERDE'S WORLD — DOWNLOAD SU GALAXY TAB
+VERDE'S WORLD — INSTALLAZIONE SU SAMSUNG GALAXY TAB
 
-Per installare l'app direttamente dal tablet:
-1. Apri https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/workflows/android-debug.yml
-2. Accedi a GitHub.
-3. Apri il run Android più recente con esito verde Success.
-4. In fondo alla pagina, in Artifacts, tocca app-debug.apk. Il file viene scaricato direttamente, senza ZIP.
-5. Apri Archivio / My Files > Download > app-debug.apk e installa. Se richiesto, autorizza l'installazione da Chrome o My Files.
-6. Prima di aggiornare una versione già installata, esporta un backup dei progressi.
+INSTALLAZIONE CONSIGLIATA CON CHROME (PWA)
+1. Sul tablet apri Chrome e visita https://verdedianascaglia-sudo.github.io/VERDE-S-WORLD/.
+2. Attendi che la schermata iniziale sia caricata completamente mentre sei online.
+3. Apri il menu di Chrome (⋮) e scegli “Installa app” oppure “Aggiungi a schermata Home”, se disponibile.
+4. Avvia VERDE'S WORLD dalla nuova icona. Per il primo uso offline, apri prima online i quattro mondi e almeno una storia per consentire il salvataggio dei contenuti.
+5. Verifica poi la modalità aereo: il controllo automatico del Service Worker è superato, ma la prova fisica offline sul Galaxy Tab resta da eseguire.
+6. Esporta periodicamente un backup dei progressi e conservalo in un luogo sicuro.
 
-La build disponibile in Actions è una versione DEBUG per collaudo, non una release firmata per distribuzione. La guida completa è docs/INSTALL-GALAXY-TAB.md.
+APK ANDROID (SOLO COLLAUDO)
+Il workflow Android genera un APK DEBUG non firmato per distribuzione. Non è una release definitiva né un APK certificato per Google Play. Se il tablet blocca l'installazione, usa la PWA con Chrome e rispetta le impostazioni e le restrizioni del dispositivo; non aggirarle.
+Guida: docs/INSTALL-GALAXY-TAB.md
 
 ---
 
 VERDE'S WORLD — STATO ATTUALE (11 DICEMBRE 2026)
 
-- Database: 1.600 esercizi (400 per area). Ultimo lotto: 16 quesiti logici/aritmetici sostituiti con attività semanticamente più varie; restano 146 candidati di template nell'area logica, da valutare manualmente. Coda: docs/SEMANTIC-REVIEW-QUEUE.csv.
-- Revisione PL/EN: scheda pronta per 800 quesiti in docs/PL-EN-EDITORIAL-REVIEW.csv; la revisione indipendente madrelingua non è ancora certificata.
+- Database: 1.600 esercizi (400 per area) e 12 storie interattive (4 per lingua). Gli ultimi interventi hanno corretto consegne ambigue, un quesito polacco privo del testo di riferimento e alcune ridondanze inglesi.
+- Revisione PL/EN: controlli strutturali su tutti gli 800 quesiti superati; revisione editoriale AI mirata e correzioni applicate. La revisione indipendente madrelingua non è certificata.
 - Revisione pedagogica: scheda pronta per 1.600 quesiti in docs/PEDAGOGICAL-REVIEW-1600.csv; valutazione esterna ancora aperta.
 - Privacy Git: branch ricostruito senza cronologia raster raggiungibile dai riferimenti correnti; vecchi blob ancora recuperabili tramite SHA. Repository pubblico: richiedere purga a GitHub Support e renderlo temporaneamente privato prima di ulteriore diffusione. Vedere docs/FORENSIC-HISTORY-REWRITE-2026-12-11.md.
-- Android: wrapper Capacitor 9 e workflow per APK debug. APK debug di test generato: run Actions `48742486336` (artefatto valido per 14 giorni). Non è un APK release firmato né un AAB e non è ancora stato installato sul tablet. Vedere docs/ANDROID-BUILD.md.
+- Android: wrapper Capacitor 9 e workflow per APK debug. Compilazione APK e test emulatore sono ancora in verifica; non dichiarare il test Android superato finché il workflow più recente non termina. APK debug non è una release firmata né un AAB. Vedere docs/ANDROID-BUILD.md.
 - Autenticazione: PIN PWA non è autenticazione forte. Vedere docs/LOCAL-PARENT-AUTH-ARCHITECTURE.md.
-- PR #1: aperta e draft, non unita. Nessun deploy Pages eseguito.
+- PR #1: aperta e draft, non unita. GitHub Pages è pubblicato; la versione web è accessibile all'indirizzo indicato sopra.
 
 AGGIORNAMENTO — SNAPSHOT AUDIT BANCA
 - 1.600 esercizi: 400 per area, 1.600 ID univoci, zero domande testualmente duplicate e zero spiegazioni identiche.
@@ -374,7 +376,7 @@ AGGIORNAMENTO REVISIONE EDITORIALE
 - Revisione madrelingua, audit semantico completo e collaudo fisico Galaxy Tab restano aperti.
 
 VERDE'S WORLD — BUILD DI SVILUPPO
-PWA educativa per bambini: quattro mondi, sei storie, progressi locali, ripasso degli errori, area genitore e backup JSON.
+PWA educativa per bambini: quattro mondi, dodici storie, progressi locali, ripasso degli errori, area genitore e backup JSON.
 
 STATO MISURATO DEL PROGETTO
 - Banca dati: 1.600 esercizi, 400 per area (italiano, polacco, inglese, intelligenza/logica).
