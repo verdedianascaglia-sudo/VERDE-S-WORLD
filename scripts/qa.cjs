@@ -163,7 +163,7 @@ const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechSta
 if (!storySpeechBody.includes('La lettura vocale non è disponibile in questo browser.') || !storySpeechBody.includes('voice-unavailable')) fail.push('story-tts-fallback-missing');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v27")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v28")) fail.push('service-worker-cache-version-not-bumped');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
 
@@ -176,7 +176,7 @@ const storyLanguageCounts = { it: 0, pl: 0, en: 0 };
 for (const s of stories) {
   if (storyLanguageCounts[s.lang] !== undefined) storyLanguageCounts[s.lang]++;
   if (!Array.isArray(s.paragraphs) || s.paragraphs.length < 3 || s.paragraphs.some(p => typeof p !== 'string' || p.trim().length < 35)) fail.push('story-reading-content-too-short:' + (s.id || 'unknown'));
-  if (!Array.isArray(s.quiz) || s.quiz.length < 2) fail.push('story-quiz-too-short:' + (s.id || 'unknown'));
+  if (!Array.isArray(s.quiz) || s.quiz.length < 3) fail.push('story-quiz-needs-three-questions:' + (s.id || 'unknown'));
   for (const q of s.quiz || []) {
     if (!Array.isArray(q.o) || q.o.length !== 3 || new Set(q.o.map(normalize)).size !== 3) fail.push('story-quiz-options-invalid:' + s.id);
   }
