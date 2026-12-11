@@ -3,7 +3,7 @@
 ## Ultimo ciclo verificato
 - Cronologia: branch di lavoro ricostruito su `main` con snapshot corrente; il diff è ora un solo commit ahead. Il repository è tuttora pubblico e i vecchi file raster sono ancora leggibili usando i vecchi SHA dei commit: la bonifica server-side non è completa. Consultare `FORENSIC-HISTORY-REWRITE-2026-12-11.md`.
 - Riferimenti enumerati: due branch, nessun tag, PR #1 head/merge refs. I tree correnti di main, branch e merge ref non contengono file raster.
-- Area logica: creato `SEMANTIC-REVIEW-QUEUE.csv`; dopo la prima sostituzione di 8 problemi ripetitivi restano 154 candidati in 8 famiglie di template numerici. Non sono duplicati confermati.
+- Area logica: creato `SEMANTIC-REVIEW-QUEUE.csv`; dopo la prima sostituzione di 8 problemi ripetitivi restano 146 candidati in 8 famiglie di template numerici. Non sono duplicati confermati.
 - Revisione PL/EN: creato `PL-EN-EDITORIAL-REVIEW.csv` con tutti gli 800 record.
 - Revisione pedagogica: creato `PEDAGOGICAL-REVIEW-1600.csv` con tutti i 1.600 record.
 - Sicurezza: documentato che il PIN client-side non può fornire autenticazione forte. Per protezione reale offline è necessario un componente Android nativo con Android Keystore/BiometricPrompt o un'altra architettura fidata.
@@ -12,7 +12,7 @@
 ## Gate ancora aperti
 1. Rendere temporaneamente privato il repository e richiedere a GitHub Support la purga dei due blob storici; verificare che i vecchi URL non siano più recuperabili.
 2. Ottenere revisione effettiva da revisori indipendenti PL/EN e pedagogici; i CSV sono strumenti di lavoro, non certificazioni.
-3. Valutare i 154 candidati e sostituire le varianti non didatticamente distinte, mantenendo compatibilità dei progressi.
+3. Valutare i 146 candidati e sostituire le varianti non didatticamente distinte, mantenendo compatibilità dei progressi.
 4. Sviluppare l'autenticazione nativa e cifratura locale se il requisito di sicurezza reale resta obbligatorio.
 5. Generare, firmare e installare il pacchetto Android; completare test Galaxy Tab, TalkBack, voci offline, backup/ripristino.
 
