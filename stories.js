@@ -60,14 +60,14 @@ window.STORIES = [
     title: 'Przygoda nad rzeką',
     icon: '🐸',
     paragraphs: [
-      'W słoneczną sobotę Kasia i jej pies Burek poszli na spacer nad rzekę. Woda była czysta i błyszczała w słońcu.',
-      'Na dużym kamieniu siedziała zielona żaba, a obok niej szedł powoli mały jeż. Burek zaszczekał wesoło, ale nie chciał ich wystraszyć.',
-      'Potem usiedli na trawie i zjedli pyszne kanapki z serem oraz czerwone jabłka.'
+      'W słoneczną sobotę Kasia wybrała się ze swoim psem Burkiem na spacer nad rzekę. Woda była czysta i błyszczała w słońcu.',
+      'Na dużym kamieniu siedziała zielona żaba, a obok niej powoli wędrował mały jeż. Burek zaszczekał radośnie, ale nie chciał ich wystraszyć.',
+      'Po spacerze Kasia usiadła na trawie i zjadła pyszną kanapkę z serem oraz czerwone jabłko. Burek położył się obok niej.'
     ],
     quiz: [
       { q: 'Kto siedział na dużym kamieniu?', a: 'Zielona żaba', o: ['Zielona żaba', 'Biały królik', 'Czarny kot'], ex: 'Na dużym kamieniu siedziała zielona żaba.' },
       { q: 'Dlaczego Burek szczekał wesoło?', a: 'Chciał się przywitać, ale nie chciał ich wystraszyć', o: ['Chciał się przywitać, ale nie chciał ich wystraszyć', 'Zobaczył wielki statek', 'Szukał swojej miski'], ex: 'Burek zaszczekał wesoło, ale nie chciał wystraszyć żaby ani jeża.' },
-      { q: 'Gdzie Kasia, Burek i pozostali odpoczęli po spacerze?', a: 'Na trawie', o: ['Na trawie', 'W starej stodole', 'Na łodzi'], ex: 'Po spacerze usiedli na trawie i zjedli kanapki oraz jabłka.' }
+      { q: 'Gdzie Kasia odpoczęła po spacerze?', a: 'Na trawie', o: ['Na trawie', 'W starej stodole', 'Na łodzi'], ex: 'Po spacerze Kasia usiadła na trawie.' }
     ]
   },
   {
