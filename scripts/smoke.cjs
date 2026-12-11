@@ -100,10 +100,16 @@ for(const story of STORIES){
   startStoryQuiz();
   for(let i=0;i<story.quiz.length;i++){
     const storyQuestion=story.quiz[i];
-    const visibleOptions=storyQuiz.children.slice(-storyQuestion.o.length);
+    const optionsGroup=storyQuiz.children.find(node=>node.className==='options story-options');
+    if(!optionsGroup||optionsGroup.role!=='group'||!optionsGroup['aria-label']) throw new Error('Story quiz options are not grouped accessibly for '+story.id);
+    const visibleOptions=storyQuiz.querySelectorAll('.option');
+    if(visibleOptions.some(button=>button['aria-pressed']!=='false')) throw new Error('Story quiz options must start unselected for '+story.id);
     const correctOption=visibleOptions.find(button=>button.textContent===storyQuestion.a);
     if(!correctOption) throw new Error('Story quiz answer missing for '+story.id+' question '+i);
     correctOption.onclick();
+    if(correctOption['aria-pressed']!=='true'||visibleOptions.some(button=>button!==correctOption&&button['aria-pressed']!=='false')) throw new Error('Story quiz selected answer state was not announced for '+story.id);
+    const status=storyQuiz.children.find(node=>node.getAttribute&&node.getAttribute('role')==='status');
+    if(!status||status.getAttribute('aria-live')!=='polite') throw new Error('Story quiz feedback is not announced accessibly for '+story.id);
     const nextStoryButton=storyQuiz.children[storyQuiz.children.length-1];
     if(!nextStoryButton||typeof nextStoryButton.onclick!=='function') throw new Error('Story quiz next button missing for '+story.id);
     nextStoryButton.onclick();
