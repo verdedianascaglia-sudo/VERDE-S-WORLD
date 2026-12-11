@@ -74,7 +74,7 @@ const explanationRegressions = {
   'brain-0389': ['ice cream', 'shade'],
   'brain-0392': ['4 + 6', '10'],
 };
-const foreignBrainExplanation = /\\b(?:najpierw|potem|wszystkie|podpowiedź|przekątna|skręty|stoi|segue|prima|calzini|scarpe|cappotto|tazza|rossa|davanti|quindi|fila)\\b/i;
+const foreignBrainExplanation = /\b(?:najpierw|potem|wszystkie|podpowiedź|przekątna|skręty|stoi|segue|prima|calzini|scarpe|cappotto|tazza|rossa|davanti|quindi|fila)\b/i;
 for (const [area, rows] of Object.entries(bank)) {
   for (const q of rows) {
     if (area === 'brain' && foreignBrainExplanation.test(q.why)) fail.push('foreign-language-brain-explanation:' + q.id);
