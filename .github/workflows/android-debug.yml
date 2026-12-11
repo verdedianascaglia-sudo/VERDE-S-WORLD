@@ -20,8 +20,9 @@ permissions:
   contents: read
 jobs:
   build-debug-apk:
-    name: Build unsigned-debug APK for device testing
+    name: Build and emulator-smoke-test unsigned debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -58,10 +59,25 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: |
-            adb install android/app/build/outputs/apk/debug/app-debug.apk
+            set -eu
+            test -s android/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell monkey -p com.verdesworld.app 1
-            sleep 8
-            adb shell pidof com.verdesworld.app
+            sleep 10
+            if ! adb shell pidof com.verdesworld.app; then
+              adb logcat -d -t 800 > android-emulator-logcat.txt
+              echo 'App process did not remain alive after launch.'
+              exit 1
+            fi
+            adb shell dumpsys package com.verdesworld.app | grep -E 'versionName|versionCode|firstInstallTime' || true
+      - name: Upload emulator diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdes-world-emulator-diagnostics
+          path: android-emulator-logcat.txt
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
