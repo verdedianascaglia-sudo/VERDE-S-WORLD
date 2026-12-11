@@ -2,7 +2,7 @@
 
 ## Esito della ricognizione
 
-La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 131 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
+La coda `docs/SEMANTIC-REVIEW-QUEUE.csv` contiene 121 record distribuiti in 8 famiglie. Il controllo automatico individua somiglianze di consegna/risposta, non duplicati semantici confermati.
 
 | Famiglia | Record | Contenuto osservato | Valutazione preliminare |
 |---|---:|---|---|
