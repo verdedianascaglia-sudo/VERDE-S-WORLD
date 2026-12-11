@@ -16,7 +16,7 @@ Dimensioni delle famiglie:
 La coda completa con ID, consegna, risposta e spiegazione è in `SEMANTIC-REVIEW-QUEUE.csv`.
 
 ## Interpretazione
-Questi 162 record sono **candidati da rivedere**, non 162 duplicati semantici confermati. Le operazioni e i valori possono differire e l'esercizio ripetuto può essere utile per la pratica; tuttavia, la specifica del progetto chiede di non contare come nuovi esercizi semplici sostituzioni di numeri, nomi o colori. Ogni record va valutato per obiettivo e operazione cognitiva, non solo per testo.
+Questi 154 record sono **candidati da rivedere**, non 162 duplicati semantici confermati. Le operazioni e i valori possono differire e l'esercizio ripetuto può essere utile per la pratica; tuttavia, la specifica del progetto chiede di non contare come nuovi esercizi semplici sostituzioni di numeri, nomi o colori. Ogni record va valutato per obiettivo e operazione cognitiva, non solo per testo.
 
 ## Regola decisionale
 Per ogni item:
@@ -27,4 +27,4 @@ Per ogni item:
 5. Conservare gli ID e i topic quando possibile; se cambia il topic, verificare la mappatura dei progressi storici in `topicCategory` e `lessonId`.
 6. Rieseguire QA, smoke test, audit aritmetico e verifica delle spiegazioni.
 
-Non è stata ancora sostituita nessuna delle 162 voci in questa passata: la coda evita di modificare la banca senza una verifica dei livelli, delle risposte e della compatibilità dei progressi.
+Primo lotto applicato: sostituiti 8 problemi basati sullo stesso schema dei sacchetti/biglie e degli adesivi con problemi a più passaggi, divisione equa, tempo, perimetro/area e sottrazione contestuale. Gli ID e il topic legacy `Word problems` sono stati conservati per non alterare la mappatura dei progressi. Restano 154 candidati in coda; la revisione completa e le ulteriori sostituzioni sono ancora aperte.
