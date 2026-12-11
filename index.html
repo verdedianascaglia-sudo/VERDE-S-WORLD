@@ -107,7 +107,7 @@ const TOPICS=Object.fromEntries(["it","pl","en","brain"].map(area=>{const availa
 function topicMatches(q,topic){return topicCategory(q,world)===topic;}
 const normalizeOption=value=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim();
 function isPlayableQuestion(q){return !!q&&typeof q.q==="string"&&q.q.trim()&&typeof q.a==="string"&&q.a.trim()&&typeof q.why==="string"&&q.why.trim()&&Array.isArray(q.opts)&&q.opts.length===4&&q.opts.every(o=>typeof o==="string"&&o.trim())&&q.opts.some(o=>normalizeOption(o)===normalizeOption(q.a))&&new Set(q.opts.map(normalizeOption)).size===4&&!q.opts.some(o=>/^(opzione|option|odpowiedź)\s*\d+$/i.test(o.trim()));}
-const STATE_VERSION=3;
+const STATE_VERSION=4;
 let state=loadState(),saveFailed=false,world="it",lesson=null,lessonLevel=1,questions=[],qi=0,right=0,answer="",done=false,activeStory=null,storyQi=0,storyScore=0;
 function safeCount(v){const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(1000000,Math.floor(n))):0}
 function normalizeState(x){
@@ -130,11 +130,11 @@ function normalizeState(x){
  const recent={};if(s.recent&&typeof s.recent==="object"&&!Array.isArray(s.recent)){for(const [k,v] of Object.entries(s.recent).slice(0,100)){if(/^(it|pl|en|brain)::.{1,100}$/.test(k)&&Array.isArray(v))recent[k]=[...new Set(v.filter(id=>typeof id==="string"&&/^[\w-]{1,80}$/.test(id)))].slice(0,20)}}
  return {version:STATE_VERSION,stars:safeCount(s.stars),sessions:safeCount(s.sessions),pin:/^\d{4,8}$/.test(String(s.pin||""))&&String(s.pin)!=="1234"?String(s.pin):null,mastery,errors,recent,readStories:Array.isArray(s.readStories)?[...new Set(s.readStories.filter(x=>typeof x==="string"&&x.length<=100))].slice(0,500):[],lastSaved:typeof s.lastSaved==="string"?s.lastSaved:null};
 }
-function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem("verdeWorldV1")||"{}"))}catch(e){return normalizeState({})}}
+function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem("verdeWorldV2")||"{}"))}catch(e){return normalizeState({})}}
 function save(){
  const timestamp=new Date().toISOString();
  try{
-  localStorage.setItem("verdeWorldV1",JSON.stringify({...state,version:STATE_VERSION,lastSaved:timestamp}));
+  localStorage.setItem("verdeWorldV2",JSON.stringify({...state,version:STATE_VERSION,lastSaved:timestamp}));
   state.version=STATE_VERSION;state.lastSaved=timestamp;saveFailed=false;
  }
  catch(e){saveFailed=true;console.error("Salvataggio locale non riuscito",e);}
@@ -187,6 +187,6 @@ function renderStats(){let html=`<div class="stat"><b>⭐ ${state.stars||0}</b><
 function changePin(){let p=newPin.value;if(!/^\d{4,8}$/.test(p)||p==="1234"){alert("Scegli un PIN personale da 4 a 8 cifre, diverso dal codice predefinito.");return}if(p!==newPinConfirm.value){alert("I due PIN non coincidono.");return}state.pin=p;save();newPin.value="";newPinConfirm.value="";alert("PIN aggiornato.")}
 function exportData(){const backupData={...state};delete backupData.pin;const backup={app:"VERDES-WORLD",formatVersion:1,exportedAt:new Date().toISOString(),data:backupData};let blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="verdes-world-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function importData(e){let f=e.target.files?.[0];if(!f)return;if(f.size>1024*1024){alert("Il backup supera il limite di 1 MB.");e.target.value="";return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),payload=x?.app==="VERDES-WORLD"&&x?.formatVersion===1?x.data:x;if(!payload||typeof payload!=="object"||Array.isArray(payload)||(!("stars"in payload)&&!("mastery"in payload)&&!("sessions"in payload)))throw 0;const restored=normalizeState(payload);restored.pin=state.pin||null;if(!Object.keys(restored.mastery).length&&!Object.keys(restored.errors).length&&!restored.sessions&&!restored.stars&&!restored.readStories.length)throw 0;state=restored;save();alert("Backup verificato e importato. I progressi sono stati ripristinati.");renderStats();updateStars()}catch(_){alert("Backup non valido o incompatibile. I progressi attuali non sono stati modificati.")}finally{e.target.value=""}};r.onerror=()=>{alert("Non riesco a leggere il file selezionato.");e.target.value=""};r.readAsText(f)}
-function resetData(){if(confirm("Vuoi cancellare tutti i progressi? Esporta prima un backup.")){localStorage.removeItem("verdeWorldV1");location.reload()}}
+function resetData(){if(confirm("Vuoi cancellare tutti i progressi? Esporta prima un backup.")){localStorage.removeItem("verdeWorldV2");location.reload()}}
 updateStars();setConnectionStatus();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready).catch(err=>console.warn("Service worker non disponibile",err)));
 </script></body></html>
