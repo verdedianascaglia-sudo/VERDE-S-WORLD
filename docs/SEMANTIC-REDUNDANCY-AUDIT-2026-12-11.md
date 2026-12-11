@@ -68,3 +68,12 @@ La scansione è stata ripetuta direttamente su `bank.js` con questo criterio: no
 | **Totale** | **42** | **102** |
 
 Il controllo è ora riproducibile con `node scripts/audit-logic-candidates.cjs` ed è eseguito in GitHub Actions come report non bloccante. Non elimina né modifica esercizi: numeri diversi possono richiedere calcoli diversi e costituire pratica intenzionale. La revisione pedagogica deve valutare se ciascuna variante consolida un'abilità necessaria o ripete inutilmente lo stesso obiettivo.
+
+
+## Aggiornamento successivo — diversificazione logica e riduzione candidati
+
+- Sostituiti 10 quesiti della lunga serie di progressioni aritmetiche (ID mantenuti) con attività su materiali trasparenti, magnetismo, bisogni delle piante, sicurezza stradale, lettura di dati, classificazione dei mammiferi, ciclo vitale della farfalla, frazioni, risparmio idrico e misure di capacità.
+- Totale invariato: 400 esercizi logici e 1.600 esercizi complessivi.
+- La coda di revisione basata sui template è scesa da 106 a 96 record in 8 famiglie. Si tratta di candidati generati da euristiche, non di duplicati semantici confermati.
+- Le attività sostitutive mantengono il livello originario e quattro opzioni; la verifica completa di correttezza, unicità e coerenza è demandata al gate CI del commit che contiene queste modifiche.
+- L'utente riferisce che l'app è stata provata sul Samsung Galaxy Tab e sembra funzionare; questo è un riscontro pratico positivo, ma non equivale ancora al protocollo completo offline/backup/ripristino sul dispositivo.
