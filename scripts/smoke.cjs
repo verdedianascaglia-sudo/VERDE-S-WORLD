@@ -25,6 +25,7 @@ function element() {
   return el;
 }
 const local = new Map();
+let failStorageWrites=false;
 let lastBlob=null;
 class FakeBlob { constructor(parts, options={}) { this.parts=parts; this.type=options.type||''; } }
 class FakeFileReader { readAsText(file) { this.result=file.content; if(this.onload)this.onload(); } }
@@ -35,8 +36,9 @@ const document = {
 };
 const context = {
   __getLastBlob(){return lastBlob;},
+  __setStorageFailure(value){failStorageWrites=!!value;},
   console, document, navigator:{onLine:true}, localStorage:{
-    getItem(k){return local.get(k)||null;}, setItem(k,v){local.set(k,String(v));}, removeItem(k){local.delete(k);}
+    getItem(k){return local.get(k)||null;}, setItem(k,v){if(failStorageWrites)throw new Error('simulated quota exceeded');local.set(k,String(v));}, removeItem(k){local.delete(k);}
   },
   window:{addEventListener(){}}, URL:{createObjectURL(blob){lastBlob=blob;return 'blob:smoke';},revokeObjectURL(){}}, Blob:FakeBlob, FileReader:FakeFileReader, setTimeout(){}, alert(){}, confirm(){return true;}, location:{reload(){}}, Date, Math, JSON, Object, Array, String, Number, Set,
 };
@@ -235,6 +237,16 @@ if(localStorage.getItem('verdeWorldV1')!==before) throw new Error('Malformed bac
 importData({target:{files:[{size:1024*1024+1,content:'{}'}],value:'selected'}});
 if(localStorage.getItem('verdeWorldV1')!==before) throw new Error('Oversized backup modified existing progress');
 globalThis.__smokeResult.backup={exported:true,validRestore:true,malformedPreservesProgress:true,oversizePreservesProgress:true};
+const savedTimestamp=state.lastSaved;
+context.__setStorageFailure(true);
+state.stars++;
+save();
+if(state.lastSaved!==savedTimestamp)throw new Error('Failed storage write falsely advanced the last-saved timestamp');
+if(!connectionStatus.textContent.includes('progressi non salvati'))throw new Error('Failed storage write was not visible in the connection status');
+context.__setStorageFailure(false);
+save();
+if(!state.lastSaved||!connectionStatus.textContent.includes('salvato')||connectionStatus.textContent.includes('non salvati'))throw new Error('Successful retry did not clear the unsaved-progress warning');
+globalThis.__smokeResult.persistenceFailure={failureVisible:true,noFalseSavedTimestamp:true,recoveryClearsWarning:true};
 
 `, context);
 
