@@ -106,6 +106,7 @@ else {
  } catch(e){fail.push('mission-category-runtime:'+e.message);}
 }
 if (!index.includes('function isPlayableQuestion(q)')) fail.push('playable-question-validator-missing');
+if (!index.includes('function recommendedTopicLevel(area,topic)') || !index.includes('pool.find(q=>q.id===id)')) fail.push('per-mission-difficulty-or-level-safe-review-missing');
 if (!index.includes('function goWorld(){renderLessons();screen("world")}')) fail.push('world-return-navigation-missing');
 if (!index.includes('function startErrorReview()') || !index.includes('function updateReviewErrors()')) fail.push('dedicated-mistake-review-missing');
 const playable = {};
