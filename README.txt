@@ -1,3 +1,13 @@
+VERDE'S WORLD — STATO ATTUALE (11 DICEMBRE 2026)
+
+- Database: 1.600 esercizi (400 per area). Ultimo lotto: 16 quesiti logici/aritmetici sostituiti con attività semanticamente più varie; restano 146 candidati di template nell'area logica, da valutare manualmente. Coda: docs/SEMANTIC-REVIEW-QUEUE.csv.
+- Revisione PL/EN: scheda pronta per 800 quesiti in docs/PL-EN-EDITORIAL-REVIEW.csv; la revisione indipendente madrelingua non è ancora certificata.
+- Revisione pedagogica: scheda pronta per 1.600 quesiti in docs/PEDAGOGICAL-REVIEW-1600.csv; valutazione esterna ancora aperta.
+- Privacy Git: branch ricostruito senza cronologia raster raggiungibile dai riferimenti correnti; vecchi blob ancora recuperabili tramite SHA. Repository pubblico: richiedere purga a GitHub Support e renderlo temporaneamente privato prima di ulteriore diffusione. Vedere docs/FORENSIC-HISTORY-REWRITE-2026-12-11.md.
+- Android: wrapper Capacitor 9 e workflow per APK debug. Non è un APK release firmato né un AAB. Vedere docs/ANDROID-BUILD.md.
+- Autenticazione: PIN PWA non è autenticazione forte. Vedere docs/LOCAL-PARENT-AUTH-ARCHITECTURE.md.
+- PR #1: aperta e draft, non unita. Nessun deploy Pages eseguito.
+
 AGGIORNAMENTO — SNAPSHOT AUDIT BANCA
 - 1.600 esercizi: 400 per area, 1.600 ID univoci, zero domande testualmente duplicate e zero spiegazioni identiche.
 - Livelli L1/L2/L3: IT 173/199/28; PL 226/154/20; EN 227/153/20; logica 149/218/33.
