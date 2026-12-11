@@ -20,11 +20,11 @@ if (!fs.existsSync(javaPath)) {
     '',
     'public class MainActivity extends BridgeActivity {}',
     ''
-  ].join('\\n'));
+  ].join('\n'));
 }
 
 let xml = fs.readFileSync(manifestPath, 'utf8');
-const launcherFilter = /<intent-filter>[\\s\\S]*?<action\\s+android:name="android\\.intent\\.action\\.MAIN"\\s*\\/>[\\s\\S]*?<category\\s+android:name="android\\.intent\\.category\\.LAUNCHER"\\s*\\/>[\\s\\S]*?<\\/intent-filter>/;
+const launcherFilter = /<intent-filter>[\s\S]*?<action\s+android:name="android\.intent\.action\.MAIN"\s*\/>[\s\S]*?<category\s+android:name="android\.intent\.category\.LAUNCHER"\s*\/>[\s\S]*?<\/intent-filter>/;
 if (!launcherFilter.test(xml)) {
   const activityBlock = [
     '        <activity',
@@ -39,9 +39,9 @@ if (!launcherFilter.test(xml)) {
     '                <category android:name="android.intent.category.LAUNCHER" />',
     '            </intent-filter>',
     '        </activity>'
-  ].join('\\n');
-  if (/<\\/application>/.test(xml)) {
-    xml = xml.replace(/<\\/application>/, activityBlock + '\\n    </application>');
+  ].join('\n');
+  if (/<\/application>/.test(xml)) {
+    xml = xml.replace(/<\/application>/, activityBlock + '\n    </application>');
   } else {
     throw new Error('Tag application non trovato nel manifest Android.');
   }
