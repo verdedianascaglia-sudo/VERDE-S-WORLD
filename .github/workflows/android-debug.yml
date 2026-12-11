@@ -35,8 +35,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Configure Gradle dependency cache
-        uses: gradle/actions/setup-gradle@v4
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
@@ -49,6 +47,8 @@ jobs:
         run: npx cap add android
       - name: Synchronize web assets
         run: npx cap sync android
+      - name: Ensure Android launcher activity exists
+        run: node scripts/ensure-android-launcher.cjs
       - name: Build debug APK
         working-directory: android
         run: |
@@ -81,7 +81,9 @@ jobs:
             set -eu
             test -s android/app/build/outputs/apk/debug/app-debug.apk
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.verdesworld.app | tee android-launch-result.txt
+            aapt dump badging android/app/build/outputs/apk/debug/app-debug.apk | tee android-apk-badging.txt
+            grep -q 'launchable-activity' android-apk-badging.txt
+            adb shell am start -W -n com.verdesworld.app/com.verdesworld.app.MainActivity | tee android-launch-result.txt
             grep -q 'Status: ok' android-launch-result.txt
             sleep 5
             adb logcat -d -t 2000 > android-emulator-logcat.txt
@@ -89,7 +91,7 @@ jobs:
             adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -F 'com.verdesworld.app'
       - name: Upload emulator diagnostics on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: verdes-world-emulator-diagnostics
           path: android-emulator-logcat.txt
