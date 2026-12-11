@@ -92,6 +92,24 @@ for(const area of areas){
       if(!(state.errors[lessonId(topic)]||[]).includes(intentionallyWrong)) throw new Error('Recent incorrect answer was lost instead of being deferred for review in '+area+'/'+topic);
       previousMissionIds=currentMissionIds;
     }
+    // Complete every category, not just the first category in each world.
+    state.errors={};
+    state.recent??={};
+    state.recent[lessonId(topic)]=[];
+    state.mastery??={};
+    state.mastery[lessonId(topic)]={right:0,total:0};
+    startLesson(topic);
+    const completionIds=questions.map(q=>q.id);
+    const sessionsBefore=state.sessions||0;
+    if(!completionIds.length||new Set(completionIds).size!==completionIds.length) throw new Error('Full mission starts with repeated or empty questions in '+area+'/'+topic);
+    for(let i=0;i<completionIds.length;i++){
+      if(qi!==i||questions[qi].id!==completionIds[i]) throw new Error('Full mission stalled or skipped a question in '+area+'/'+topic+'/'+i);
+      const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
+      if(!correctButton) throw new Error('Correct answer missing in full mission '+area+'/'+topic+'/'+i);
+      correctButton.onclick();checkAnswer();nextQuestion();
+    }
+    const labels=UI[area]||UI.it;
+    if((state.sessions||0)!==sessionsBefore+1||qi!==questions.length||![labels.perfect,labels.completed].includes(resultTitle.textContent)) throw new Error('Full mission did not complete exactly once in '+area+'/'+topic);
     if(area==='it'&&topic==='Lessico e vocabolario'&&BANK.it.filter(q=>topicCategory(q,'it')===topic).length<30) throw new Error('Italian vocabulary mission was not properly consolidated');
   }
 }
