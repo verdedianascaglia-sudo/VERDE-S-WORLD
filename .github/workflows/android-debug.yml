@@ -83,24 +83,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          script: |
-            set -eu
-            APK="$PWD/android/app/build/outputs/apk/debug/app-debug.apk"
-            echo "Emulator working directory: $PWD"
-            echo "Checking APK at: $APK"
-            ls -lah "$(dirname "$APK")"
-            test -s "$APK"
-            LOG="$PWD/android-emulator-logcat.txt"
-            trap 'adb logcat -d -t 3000 > "$LOG" || true' EXIT
-            adb install -r "$APK"
-            adb shell am force-stop com.verdesworld.app || true
-            adb shell am start -W -n com.verdesworld.app/com.verdesworld.app.MainActivity | tee android-launch-result.txt
-            grep -q 'Status: ok' android-launch-result.txt
-            sleep 8
-            adb shell pidof com.verdesworld.app
-            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -F 'com.verdesworld.app'
-            adb shell dumpsys package com.verdesworld.app | grep -E 'versionName|versionCode|firstInstallTime'
-            adb logcat -d -t 3000 > "$LOG"
+          script: bash "$GITHUB_WORKSPACE/scripts/android-emulator-smoke.sh"
       - name: Upload emulator diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v7
