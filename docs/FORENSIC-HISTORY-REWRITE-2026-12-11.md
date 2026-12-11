@@ -32,7 +32,7 @@ Il branch di lavoro è stato ricostruito come snapshot del tree corrente, con pa
 - Nuovo head: `1d7ee048d173beee31d5f2c982bdf775fb250db1`.
 - Tree mantenuto: `3b226f5c544b8b796cba39411c4dda854aca1249`.
 - PR #1 è stata aggiornata al nuovo head; il merge ref sintetico è stato rigenerato con parent `main` e il nuovo head.
-- Dopo il rewrite, il confronto con `main` mostra 1 commit ahead e 0 behind. I file e le modifiche correnti sono stati mantenuti nello snapshot.
+- Subito dopo il rewrite, il confronto con `main` mostrava 1 commit ahead e 0 behind. Dopo i successivi interventi di sviluppo e documentazione, il confronto aggiornato mostra 42 commit ahead, 0 behind e 40 file modificati. I vecchi 762 commit non fanno più parte della catena di first-parent del branch di lavoro.
 - CI sul nuovo head: job di smoke test e gate editoriale/strutturale entrambi superati.
 
 ## Limite critico: gli oggetti storici sono ancora recuperabili
@@ -40,6 +40,14 @@ Il branch di lavoro è stato ricostruito come snapshot del tree corrente, con pa
 Dopo la riscrittura, GitHub ha ancora consentito di leggere i due file storici usando i vecchi SHA dei commit e il parametro di encoding base64. Questo significa che i blob **non sono ancora stati eliminati fisicamente dal server**: non sono più raggiungibili dai riferimenti Git enumerati, ma i vecchi oggetti possono restare disponibili fino alla garbage collection o alla rimozione assistita da GitHub.
 
 La bonifica è quindi **parziale, non completa**. Poiché il repository è pubblico, il proprietario dovrebbe temporaneamente renderlo privato tramite GitHub Settings e contattare GitHub Support chiedendo la rimozione dei dati sensibili dalla cache/oggetti storici, citando i due blob e i commit sopra. Anche dopo la rimozione server-side non è possibile cancellare copie già scaricate, fork o cloni di terzi.
+
+
+## Verifica successiva — head corrente
+- Head branch/PR: `41fea42ddeab4f50e041210ab79131bc116f38aa`.
+- Riferimenti osservati: due branch (`main`, `work/verde-world-rebuild`), due riferimenti PR (`head`, `merge`), nessun tag.
+- Tree del branch head e tree del merge ref: nessun file raster.
+- Confronto aggiornato con main: 42 commit ahead, 0 behind, 40 file.
+- I vecchi commit e blob continuano a essere leggibili per SHA diretti: il rewrite ha tolto i riferimenti Git noti, non ha cancellato gli oggetti server-side.
 
 ## Verifiche finali ancora necessarie
 1. Rendere temporaneamente privato il repository finché GitHub non conferma la rimozione degli oggetti.
