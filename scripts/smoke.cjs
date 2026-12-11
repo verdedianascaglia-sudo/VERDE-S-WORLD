@@ -78,6 +78,8 @@ for(const area of areas){
     startLesson(topic);
     if(!questions.length) throw new Error('Mission cannot start for '+area+'/'+topic+' at the initial progress level');
     if(questions.some(q=>Number(q.level||1)>lessonLevel)) throw new Error('Lesson level does not match selected questions for '+area+'/'+topic);
+    const eligibleCount=BANK[area].filter(q=>topicCategory(q,area)===topic&&isPlayableQuestion(q)&&Number(q.level||1)<=lessonLevel).length;
+    if(questions.length!==Math.min(8,eligibleCount)) throw new Error('Mission did not offer the maximum available fresh challenges for '+area+'/'+topic);
     let previousMissionIds=questions.map(q=>q.id);
     for(let replay=2;replay<=5;replay++){
       const intentionallyWrong=previousMissionIds[0];
