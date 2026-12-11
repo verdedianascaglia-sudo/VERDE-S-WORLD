@@ -3,7 +3,7 @@
 ## Stato attuale
 
 - Il progetto Android viene generato da Capacitor 9 in CI.
-- È disponibile il flusso APK debug non firmato per collaudo.
+- È disponibile il flusso APK debug per collaudo. Gradle firma automaticamente il pacchetto debug con una chiave debug temporanea dell'ambiente CI; non è firmato con una chiave release del proprietario e non è adatto alla distribuzione.
 - Non è ancora disponibile una release APK firmata né un Android App Bundle (AAB).
 - Non esistono credenziali di firma nel repository e non devono essere aggiunte ai file tracciati.
 - L'app esporta e importa un backup JSON manuale dei progressi; l'esportazione esclude il PIN. Il backup non è una sincronizzazione automatica né una copia cloud.
@@ -28,7 +28,7 @@ Prima di firmare una release:
 6. installare la release su un dispositivo di prova e aggiornare da una versione precedente;
 7. pubblicare solo dopo i gate privacy, contenuti, autenticazione e collaudo reale.
 
-Non usare una chiave debug per la distribuzione.
+Non usare una chiave debug per la distribuzione. La chiave debug generata in CI può cambiare tra build e non garantisce aggiornamenti in-place: conservare il backup dei progressi prima di installare o aggiornare.
 
 ## Backup e ripristino offline
 
