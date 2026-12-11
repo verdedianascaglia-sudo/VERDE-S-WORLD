@@ -34,5 +34,7 @@ jobs:
         run: node scripts/qa.cjs
       - name: Report logic template candidates (non-blocking triage)
         run: node scripts/audit-logic-candidates.cjs
+      - name: Verify expanded semantic review queue (non-blocking triage)
+        run: node scripts/audit-semantic-review-queue.cjs
       - name: Check language contamination and arithmetic consistency
         run: node scripts/audit-content-consistency.cjs
