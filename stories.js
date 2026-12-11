@@ -147,4 +147,58 @@ window.STORIES = [
       { q: 'Why did Ben and Dot leave the seeds in the soil?', a: 'Because plants need time to grow', o: ['Because they forgot the seeds', 'Because plants need time to grow', 'Because the garden was closed'], ex: 'They did not pull up the seeds; they waited patiently for the green shoots.' }
     ]
   }
+
+  ,
+  {
+    id: 'st_it_4',
+    lang: 'it',
+    badge: '🇮🇹 Italiano · Livello 4',
+    title: 'La mappa del vento',
+    icon: '🧭',
+    paragraphs: [
+      'Nel villaggio sul lago, Mia trovò una piccola mappa infilata in una bottiglia vuota. Non mostrava strade o case: aveva disegnati tre alberi, una collina e una grande freccia.',
+      'Mia seguì la mappa con il nonno. Sotto il primo albero sentirono il vento fischiare tra i rami. Sulla collina videro girare una girandola rossa. Vicino al lago trovarono un aquilone impigliato in un cespuglio.',
+      'Il nonno aiutò Mia a liberare l’aquilone senza spezzare i rami. Quando il vento lo sollevò di nuovo, Mia capì il segreto della mappa: indicava i luoghi in cui il vento si faceva sentire meglio.'
+    ],
+    quiz: [
+      { q: 'Che cosa trovò Mia nella bottiglia?', a: 'Una piccola mappa', o: ['Una piccola mappa', 'Una fotografia', 'Una lettera lunga'], ex: 'Mia trovò una mappa con tre alberi, una collina e una freccia.' },
+      { q: 'Che cosa girava sulla collina?', a: 'Una girandola rossa', o: ['Una girandola rossa', 'Una ruota blu', 'Un ombrello giallo'], ex: 'Sulla collina Mia vide girare una girandola rossa.' },
+      { q: 'Che cosa indicava davvero la mappa?', a: 'I luoghi dove il vento si sentiva meglio', o: ['Il posto di un tesoro d’oro', 'I luoghi dove il vento si sentiva meglio', 'La strada per la scuola'], ex: 'La mappa indicava i luoghi in cui il vento si faceva sentire meglio.' }
+    ]
+  },
+  {
+    id: 'st_pl_4',
+    lang: 'pl',
+    badge: '🇵🇱 Polski · Poziom 4',
+    title: 'Tajemnica małego dzwonka',
+    icon: '🔔',
+    paragraphs: [
+      'W poniedziałek rano Zosia zauważyła, że przy furtce nie ma małego mosiężnego dzwonka. Zwykle dzwonił cicho, kiedy ktoś wchodził do ogrodu.',
+      'Dziewczynka poszła za śladami na miękkiej ziemi. Najpierw zobaczyła kilka piórek pod ławką, potem małe wgłębienia obok doniczki. Na końcu usłyszała delikatne brzęczenie wśród liści porzeczki.',
+      'Pod krzewem siedział kos. Dzwonek zaczepił się o jego luźną wstążkę, gdy ptak zbierał gałązki do gniazda. Zosia ostrożnie uwolniła wstążkę i zawiesiła dzwonek z powrotem. Kos odleciał, a ogród znów cicho zadźwięczał.'
+    ],
+    quiz: [
+      { q: 'Czego brakowało przy furtce?', a: 'Małego mosiężnego dzwonka', o: ['Małego mosiężnego dzwonka', 'Czerwonej doniczki', 'Drewnianej ławki'], ex: 'Zosia zauważyła, że przy furtce nie ma małego mosiężnego dzwonka.' },
+      { q: 'Gdzie Zosia usłyszała brzęczenie?', a: 'Wśród liści porzeczki', o: ['Wśród liści porzeczki', 'Pod ławką', 'Na dachu domu'], ex: 'Na końcu usłyszała delikatne brzęczenie wśród liści porzeczki.' },
+      { q: 'Dlaczego dzwonek znalazł się przy kosie?', a: 'Zaczepił się o luźną wstążkę', o: ['Kos schował go w gnieździe', 'Zaczepił się o luźną wstążkę', 'Wiatr strącił go z furtki'], ex: 'Dzwonek zaczepił się o luźną wstążkę, gdy kos zbierał gałązki.' }
+    ]
+  },
+  {
+    id: 'st_en_4',
+    lang: 'en',
+    badge: '🇬🇧 English · Level 4',
+    title: 'The Clockwork Kite',
+    icon: '🪁',
+    paragraphs: [
+      'Ella found a curious kite in her aunt’s workshop. It had tiny wooden gears on its tail and a small paper note that said, “A kite needs a steady breeze, not a storm.”',
+      'Ella took it to the hill with her cousin Sam. They watched the trees first. The leaves moved gently, so Ella held the string while Sam ran a few steps. The kite rose, dipped once, and then floated above the meadow.',
+      'A gust pulled the kite towards an old fence. Ella did not yank the string. She walked slowly to the side, waited for the breeze to change, and guided the kite back into the open sky. Sam smiled: patience had worked better than pulling hard.'
+    ],
+    quiz: [
+      { q: 'What was special about the kite’s tail?', a: 'It had tiny wooden gears', o: ['It had tiny wooden gears', 'It had silver bells', 'It was made of feathers'], ex: 'Ella found tiny wooden gears on the kite’s tail.' },
+      { q: 'How did Ella know the breeze was gentle?', a: 'She watched the leaves move', o: ['She watched the leaves move', 'She heard thunder', 'She saw the rain fall'], ex: 'They watched the trees, and the leaves moved gently.' },
+      { q: 'What helped Ella bring the kite back?', a: 'Waiting and guiding it gently', o: ['Pulling the string as hard as she could', 'Waiting and guiding it gently', 'Climbing over the fence'], ex: 'Ella waited for the breeze to change and guided the kite gently.' }
+    ]
+  }
+
 ];
