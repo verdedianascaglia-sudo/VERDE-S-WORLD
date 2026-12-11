@@ -62,3 +62,12 @@ Registrare esito PASS/FAIL/BLOCKED, data, dispositivo, versione, commit, note e 
 - Quality gate successivo alla diversificazione: run `48748363526`, entrambi i job PASS sul commit `4d7780913daf02fbd10edc4643b7e2fb1b6dc4e6`.
 - Build Android sul commit contenente la nuova banca: run `48748247658`. All'ultima verifica lo step Gradle `assembleDebug` era ancora in corso; artefatto e test emulatore non risultavano ancora disponibili per quel run.
 - Il precedente APK debug già caricato resta un artefatto di test del commit precedente, non una release e non prova l'installazione della banca aggiornata.
+
+
+## APK aggiornato pronto per la prova su Galaxy Tab — 11 dicembre 2026
+
+- Run Android: `48754201480` — https://github.com/verdedianascaglia-sudo/VERDE-S-WORLD/actions/runs/48754201480
+- Artefatto: `verdes-world-android-debug`, dimensione 4.332.101 byte, disponibile fino al 25 dicembre 2026.
+- Build Gradle: PASS; upload artefatto: PASS. Il file da installare dopo aver scaricato e decompresso lo ZIP è `app-debug.apk`.
+- L'ultimo step CI di installazione/avvio emulatore era ancora in corso al momento dell'aggiornamento. L'artefatto è già disponibile e può essere installato manualmente sul tablet; il test fisico resta da eseguire dall'utente.
+- Istruzioni complete: `docs/INSTALL-GALAXY-TAB.md`.
