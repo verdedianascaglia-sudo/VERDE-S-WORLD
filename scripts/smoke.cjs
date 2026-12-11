@@ -93,6 +93,21 @@ for(const area of areas){
     if(area==='it'&&topic==='Lessico e vocabolario'&&BANK.it.filter(q=>topicCategory(q,'it')===topic).length<30) throw new Error('Italian vocabulary mission was not properly consolidated');
   }
 }
+// Regression: a complete Italian vocabulary mission must advance through every distinct item and finish.
+state.errors={};state.recent={};
+openWorld('it');
+startLesson('Lessico e vocabolario');
+const vocabularyIds=questions.map(q=>q.id);
+if(vocabularyIds.length<2||new Set(vocabularyIds).size!==vocabularyIds.length) throw new Error('Italian vocabulary mission starts with repeated or insufficient questions');
+for(let i=0;i<vocabularyIds.length;i++){
+  if(qi!==i||questions[qi].id!==vocabularyIds[i]) throw new Error('Italian vocabulary mission stalled or skipped a question at '+i);
+  const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
+  if(!correctButton) throw new Error('Correct answer missing in Italian vocabulary mission at '+i);
+  correctButton.onclick();checkAnswer();
+  nextQuestion();
+}
+if(!document.getElementById('result').classList.contains('hidden')) throw new Error('Italian vocabulary mission did not reach its completion screen');
+globalThis.__smokeResult.italianVocabularyMission={questions:vocabularyIds.length,allAdvanced:true,completed:true};
 openWorld('pl');
 if(document.documentElement.lang!=='pl'||worldBack.textContent!=='← Wszystkie światy'||missionHeading.textContent!=='🗺️ Wybierz misję'||listenBtn.textContent!=='🔊 Słuchaj'||checkBtn.textContent!=='Sprawdź') throw new Error('Polish interface is not fully localized');
 openWorld('en');
