@@ -152,7 +152,7 @@ importData({target:{files:[{size:JSON.stringify(validBackup).length,content:JSON
 if(state.stars!==42||state.sessions!==5||state.mastery['en::Grammar'].right!==4||state.pin!=='2468') throw new Error('Valid backup did not restore progress while preserving the device-local parent PIN');
 const backupWithoutPin={app:'VERDES-WORLD',formatVersion:1,exportedAt:new Date().toISOString(),data:{stars:43,sessions:6,mastery:{'en::Grammar':{right:5,total:6}},errors:{},readStories:[]}};
 importData({target:{files:[{size:JSON.stringify(backupWithoutPin).length,content:JSON.stringify(backupWithoutPin)}],value:'selected'}});
-if(state.stars!==43||state.sessions!==6||state.pin!=='4321') throw new Error('PIN was not preserved when importing a backup without a PIN');
+if(state.stars!==43||state.sessions!==6||state.pin!=='2468') throw new Error('Local PIN was not preserved when importing a backup without a PIN');
 const before=localStorage.getItem('verdeWorldV1');
 importData({target:{files:[{size:14,content:'{"broken":'}],value:'selected'}});
 if(localStorage.getItem('verdeWorldV1')!==before) throw new Error('Malformed backup modified existing progress');
