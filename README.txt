@@ -456,7 +456,7 @@ AGGIORNAMENTO — DIVERSIFICAZIONE LOGICA E RISCONTRO SUL TABLET (11 DICEMBRE 20
 - Banca invariata a 1.600 esercizi; candidati euristici di ripetizione nell'area logica ridotti da 106 a 96, senza considerarli duplicati confermati.
 - L'utente ha provato la PWA sul Samsung Galaxy Tab e riferisce che sembra funzionare. Il collaudo pratico è quindi iniziato; offline, backup e ripristino sul tablet devono ancora essere confermati.
 - Run Android 48820251860: build, upload, installazione e avvio nell'emulatore superati sul commit 7c68f318. Il run 48823122867 sta verificando l'APK con le ultimissime revisioni PL/EN.
-- Cache PWA: service worker v39, aggiornato per includere le ultime revisioni di logica, polacco e inglese.
+- Cache PWA: service worker v40, aggiornato per includere le ultime revisioni di logica, polacco e inglese.
 
 
 AGGIORNAMENTO — REVISIONE LINGUISTICA PL/EN
