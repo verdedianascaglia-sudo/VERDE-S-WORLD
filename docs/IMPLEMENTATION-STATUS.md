@@ -1,8 +1,14 @@
+## Diversificazione aggiuntiva — 11 dicembre 2026
+
+- Riscritti altri cinque esercizi della famiglia dei gruppi uguali, mantenendo gli ID `brain-0223`, `brain-0225`, `brain-0227`, `brain-0229` e `brain-0231`. Le nuove richieste coprono divisione equa, ripartizione, numero di gruppi, confronto tra prodotti commutati e ragionamento su righe coperte.
+- La coda semantica passa da 131 a **126 candidati in 8 famiglie**. Il gate di revisione coda sul commit `2e57f1ac784e4c1ab27ec5fa412946864c46ea4c` è PASS; entrambi i job quality sono PASS.
+- La riduzione dei candidati non dimostra che gli esercizi rimanenti siano duplicati o distinti semanticamente: resta necessaria la revisione umana indipendente.
+
 ## Verifica operativa più recente — 11 dicembre 2026
 
 Questa sezione prevale sui riepiloghi storici più sotto quando conteggi o stato CI differiscono.
 
-- **Banca:** il gate `48747278418` sul commit `1ea9c9dfe1e78c767b6305b14e78d1646e274d1e` è PASS su entrambi i job: controllo editoriale/strutturale e smoke test di avvio/gioco. Il gate controlla struttura, unicità testuale, opzioni/risposte e controlli linguistici/arimetici automatici; non certifica unicità semantica o revisione madrelingua.
+- **Banca:** il gate `48747278418` sul commit `1ea9c9dfe1e78c767b6305b14e78d1646e274d1e` è PASS su entrambi i job: controllo editoriale/strutturale e smoke test di avvio/gioco. Il gate controlla struttura, unicità testuale, opzioni/risposte e controlli linguistici/aritmetici automatici; non certifica unicità semantica o revisione madrelingua.
 - **Coda semantica:** il CSV corrente contiene 131 record in 8 famiglie. Sono candidati da valutare, non duplicati confermati. Quindici riscritture sono documentate in tre lotti; gli ID sono stati conservati.
 - **Emulatore:** il run `48745168330` ha compilato correttamente l'APK, ma il test emulatore è fallito per mancato avvio del dispositivo virtuale (`emulator-5554` assente e timeout di boot). Non è un errore Gradle o di compilazione.
 - **Build debug successiva:** il run `48746761316` ha compilato e caricato `verdes-world-android-debug` (4.331.594 byte; scadenza 25 dicembre 2026). All'ultima lettura, lo step di installazione/avvio in emulatore era ancora in corso: non registrare PASS finché il run non termina con esito positivo.
