@@ -7,7 +7,7 @@
 - Revisione PL/EN: creato `PL-EN-EDITORIAL-REVIEW.csv` con tutti gli 800 record.
 - Revisione pedagogica: creato `PEDAGOGICAL-REVIEW-1600.csv` con tutti i 1.600 record.
 - Sicurezza: documentato che il PIN client-side non può fornire autenticazione forte. Per protezione reale offline è necessario un componente Android nativo con Android Keystore/BiometricPrompt o un'altra architettura fidata.
-- Android: aggiunti wrapper Capacitor 9 e workflow CI per APK debug. Un primo APK debug è stato generato con successo sul commit `c739bd3`; il build sul commit con gli ultimi 8 quesiti sostituiti è in corso/verifica. Nessun APK release firmato, AAB o collaudo fisico eseguito.
+- Android: aggiunti wrapper Capacitor 9 e workflow CI per APK debug. APK debug generato con successo sul commit `c95d660` (run Actions `48742486336`, artefatto `verdes-world-android-debug`, circa 4,3 MB, retention 14 giorni). È un pacchetto di test, non firmato per distribuzione. Nessun AAB o collaudo fisico eseguito. Nessun APK release firmato, AAB o collaudo fisico eseguito.
 
 ## Gate ancora aperti
 1. Rendere temporaneamente privato il repository e richiedere a GitHub Support la purga dei due blob storici; verificare che i vecchi URL non siano più recuperabili.
