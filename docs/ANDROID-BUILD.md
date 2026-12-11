@@ -59,3 +59,8 @@ Una build precedente è fallita per risposte HTTP 429 (rate limit) da Maven Cent
 
 - La coda semantica è stata ulteriormente ridotta a **131 record in 8 famiglie** dopo cinque riscritture contestuali; il gate CI sul commit `1283240bd0349bc72fc0efd130643da5c8734eda` ha confermato zero ID mancanti/obsoleti e tutti i controlli di contenuto superati.
 - Il nuovo run Android `48746360966` include il workflow con cache Gradle e retry; alla verifica la build APK era ancora in corso, quindi non esiste ancora un esito emulator da attribuire.
+
+
+## Distribuzione anticipata dell'APK debug — 11 dicembre 2026
+
+Il workflow ora carica l'artefatto APK debug immediatamente dopo la compilazione e prima del test emulatore. In questo modo il pacchetto di prova rimane disponibile anche se l'avvio dell'emulatore impiega troppo tempo o fallisce. Il file resta non firmato per distribuzione: serve solo a collaudi tecnici. Il run `48746669321` è stato avviato con questa modifica ed è ancora in corso; nessun esito di build/emulatore è ancora attribuito.
