@@ -52,6 +52,20 @@ for (const q of bank.brain || []) {
   if (m) { check(q.id, q.q, q.a, Number(m[1]) * Number(m[2])); continue; }
   m = q.q.match(/^You have (\d+) stickers and share them equally among (\d+) friends/);
   if (m) { check(q.id, q.q, q.a, Number(m[1]) / Number(m[2])); continue; }
+  if (q.id === 'brain-0101') { check(q.id, q.q, q.a, 47); continue; }
+  if (q.id === 'brain-0104') { checkExact(q.id, q.q, q.a, '36'); continue; }
+  m = q.q.match(/^A clock shows (\d{1,2}):(\d{2})\. What time will it show (\d+) minutes later\?/);
+  if (m) {
+    const total = Number(m[1]) * 60 + Number(m[2]) + Number(m[3]);
+    const minutes = total % 60, hours = Math.floor(total / 60) % 12 || 12;
+    checkExact(q.id, q.q, q.a, String(hours) + ':' + String(minutes).padStart(2, '0'));
+    continue;
+  }
+  if (q.id === 'brain-0110') { checkExact(q.id, q.q, q.a, '18 + 21'); continue; }
+  if (q.id === 'brain-0113') { checkExact(q.id, q.q, q.a, '8 + 9 = 17'); continue; }
+  if (q.id === 'brain-0116') { checkExact(q.id, q.q, q.a, '247'); continue; }
+  if (q.id === 'brain-0119') { checkExact(q.id, q.q, q.a, '9'); continue; }
+  if (q.id === 'brain-0122') { checkExact(q.id, q.q, q.a, '5 tens'); continue; }
   m = q.q.match(/^A tray has (\d+) rows of (\d+) biscuits\. (\d+) biscuits are eaten\./);
   if (m) { check(q.id, q.q, q.a, Number(m[1]) * Number(m[2]) - Number(m[3])); continue; }
   m = q.q.match(/^Mila has (\d+) beads\. She uses (\d+) for a bracelet and (\d+) for a necklace/);
