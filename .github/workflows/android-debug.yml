@@ -57,6 +57,13 @@ jobs:
             if [ "$attempt" -lt 3 ]; then echo "Gradle build failed (attempt $attempt); retrying after dependency-service backoff."; sleep 25; fi
           done
           exit 1
+      - name: Upload debug APK for device testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdes-world-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
       - name: Install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -85,10 +92,3 @@ jobs:
           path: android-emulator-logcat.txt
           if-no-files-found: ignore
           retention-days: 7
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: verdes-world-android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
