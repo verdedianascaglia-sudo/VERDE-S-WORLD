@@ -48,3 +48,10 @@ Registrare esito PASS/FAIL/BLOCKED, data, dispositivo, versione, commit, note e 
 - SHA-256: `cafa7ad6f8c6cc85d31a24a2f03ea91d8b8d74b3adc446aca8d57a7d5a40bb91`.
 - Scadenza: 25 dicembre 2026.
 - È una build debug. Prima di distribuirla, verificare installazione e funzionamento su dispositivo di prova; non è una release firmata per pubblicazione.
+
+
+## Aggiornamento emulatore — verifica run precedenti
+
+- Run `48745168330`: build Gradle e generazione APK PASS; step emulatore FAIL per timeout di avvio (`emulator-5554` non trovato). È un problema di avvio dell'ambiente CI, non un errore di compilazione dell'app.
+- Run successivo `48746761316`: APK debug compilato e artefatto caricato; lo step emulatore risultava ancora in corso all'ultima verifica. Nessun PASS emulatore viene dichiarato fino alla conclusione del run.
+- Artefatto debug: 4.331.594 byte, disponibile fino al 25 dicembre 2026. Non è firmato per distribuzione.
