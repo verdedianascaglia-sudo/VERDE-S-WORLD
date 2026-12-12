@@ -119,6 +119,24 @@ for(const area of areas){
     if(area==='it'&&topic==='Lessico e vocabolario'&&BANK.it.filter(q=>topicCategory(q,'it')===topic).length<30) throw new Error('Italian vocabulary mission was not properly consolidated');
   }
 }
+// Rainbow challenge regression: six unique mixed-topic questions, localized labels and no immediate replay.
+for(const area of areas){
+ state.errors={};state.recent={};openWorld(area);startMixedChallenge();
+ if(questions.length!==6||new Set(questions.map(q=>q.id)).size!==6)throw new Error('Rainbow challenge must contain six distinct questions in '+area);
+ const categorySet=new Set(questions.map(q=>topicCategory(q,area)));
+ if(categorySet.size!==6)throw new Error('Rainbow challenge should mix six learning categories in '+area);
+ const labels=UI[area]||UI.it;
+ if(lesson!==labels.mixedChallenge||gameTopic.textContent!==labels.mixedChallenge)throw new Error('Rainbow challenge label is not localized in '+area);
+ const firstIds=questions.map(q=>q.id),before=state.sessions||0;
+ for(let i=0;i<firstIds.length;i++){
+  const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
+  if(!correctButton)throw new Error('Rainbow challenge correct answer missing in '+area+'/'+i);
+  correctButton.onclick();checkAnswer();nextQuestion();
+ }
+ if((state.sessions||0)!==before+1||qi!==6)throw new Error('Rainbow challenge did not complete exactly once in '+area);
+ startMixedChallenge();
+ if(questions.some(q=>firstIds.includes(q.id)))throw new Error('Rainbow challenge repeated a recent question in '+area);
+}
 // Regression: a complete Italian vocabulary mission must advance through every distinct item and finish.
 state.errors={};state.recent={};
 openWorld('it');
