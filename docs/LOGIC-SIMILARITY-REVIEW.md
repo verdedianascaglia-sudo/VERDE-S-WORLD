@@ -48,6 +48,12 @@
 
 **Valutazione:** contesti numerici distinti e diverse scomposizioni moltiplicative. Da mantenere.
 
+## Seconda revisione: problemi verbali di moltiplicazione
+
+La coda semantica estesa aveva segnalato un gruppo molto ripetitivo di problemi con sacchetti e biglie. Per aumentare la varietà contestuale, sono stati riscritti nove quesiti mantenendo invariati operandi, risultato, opzioni e livello: scatole di pastelli, piatti di biscotti, squadre, file di sedie, vassoi di cupcake, scaffali di libri, cestini di mele, pagine di album e vasi di fiori. Le spiegazioni sono state aggiornate per corrispondere al nuovo contesto. Non è stata modificata la matematica sottostante.
+
+Gli ID aggiornati sono: `brain-0243, brain-0245, brain-0247, brain-0249, brain-0251, brain-0253, brain-0257, brain-0259, brain-0261`. Le relative righe sono state rimosse dalla coda dei candidati basata sul modello testuale ripetuto; gli altri candidati restano da valutare senza deduplicazione automatica.
+
 ## Decisioni e controlli successivi
 
 1. Non cancellare esercizi solo perché hanno la stessa risposta: sarebbe una falsa deduplicazione.
