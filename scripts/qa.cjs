@@ -294,8 +294,8 @@ if (!polishBellStory?.paragraphs?.some(p => p.includes('Wstążka od dzwonka zap
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
 
-assert(html.includes('id="achievementGrid"'),"achievement-collection-ui-missing");
-assert(html.includes("function updateAchievements()"),"achievement-renderer-missing");
-assert(html.includes("First adventure")&&html.includes("Pierwsza przygoda")&&html.includes("Prima avventura"),"achievement-localization-missing");
-assert(html.includes("state.bestCombo")&&html.includes("state.readStories")&&html.includes("state.sessions"),"achievement-progress-source-missing");
-assert(css.includes(".achievement-grid")&&css.includes("prefers-reduced-motion:reduce"),"achievement-responsive-or-reduced-motion-style-missing");
+if (!html.includes('id="achievementGrid"')) fail.push("achievement-collection-ui-missing");
+if (!html.includes("function updateAchievements()")) fail.push("achievement-renderer-missing");
+if (!(html.includes("First adventure") && html.includes("Pierwsza przygoda") && html.includes("Prima avventura"))) fail.push("achievement-localization-missing");
+if (!(html.includes("state.bestCombo") && html.includes("state.readStories") && html.includes("state.sessions"))) fail.push("achievement-progress-source-missing");
+if (!(css.includes(".achievement-grid") && css.includes("prefers-reduced-motion:reduce"))) fail.push("achievement-responsive-or-reduced-motion-style-missing");
