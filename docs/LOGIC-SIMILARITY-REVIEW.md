@@ -54,6 +54,10 @@ La coda semantica estesa aveva segnalato un gruppo molto ripetitivo di problemi 
 
 Gli ID aggiornati sono: `brain-0243, brain-0245, brain-0247, brain-0249, brain-0251, brain-0253, brain-0257, brain-0259, brain-0261`. Le relative righe sono state rimosse dalla coda dei candidati basata sul modello testuale ripetuto; gli altri candidati restano da valutare senza deduplicazione automatica.
 
+## Coda semantica estesa
+
+Il controllo più ampio che raggruppa le domande dopo la sostituzione dei numeri aveva inizialmente segnalato **95 record in 8 famiglie**. Dopo la riscrittura dei nove problemi con sacchetti e biglie, la coda aggiornata contiene **86 record in 7 famiglie**; tutti gli ID della coda corrispondono ai candidati attuali e non ci sono record mancanti o obsoleti. Le famiglie residue comprendono serie di calcolo mentale, successioni numeriche, proprietà dei numeri, moltiplicazioni e divisioni con dati diversi. Sono pattern didattici ripetuti, non duplicati testuali provati. Restano tracciati per una revisione pedagogica più ampia.
+
 ## Decisioni e controlli successivi
 
 1. Non cancellare esercizi solo perché hanno la stessa risposta: sarebbe una falsa deduplicazione.
