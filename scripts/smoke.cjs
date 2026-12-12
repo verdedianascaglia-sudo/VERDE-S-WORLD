@@ -166,11 +166,14 @@ for(const area of areas){
  const labels=UI[area]||UI.it;
  if(specialChallengeBtn.textContent!==labels.specialChallenge)throw new Error('Special challenge button is not localized in '+area);
  if(lesson!==labels.specialChallenge||gameTopic.textContent!==labels.specialChallenge)throw new Error('Special challenge label is not localized in '+area);
- const firstIds=questions.map(q=>q.id),before=state.sessions||0;
+ const firstIds=questions.map(q=>q.id),before=state.sessions||0,chestsBefore=state.chests||0,starsBefore=state.stars||0;
+ if(combo!==0||!comboStatus.textContent.includes('0'))throw new Error('Special challenge combo must reset at start in '+area);
  for(let i=0;i<firstIds.length;i++){
   const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
   if(!correctButton)throw new Error('Special challenge correct answer missing in '+area+'/'+i);
-  correctButton.onclick();checkAnswer();nextQuestion();
+  correctButton.onclick();checkAnswer();
+  if(i===2&&((state.chests||0)!==chestsBefore+1||(state.stars||0)!==starsBefore+2||combo!==3))throw new Error('Three-answer treasure reward failed in '+area);
+  nextQuestion();
  }
  if((state.sessions||0)!==before+1||qi!==5)throw new Error('Special challenge did not complete exactly once in '+area);
  startSpecialChallenge();
