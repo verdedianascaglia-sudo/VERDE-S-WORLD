@@ -210,3 +210,11 @@ button,.secondary,.primary,.option{min-height:48px}
 .quick-challenge:focus-visible{outline:4px solid #648dc2;outline-offset:3px}
 @media(hover:none){.quick-challenge:active{transform:scale(.99)}}
 @media(prefers-reduced-motion:reduce){.quick-challenge{transition:none}}
+
+
+/* A special five-question adventure: celebratory but calm, with clear focus. */
+.special-challenge{display:block;width:100%;margin-top:9px;padding:14px 18px;min-height:54px;border:2px solid #fff;border-radius:17px;background:linear-gradient(105deg,#f1e4ff 0%,#ffe8ef 52%,#fff0c9 100%);color:#493276;font-weight:900;text-align:left;box-shadow:0 4px 0 #d6c3e7,0 8px 18px #49327618;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.special-challenge:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 6px 0 #d6c3e7,0 12px 20px #49327622}
+.special-challenge:focus-visible{outline:4px solid #9a6ac2;outline-offset:3px}
+@media(hover:none){.special-challenge:active{transform:scale(.99)}}
+@media(prefers-reduced-motion:reduce){.special-challenge{transition:none}}
