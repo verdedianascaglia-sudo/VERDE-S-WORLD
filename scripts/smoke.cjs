@@ -293,7 +293,7 @@ async function verifyOfflineNavigation() {
   const self={location:{origin:'https://app.test'},clients:{claim:async()=>{}},addEventListener:(name,fn)=>{handlers[name]=fn;},skipWaiting:async()=>{}};
   const keyOf=request=>typeof request==='string'?request:request.url;
   const caches={
-    async open(name){return {async addAll(paths){for(const path of paths)store.set(new URL(path,'https://app.test/').href,{cached:path});},async put(request,response){store.set(keyOf(request),response);}};},
+    async open(name){return {async addAll(paths){for(const path of paths)store.set(new URL(path,'https://app.test/').href,{cached:path});},async put(request,response){store.set(keyOf(request),response);},async match(request){const key=keyOf(request);return store.get(key)||[...store.entries()].find(([k])=>k.endsWith(new URL(key,'https://app.test/').pathname))?.[1]||null;}};},
     async keys(){return ['unrelated-app-cache','verdes-world-shell-v6'];},
     async delete(name){deletedCaches.push(name);return true;},
     async match(request){const key=keyOf(request);return store.get(key)||[...store.entries()].find(([k])=>k.endsWith(new URL(key,'https://app.test/').pathname))?.[1]||null;}
@@ -315,9 +315,14 @@ async function verifyOfflineNavigation() {
   if(!responsePromise)throw new Error('Service worker did not intercept same-origin navigation');
   const response=await responsePromise;
   if(response!==cachedHome)throw new Error('Offline navigation did not return cached app shell');
+  let staticPromise=null;
+  handlers.fetch({request:{method:'GET',mode:'same-origin',url:'https://app.test/bank.js'},respondWith(p){staticPromise=p;}});
+  if(!staticPromise)throw new Error('Service worker did not intercept same-origin app assets');
+  const staticResponse=await staticPromise;
+  if(staticResponse?.cached!=='./bank.js')throw new Error('Offline static asset was not served from the precache');
   let intercepted=false;
   handlers.fetch({request:{method:'GET',mode:'navigate',url:'https://outside.test/'},respondWith(){intercepted=true;}});
   if(intercepted)throw new Error('Service worker intercepted cross-origin navigation');
-  context.__smokeResult.offline={shellPrecached:true,navigationFallback:true,crossOriginIgnored:true,unrelatedCachesPreserved:true};
+  context.__smokeResult.offline={shellPrecached:true,navigationFallback:true,staticAssetsCacheFirst:true,crossOriginIgnored:true,unrelatedCachesPreserved:true};
 }
 verifyOfflineNavigation().then(()=>console.log(JSON.stringify(context.__smokeResult,null,2))).catch(error=>{console.error(error);process.exitCode=1;});
