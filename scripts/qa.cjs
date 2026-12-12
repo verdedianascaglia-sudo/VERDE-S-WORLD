@@ -90,7 +90,7 @@ for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icon
   if (imageBytes.length < 6000 || imageBytes.toString('ascii', 0, 4) !== 'RIFF' || imageBytes.toString('ascii', 8, 12) !== 'WEBP' || imageBytes.readUInt32LE(4) + 8 !== imageBytes.length) fail.push('webp-missing-or-truncated:' + imagePath);
 }
 const index = read('index.html');
-if (index.indexOf('const STATE_VERSION=5;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
+if (index.indexOf('const STATE_VERSION=6;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
 if (!index.includes('verdeWorldV2') || !index.includes('localStorage.getItem("verdeWorldV2")') || !index.includes('localStorage.removeItem("verdeWorldV2")')) fail.push('fresh-progress-storage-key-missing');
 if (!index.includes('localStorage.removeItem("verdeWorldV1")')) fail.push('legacy-trial-progress-not-cleared');
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
@@ -214,7 +214,7 @@ if (!index.includes('bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests)
 if (!index.includes('id="comboStatus"') || !read('theme.css').includes('.combo-chip.combo-hot') || !read('theme.css').includes('@media(prefers-reduced-motion:reduce){.combo-chip,.combo-chip.combo-hot{animation:none;transition:none;transform:none}}')) fail.push('combo-visual-accessibility-missing');
 
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v65")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v66")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(labels.speechUnavailable)') || !index.includes('alert(labels.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await caches.match('./index.html')) || Response.error();")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
@@ -298,6 +298,11 @@ if (!(index.includes("state.bestCombo") && index.includes("state.readStories") &
 if (!(read("theme.css").includes(".achievement-grid") && read("theme.css").includes("prefers-reduced-motion:reduce"))) fail.push("achievement-responsive-or-reduced-motion-style-missing");
 
 if (!index.includes('id="dailyChallengeBtn"') || !index.includes('function startDailyChallenge()')) fail.push("daily-challenge-entry-missing");
+if (!index.includes('id="adventureStages"') || !index.includes('function startAdventureStage(stage)') || !index.includes('function renderAdventurePath()')) fail.push("three-stage-adventure-route-missing");
+if (!index.includes('adventureStageNames:["Il sentiero della scoperta","Il ponte delle idee","La vetta dei campioni"]') || !index.includes('adventureStageNames:["Szlak odkrywców","Most pomysłów","Szczyt mistrzów"]') || !index.includes('adventureStageNames:["Discovery trail","Bridge of ideas","Champions’ summit"]')) fail.push("adventure-stage-localization-missing");
+if (!index.includes('right>=4') || !index.includes('adventureReward=3') || !index.includes('state.adventureProgress[world].includes(adventureStage)')) fail.push("adventure-mastery-gate-or-one-time-reward-missing");
+if (!index.includes('adventureProgress,stars:safeCount(s.stars)') || !index.includes('adventureProgress[area]=[...new Set(values.filter(n=>Number.isInteger(n)&&n>=1&&n<=3))]')) fail.push("adventure-progress-persistence-sanitizer-missing");
+if (!read("theme.css").includes(".adventure-stage.locked") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("adventure-stage-accessibility-styles-missing");
 if (!index.includes('id="hintBtn"') || !index.includes('function useHint()') || !index.includes('hintUsed=false;hintBtn.disabled=false')) fail.push("50-50-hint-control-or-reset-missing");
 if (!index.includes('hint:"💡 Aiuto 50:50"') || !index.includes('hint:"💡 Podpowiedź 50:50"') || !index.includes('hint:"💡 50:50 hint"')) fail.push("50-50-hint-localization-missing");
 if (!index.includes('wrong.slice(0,2).forEach') || !index.includes('normalizeOption(b.textContent)!==normalizeOption(q.a)')) fail.push("50-50-hint-must-remove-only-two-wrong-options");
@@ -306,7 +311,7 @@ if (!index.includes('dailyChallenge:"🌞 Misja dnia · 5 pytań"') || !index.in
 if (!index.includes('state.dailyRewardDate===localDayKey()') || !index.includes('dailyReward=5')) fail.push("daily-reward-once-per-local-day-missing");
 if (!index.includes('activeChallengeMode==="daily"') || !index.includes('state.recent?.[key]')) fail.push("daily-challenge-repeat-avoidance-missing");
 if (!read("theme.css").includes(".daily-challenge") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("daily-challenge-accessibility-style-missing");
-if (!read("sw.js").includes("verdes-world-shell-v65")) fail.push("daily-challenge-offline-cache-version-missing");
+if (!read("sw.js").includes("verdes-world-shell-v66")) fail.push("daily-challenge-offline-cache-version-missing");
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
 
