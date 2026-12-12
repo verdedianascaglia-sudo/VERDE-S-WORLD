@@ -184,3 +184,14 @@ button,.secondary,.primary,.option{min-height:48px}
 #gameProgress[aria-valuenow="100"] span{background:linear-gradient(90deg,#4fbd91,#f4c35d,#4fbd91);background-size:200% 100%;animation:progressFinish .7s ease both}
 @keyframes progressFinish{from{background-position:100% 0}to{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){#gameProgress span{will-change:auto}#gameProgress[aria-valuenow="100"] span{animation:none}}
+
+/* Reading mode: gentle page-turn feel without slowing down comprehension. */
+@keyframes storyLineIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.story-text p{animation:storyLineIn .38s ease both}
+.story-text p:nth-child(2){animation-delay:.08s}
+.story-text p:nth-child(3){animation-delay:.16s}
+#storyQuiz .feedback{margin:12px 0;line-height:1.55}
+#storyQuiz .option{line-height:1.4;text-wrap:pretty}
+#storyReader .panel>h2{text-wrap:balance}
+@media(min-width:700px){.story-text{max-width:76ch;padding:4px 12px}.story-text p{padding:18px 22px;line-height:1.85}}
+@media(prefers-reduced-motion:reduce){.story-text p{animation:none!important}}
