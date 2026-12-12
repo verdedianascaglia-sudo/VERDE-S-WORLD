@@ -96,6 +96,7 @@ if (!index.includes('localStorage.removeItem("verdeWorldV1")')) fail.push('legac
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
 if (!index.includes('function topicCategory(q,area=world)') || !index.includes('function topicMatches(q,topic)') || !index.includes('oldTopics.map(t=>lessonId(t))')) fail.push('logic-topic-grouping-or-progress-preservation-missing');
 if (!index.includes('const sessionSize=Math.min(8,freshPool.length)') || !index.includes('state.recent[recentKey]=[...previousIds,...questions.map(q=>q.id)].slice(-24)') || !index.includes('const previousIds=[...new Set(state.recent?.[recentKey]||[])]')) fail.push('mission-repeat-avoidance-history-missing');
+if (!index.includes('recent[k]=[...new Set(v.filter(id=>typeof id===\"string\"&&/^[\\w-]{1,80}$/.test(id)))].slice(-40)')) fail.push('mission-repeat-history-normalization-too-short');
 if (!index.includes('let key=lessonId(topicCategory(q,world))')) fail.push('mission-mastery-category-key-missing');
 const categoryStart=index.indexOf('function topicCategory(q,area=world){');
 const categoryEnd=index.indexOf('const TOPIC_PREFERENCE=',categoryStart);
