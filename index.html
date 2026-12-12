@@ -163,7 +163,7 @@ function updateAchievements(){
   pl:[["🌱","Pierwsza przygoda","Ukończ pierwszą misję",Math.min(1,state.sessions||0),1],["📖","Przyjaciel opowieści","Przeczytaj pierwszą opowieść",Math.min(1,(state.readStories||[]).length),1],["⭐","Gwiaździste niebo","Zdobądź 10 gwiazdek",Math.min(10,state.stars||0),10],["🔥","Wielkie skupienie","Osiągnij serię 3 poprawnych odpowiedzi",Math.min(3,state.bestCombo||0),3]],
   en:[["🌱","First adventure","Complete your first mission",Math.min(1,state.sessions||0),1],["📖","Story friend","Read your first story",Math.min(1,(state.readStories||[]).length),1],["⭐","Starry sky","Collect 10 stars",Math.min(10,state.stars||0),10],["🔥","Super focus","Reach a streak of 3 correct answers",Math.min(3,state.bestCombo||0),3]]
  };
- grid.replaceChildren();
+ grid.innerHTML='';
  copy[lang].forEach(([icon,name,desc,value,target])=>{
   const earned=value>=target,card=document.createElement("div");card.className="achievement"+(earned?" earned":"");
   const mark=document.createElement("span");mark.className="achievement-icon";mark.textContent=earned?icon:"🔒";
