@@ -284,10 +284,11 @@ __setStorageFailure(true);
 state.stars++;
 save();
 if(state.lastSaved!==savedTimestamp)throw new Error('Failed storage write falsely advanced the last-saved timestamp');
-if(!connectionStatus.textContent.includes('progressi non salvati'))throw new Error('Failed storage write was not visible in the connection status');
+const statusLabels=UI[document.documentElement.lang]||UI.it;
+if(!connectionStatus.textContent.includes(statusLabels.saveFailed))throw new Error('Failed storage write was not visible in the localized connection status');
 __setStorageFailure(false);
 save();
-if(!state.lastSaved||!connectionStatus.textContent.includes('salvato')||connectionStatus.textContent.includes('non salvati'))throw new Error('Successful retry did not clear the unsaved-progress warning');
+if(!state.lastSaved||!connectionStatus.textContent.includes(statusLabels.saved)||connectionStatus.textContent.includes(statusLabels.saveFailed))throw new Error('Successful retry did not clear the localized unsaved-progress warning');
 globalThis.__smokeResult.persistenceFailure={failureVisible:true,noFalseSavedTimestamp:true,recoveryClearsWarning:true};
 
 `, context);
