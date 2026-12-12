@@ -90,7 +90,7 @@ for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icon
   if (imageBytes.length < 6000 || imageBytes.toString('ascii', 0, 4) !== 'RIFF' || imageBytes.toString('ascii', 8, 12) !== 'WEBP' || imageBytes.readUInt32LE(4) + 8 !== imageBytes.length) fail.push('webp-missing-or-truncated:' + imagePath);
 }
 const index = read('index.html');
-if (index.indexOf('const STATE_VERSION=4;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
+if (index.indexOf('const STATE_VERSION=5;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
 if (!index.includes('verdeWorldV2') || !index.includes('localStorage.getItem("verdeWorldV2")') || !index.includes('localStorage.removeItem("verdeWorldV2")')) fail.push('fresh-progress-storage-key-missing');
 if (!index.includes('localStorage.removeItem("verdeWorldV1")')) fail.push('legacy-trial-progress-not-cleared');
 if (!index.includes('const TOPICS=Object.fromEntries')) fail.push('dynamic-topic-discovery-missing');
@@ -207,8 +207,14 @@ const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechSta
 if (!storySpeechBody.includes('speakText(activeStory.paragraphs.join(" "),lang,.88,l)')) fail.push('story-tts-fallback-missing');
 if (!index.includes('const firstCompletion=!state.readStories.includes(activeStory.id);if(firstCompletion){state.readStories.push(activeStory.id);state.stars+=Math.max(1,storyScore)}save();')) fail.push('story-replay-must-not-award-stars-again');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
+if (!index.includes('comboLabel:"🔥 Serie: {n}"') || !index.includes('comboLabel:"🔥 Seria: {n}"') || !index.includes('comboLabel:"🔥 Streak: {n}"')) fail.push('combo-labels-not-localized');
+if (!index.includes('function updateComboStatus()') || !index.includes('combo++;bestCombo=Math.max(bestCombo,combo)')) fail.push('combo-streak-tracking-missing');
+if (!index.includes('combo%3===0') || !index.includes('state.chests=(state.chests||0)+1') || !index.includes('bonusStars+=2')) fail.push('treasure-reward-economy-missing');
+if (!index.includes('bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests)') || !index.includes('const STATE_VERSION=5;')) fail.push('combo-progress-persistence-missing');
+if (!index.includes('id="comboStatus"') || !read('theme.css').includes('.combo-chip.combo-hot') || !read('theme.css').includes('@media(prefers-reduced-motion:reduce){.combo-chip,.combo-chip.combo-hot{animation:none;transition:none;transform:none}}')) fail.push('combo-visual-accessibility-missing');
+
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v61")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v62")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(labels.speechUnavailable)') || !index.includes('alert(labels.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await caches.match('./index.html')) || Response.error();")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
