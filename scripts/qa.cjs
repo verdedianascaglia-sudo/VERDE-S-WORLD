@@ -296,6 +296,13 @@ if (!index.includes("function updateAchievements()")) fail.push("achievement-ren
 if (!(index.includes("First adventure") && index.includes("Pierwsza przygoda") && index.includes("Prima avventura"))) fail.push("achievement-localization-missing");
 if (!(index.includes("state.bestCombo") && index.includes("state.readStories") && index.includes("state.sessions"))) fail.push("achievement-progress-source-missing");
 if (!(read("theme.css").includes(".achievement-grid") && read("theme.css").includes("prefers-reduced-motion:reduce"))) fail.push("achievement-responsive-or-reduced-motion-style-missing");
+
+if (!index.includes('id="dailyChallengeBtn"') || !index.includes('function startDailyChallenge()')) fail.push("daily-challenge-entry-missing");
+if (!index.includes('dailyChallenge:"🌞 Misja dnia · 5 pytań"') || !index.includes('dailyChallenge:"🌞 Daily quest · 5 questions"') || !index.includes('dailyChallenge:"🌞 Missione del giorno · 5 domande"')) fail.push("daily-challenge-localization-missing");
+if (!index.includes('state.dailyRewardDate===localDayKey()') || !index.includes('dailyReward=5')) fail.push("daily-reward-once-per-local-day-missing");
+if (!index.includes('activeChallengeMode==="daily"') || !index.includes('state.recent?.[key]')) fail.push("daily-challenge-repeat-avoidance-missing");
+if (!read("theme.css").includes(".daily-challenge") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("daily-challenge-accessibility-style-missing");
+if (!read("sw.js").includes("verdes-world-shell-v64")) fail.push("daily-challenge-offline-cache-version-missing");
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
 
