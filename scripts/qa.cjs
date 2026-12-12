@@ -113,6 +113,9 @@ if (!index.includes('function isPlayableQuestion(q)')) fail.push('playable-quest
 if (!index.includes('function recommendedTopicLevel(area,topic)') || !index.includes('pool.find(q=>q.id===id)')) fail.push('per-mission-difficulty-or-level-safe-review-missing');
 if (!index.includes('function goWorld(){renderLessons();screen("world")}')) fail.push('world-return-navigation-missing');
 if (!index.includes('function startErrorReview()') || !index.includes('function updateReviewErrors()')) fail.push('dedicated-mistake-review-missing');
+if (!index.includes('function startMixedChallenge()') || !index.includes('id="mixedChallengeBtn"') || !index.includes('onclick="startMixedChallenge()"')) fail.push('rainbow-mixed-challenge-missing');
+if (!index.includes('mixedChallenge:"🌈 Sfida arcobaleno · 6 domande"') || !index.includes('mixedChallenge:"🌈 Tęczowe wyzwanie · 6 pytań"') || !index.includes('mixedChallenge:"🌈 Rainbow challenge · 6 questions"')) fail.push('rainbow-challenge-language-labels-missing');
+if (!read('theme.css').includes('.mixed-challenge{display:block;width:100%')) fail.push('rainbow-challenge-visual-style-missing');
 const playable = {};
 for (const area of areas) {
   const rows = bank[area] || [];
@@ -195,7 +198,7 @@ if (!storySpeechBody.includes('speakText(activeStory.paragraphs.join(" "),lang,.
 if (!index.includes('const firstCompletion=!state.readStories.includes(activeStory.id);if(firstCompletion){state.readStories.push(activeStory.id);state.stars+=Math.max(1,storyScore)}save();')) fail.push('story-replay-must-not-award-stars-again');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v55")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v56")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(labels.speechUnavailable)') || !index.includes('alert(labels.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await caches.match('./index.html')) || Response.error();")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
