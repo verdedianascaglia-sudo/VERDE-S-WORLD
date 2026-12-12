@@ -196,7 +196,7 @@ if (!index.includes('const progress=Math.round((qi+1)/questions.length*100);game
 if (!index.includes('progressLabel:"Avanzamento della missione"') || !index.includes('progressLabel:"Postęp misji"') || !index.includes('progressLabel:"Mission progress"') || !index.includes('gameProgress.setAttribute("aria-label",l.progressLabel)') || !index.includes('gameProgress.setAttribute("aria-valuetext",l.progressLabel')) fail.push('mission-progress-localization-missing');
 
 if (!index.includes('id="feedback" class="feedback hidden" role="status" aria-live="polite"')) fail.push('feedback-live-announcement-missing');
-if (!index.includes('feedback.innerHTML=ok?l.correct+"<br>"+esc(q.why):')) fail.push('correct-answer-explanation-feedback-missing');
+if (!index.includes('feedback.innerHTML=ok?l.correct+(treasureEarned?" "+l.treasure:"")+"<br>"+esc(q.why):')) fail.push('correct-answer-explanation-feedback-missing');
 if (!index.includes('alt="Foto di Verde"')) fail.push('verde-photo-alt-text-missing');
 if (!index.includes('formatVersion:1')) fail.push('versioned-backup-export-missing');
 if (!index.includes('function speakText(text,lang,rate,labels)') || !index.includes('const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())')) fail.push('speech-voice-language-selection-missing');
