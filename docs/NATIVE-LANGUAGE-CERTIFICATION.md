@@ -59,7 +59,7 @@ Per l'inglese dichiarare la varietà di riferimento (preferibilmente British Eng
 Il repository contiene `docs/NATIVE-LANGUAGE-REVIEW-PACK.csv`, preparato per la revisione riga per riga. Comprende:
 - 400 esercizi polacchi e 400 inglesi, con domanda, opzioni, risposta e spiegazione;
 - 5 storie per lingua, testo completo e 3 domande di comprensione per storia;
-- 132 stringhe e messaggi d'interfaccia rilevati automaticamente;
+- 130 stringhe e messaggi d'interfaccia rilevati automaticamente;
 - colonne per stato della revisione, correzione proposta e note del revisore.
 
 Ogni riga parte con stato `PENDING`. Il revisore deve esaminare tutte le righe della propria lingua, aggiornare lo stato e documentare le correzioni. Il pacchetto facilita e rende tracciabile il lavoro, ma la sua generazione non costituisce una revisione né una firma.
