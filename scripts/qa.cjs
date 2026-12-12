@@ -113,7 +113,7 @@ if (!index.includes('function isPlayableQuestion(q)')) fail.push('playable-quest
 if (!index.includes('function recommendedTopicLevel(area,topic)') || !index.includes('pool.find(q=>q.id===id)')) fail.push('per-mission-difficulty-or-level-safe-review-missing');
 if (!index.includes('function goWorld(){renderLessons();screen("world")}')) fail.push('world-return-navigation-missing');
 if (!index.includes('function startErrorReview()') || !index.includes('function updateReviewErrors()')) fail.push('dedicated-mistake-review-missing');
-if (!index.includes('mixedMode=false') || !index.includes('gameTopic.textContent=mixedMode?lesson:lesson+')) fail.push('rainbow-challenge-mode-display-missing');
+if (!index.includes('mixedMode=false') || !index.includes('gameTopic.textContent=mixedMode?lesson:lesson+') || !index.includes('mixedChallengeBtn.textContent=l.mixedChallenge')) fail.push('rainbow-challenge-mode-display-missing');
 if (!index.includes('function startMixedChallenge()') || !index.includes('id="mixedChallengeBtn"') || !index.includes('onclick="startMixedChallenge()"')) fail.push('rainbow-mixed-challenge-missing');
 if (!index.includes('mixedChallenge:"🌈 Sfida arcobaleno · 6 domande"') || !index.includes('mixedChallenge:"🌈 Tęczowe wyzwanie · 6 pytań"') || !index.includes('mixedChallenge:"🌈 Rainbow challenge · 6 questions"')) fail.push('rainbow-challenge-language-labels-missing');
 if (!read('theme.css').includes('.mixed-challenge{display:block;width:100%')) fail.push('rainbow-challenge-visual-style-missing');
