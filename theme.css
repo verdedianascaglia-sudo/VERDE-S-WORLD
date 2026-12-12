@@ -176,3 +176,11 @@ button,.secondary,.primary,.option{min-height:48px}
 @media(prefers-reduced-motion:reduce){
   #answerArea .option.correct,#answerArea .option.wrong{animation:none!important}
 }
+
+
+/* The progress indicator fills for the question currently on screen. */
+#gameProgress{position:relative}
+#gameProgress span{will-change:width}
+#gameProgress[aria-valuenow="100"] span{background:linear-gradient(90deg,#4fbd91,#f4c35d,#4fbd91);background-size:200% 100%;animation:progressFinish .7s ease both}
+@keyframes progressFinish{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){#gameProgress span{will-change:auto}#gameProgress[aria-valuenow="100"] span{animation:none}}
