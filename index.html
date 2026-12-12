@@ -109,7 +109,7 @@ function topicMatches(q,topic){return topicCategory(q,world)===topic;}
 const normalizeOption=value=>String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim();
 function isPlayableQuestion(q){return !!q&&typeof q.q==="string"&&q.q.trim()&&typeof q.a==="string"&&q.a.trim()&&typeof q.why==="string"&&q.why.trim()&&Array.isArray(q.opts)&&q.opts.length===4&&q.opts.every(o=>typeof o==="string"&&o.trim())&&q.opts.some(o=>normalizeOption(o)===normalizeOption(q.a))&&new Set(q.opts.map(normalizeOption)).size===4&&!q.opts.some(o=>/^(opzione|option|odpowiedź)\s*\d+$/i.test(o.trim()));}
 const STATE_VERSION=6;
-let state=loadState(),saveFailed=false,world="it",lesson=null,lessonLevel=1,questions=[],qi=0,right=0,answer="",done=false,hintUsed=false,mixedMode=false,activeStory=null,storyQi=0,storyScore=0,combo=0,bestCombo=0,bonusStars=0,activeChallengeMode="",adventureStage=0;
+let state=loadState(),saveFailed=false,offlineReady=false,world="it",lesson=null,lessonLevel=1,questions=[],qi=0,right=0,answer="",done=false,hintUsed=false,mixedMode=false,activeStory=null,storyQi=0,storyScore=0,combo=0,bestCombo=0,bonusStars=0,activeChallengeMode="",adventureStage=0;
 function safeCount(v){const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(1000000,Math.floor(n))):0}
 function normalizeState(x){
  const s=x&&typeof x==="object"&&!Array.isArray(x)?x:{};
