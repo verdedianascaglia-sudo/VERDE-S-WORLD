@@ -179,6 +179,8 @@ if (!index.includes('id="question" aria-live="polite"')) fail.push('question-liv
 if (!index.includes('id="feedback" class="feedback hidden" role="status" aria-live="polite"')) fail.push('feedback-live-announcement-missing');
 if (!index.includes('alt="Foto di Verde"')) fail.push('verde-photo-alt-text-missing');
 if (!index.includes('formatVersion:1')) fail.push('versioned-backup-export-missing');
+if (!index.includes('function speakText(text,lang,rate,labels)') || !index.includes('const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())')) fail.push('speech-voice-language-selection-missing');
+if (!index.includes('navigator.vibrate(ok?22:[35,45,35])') || !index.includes('speakText(parts.join(". "),lang,.86,l)')) fail.push('localized-audio-or-answer-feedback-missing');
 const storySpeechStart = index.indexOf('function speakStory()');
 const storySpeechEnd = index.indexOf('function startStoryQuiz()', storySpeechStart);
 const storySpeechBody = storySpeechStart >= 0 && storySpeechEnd > storySpeechStart ? index.slice(storySpeechStart, storySpeechEnd) : '';
