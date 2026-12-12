@@ -16,7 +16,44 @@ echo "Checking APK: $APK"
 test -s "$APK"
 ls -lh "$APK"
 
-adb install -r "$APK"
+# A cold CI emulator can report sys.boot_completed before PackageManager and
+# ActivityManager are fully responsive. Wait for both services and retry a
+# transient ADB/package-service disconnect instead of treating it as an app bug.
+ready=false
+for attempt in $(seq 1 30); do
+  adb wait-for-device
+  package_ready="$(adb shell service check package 2>/dev/null || true)"
+  activity_ready="$(adb shell service check activity 2>/dev/null || true)"
+  if echo "$package_ready" | grep -q "found" && echo "$activity_ready" | grep -q "found"; then
+    ready=true
+    echo "Android package and activity services are ready (attempt $attempt/30)."
+    break
+  fi
+  sleep 2
+done
+if [ "$ready" != true ]; then
+  echo "Android system services did not become ready after emulator boot."
+  adb shell getprop sys.boot_completed || true
+  adb shell service list | grep -E 'package|activity' || true
+  exit 1
+fi
+
+installed=false
+for attempt in $(seq 1 5); do
+  if adb install -r "$APK"; then
+    installed=true
+    break
+  fi
+  echo "APK installation hit a transient emulator/ADB error (attempt $attempt/5); reconnecting."
+  adb reconnect || true
+  adb wait-for-device
+  sleep $((attempt * 3))
+done
+if [ "$installed" != true ]; then
+  echo "APK installation failed after five attempts."
+  adb shell service check package || true
+  exit 1
+fi
 adb shell am force-stop "$PACKAGE" || true
 
 # Do not use "am start -W": it waits synchronously for ActivityManager's
