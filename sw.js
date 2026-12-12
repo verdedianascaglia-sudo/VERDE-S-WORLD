@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'verdes-world-shell-';
-const CACHE_NAME = 'verdes-world-shell-v49';
+const CACHE_NAME = 'verdes-world-shell-v50';
 const APP_SHELL = [
   './','./index.html','./theme.css','./bank.js','./stories.js',
   './manifest.webmanifest','./assets/verde-photo.webp','./icons/icon-192.webp','./icons/icon-512.webp'
@@ -31,12 +31,14 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
     try {
       const response = await fetch(request);
       if (response.ok && response.type === 'basic') await cache.put(request, response.clone());
       return response;
     } catch {
-      return (await cache.match(request)) || Response.error();
+      return Response.error();
     }
   })());
 });
