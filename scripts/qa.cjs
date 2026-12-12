@@ -306,7 +306,7 @@ if (!index.includes('dailyChallenge:"🌞 Misja dnia · 5 pytań"') || !index.in
 if (!index.includes('state.dailyRewardDate===localDayKey()') || !index.includes('dailyReward=5')) fail.push("daily-reward-once-per-local-day-missing");
 if (!index.includes('activeChallengeMode==="daily"') || !index.includes('state.recent?.[key]')) fail.push("daily-challenge-repeat-avoidance-missing");
 if (!read("theme.css").includes(".daily-challenge") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("daily-challenge-accessibility-style-missing");
-if (!read("sw.js").includes("verdes-world-shell-v64")) fail.push("daily-challenge-offline-cache-version-missing");
+if (!read("sw.js").includes("verdes-world-shell-v65")) fail.push("daily-challenge-offline-cache-version-missing");
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
 
