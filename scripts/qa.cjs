@@ -295,7 +295,7 @@ if (!index.includes('id="achievementGrid"')) fail.push("achievement-collection-u
 if (!index.includes("function updateAchievements()")) fail.push("achievement-renderer-missing");
 if (!(index.includes("First adventure") && index.includes("Pierwsza przygoda") && index.includes("Prima avventura"))) fail.push("achievement-localization-missing");
 if (!(index.includes("state.bestCombo") && index.includes("state.readStories") && index.includes("state.sessions"))) fail.push("achievement-progress-source-missing");
-if (!(css.includes(".achievement-grid") && css.includes("prefers-reduced-motion:reduce"))) fail.push("achievement-responsive-or-reduced-motion-style-missing");
+if (!(read("theme.css").includes(".achievement-grid") && read("theme.css").includes("prefers-reduced-motion:reduce"))) fail.push("achievement-responsive-or-reduced-motion-style-missing");
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
 
