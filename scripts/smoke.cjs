@@ -45,6 +45,7 @@ const context = {
 context.window.addEventListener = () => {}; 
 for (const match of index.matchAll(/\bid=[\"']([^\"']+)[\"']/g)) context[match[1]] = document.getElementById(match[1]);
 vm.createContext(context);
+if(context.gameProgress) context.gameProgress.role='progressbar'; // The fake DOM does not parse static HTML attributes.
 vm.runInContext(read('bank.js')+'\n'+read('stories.js')+'\nglobalThis.STORIES=window.STORIES;\n'+scripts[0]+String.raw`
 const areas=['it','pl','en','brain'];
 const originalMastery=state.mastery;
