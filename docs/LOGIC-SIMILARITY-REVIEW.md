@@ -56,7 +56,7 @@ Gli ID aggiornati sono: `brain-0243, brain-0245, brain-0247, brain-0249, brain-0
 
 ## Coda semantica estesa
 
-Il controllo più ampio che raggruppa le domande dopo la sostituzione dei numeri aveva inizialmente segnalato **95 record in 8 famiglie**. Dopo la riscrittura dei nove problemi con sacchetti e biglie, la coda aggiornata contiene **75 record in 21 famiglie**; tutti gli ID della coda corrispondono ai candidati attuali e non ci sono record mancanti o obsoleti. Le famiglie residue comprendono serie di calcolo mentale, successioni numeriche, proprietà dei numeri, moltiplicazioni e divisioni con dati diversi. Sono pattern didattici ripetuti, non duplicati testuali provati. Restano tracciati per una revisione pedagogica più ampia.
+Il controllo più ampio che raggruppa le domande dopo la sostituzione dei numeri aveva inizialmente segnalato **95 record in 8 famiglie**. Dopo la diversificazione di nove problemi verbali e la riscrittura di 61 domande di calcolo e successioni, la coda corrente contiene **75 record in 21 famiglie**, con una famiglia massima di 8 elementi (prima la famiglia più grande ne conteneva 31). Le nuove formulazioni variano il contesto o la consegna mantenendo invariati i dati matematici e le risposte. Tutti gli ID della coda corrispondono ai candidati attuali e non ci sono record mancanti o obsoleti. Le famiglie residue comprendono serie di calcolo mentale, successioni numeriche, proprietà dei numeri, moltiplicazioni e divisioni con dati diversi. Sono pattern didattici ripetuti, non duplicati testuali provati. Restano tracciati per una revisione pedagogica più ampia.
 
 ## Decisioni e controlli successivi
 
