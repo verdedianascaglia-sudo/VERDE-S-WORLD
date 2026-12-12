@@ -192,6 +192,7 @@ if(!correct) throw new Error('Correct answer button missing');
 correct.onclick();
 if(correct['aria-pressed']!=='true'||buttons.some(button=>button!==correct&&button['aria-pressed']!=='false')) throw new Error('Selected answer state was not announced accessibly');
 checkAnswer();
+if(!feedback.innerHTML.includes(esc(q.why))) throw new Error("Correct-answer feedback did not explain why the answer is right");
 if(buttons.some(button=>!button.disabled)) throw new Error('Answer choices remain interactive after grading');
 if(!localStorage.getItem('verdeWorldV2')) throw new Error('Answer did not persist to local storage');
 globalThis.__smokeResult={topics:Object.fromEntries(areas.map(a=>[a,TOPICS[a].length])),loadedQuestions:questions.length,persisted:true};
