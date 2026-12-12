@@ -194,17 +194,30 @@ if (!storySpeechBody.includes('speakText(activeStory.paragraphs.join(" "),lang,.
 if (!index.includes('const firstCompletion=!state.readStories.includes(activeStory.id);if(firstCompletion){state.readStories.push(activeStory.id);state.stars+=Math.max(1,storyScore)}save();')) fail.push('story-replay-must-not-award-stars-again');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v53")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v54")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(labels.speechUnavailable)') || !index.includes('alert(labels.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await caches.match('./index.html')) || Response.error();")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
 if (!sw.includes('const cached = await cache.match(request);') || !sw.includes('if (cached) return cached;')) fail.push('service-worker-static-assets-not-cache-first');
 
 if (!index.includes('serviceWorker')) warn.push('service-worker-registration-not-detected');
+if (!read('theme.css').includes('@keyframes storyLineIn') || !read('theme.css').includes('.story-text p:nth-child(3)')) fail.push('story-reading-animation-missing');
 let stories = [];
 try { const w = {}; vm.runInNewContext(read('stories.js') + ';', { window: w }); stories = w.STORIES || []; }
 catch (e) { fail.push('stories-runtime'); console.error(e.message); }
 const storyIds = new Set();
+const storyTitles = new Set();
+const storyQuizPrompts = new Set();
+for (const story of stories) {
+  const titleKey = story.lang + '::' + normalize(story.title);
+  if (storyTitles.has(titleKey)) fail.push('duplicate-story-title:' + story.id);
+  storyTitles.add(titleKey);
+  for (const question of story.quiz || []) {
+    const promptKey = story.lang + '::' + normalize(question.q);
+    if (storyQuizPrompts.has(promptKey)) fail.push('duplicate-story-quiz-prompt:' + story.id + ':' + question.q);
+    storyQuizPrompts.add(promptKey);
+  }
+}
 const storyLanguageCounts = { it: 0, pl: 0, en: 0 };
 for (const s of stories) {
   if (storyLanguageCounts[s.lang] !== undefined) storyLanguageCounts[s.lang]++;
