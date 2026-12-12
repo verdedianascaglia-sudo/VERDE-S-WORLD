@@ -133,7 +133,6 @@ button,.secondary,.primary,.option{min-height:48px}
 .progress span{transition:width .35s cubic-bezier(.2,.75,.25,1)}
 #earnedStars{display:inline-block;animation:starCelebrate .55s cubic-bezier(.2,.8,.25,1) both}
 #storyQuiz .option:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 5px 12px #405d4420}
-.lesson,.world,.panel{will-change:transform}
 @media(hover:none){.world:hover,.lesson:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){
  #question,#answerArea .option.correct,#answerArea .option.wrong,.feedback,#earnedStars{animation:none!important}
