@@ -65,7 +65,9 @@ state.mastery['brain::Deduzione']={right:15,total:20};
 if(mastery('Logic and deduction')!==75) throw new Error('Legacy logic-topic mastery was not preserved after grouping');
 state.errors['brain::Deduzione']=['brain-0334'];
 startLesson('Logic and deduction');
-if(gameProgress.getAttribute('role')!=='progressbar'||gameProgress.getAttribute('aria-valuenow')!=='13'||gameProgress.getAttribute('aria-valuetext')!=='Mission progress: 1 / 8') throw new Error('Mission progress is not initialized with a localized accessible value');
+const firstProgress=Math.round(100/questions.length);
+const expectedProgressLabel=(world==='pl'?'Postęp misji':world==='en'?'Mission progress':'Avanzamento della missione')+': 1 / '+questions.length;
+if(gameProgress.getAttribute('role')!=='progressbar'||gameProgress.getAttribute('aria-valuenow')!==String(firstProgress)||gameProgress.getAttribute('aria-valuetext')!==expectedProgressLabel) throw new Error('Mission progress is not initialized with a localized accessible value');
 if(!questions.some(q=>q.id==='brain-0334')) throw new Error('Legacy logic error was not carried into the grouped review');
 for(const area of areas){
   if(!TOPICS[area].length) throw new Error('No mission topics for '+area);
