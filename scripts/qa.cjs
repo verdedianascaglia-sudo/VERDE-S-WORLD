@@ -178,6 +178,10 @@ if (!/<label[^>]*for=["']newPinConfirm["']/.test(index) || !index.includes('id="
 if (!index.includes('Il PIN limita l’accesso casuale a questa schermata')) fail.push('parent-pin-security-scope-warning-missing');
 if (!changePinBody.includes('p!==newPinConfirm.value')) fail.push('pin-change-confirmation-check-missing');
 if (!index.includes('id="question" aria-live="polite"')) fail.push('question-live-announcement-missing');
+if (!index.includes('id="gameProgress" role="progressbar" aria-label="Mission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"')) fail.push('mission-progress-accessible-markup-missing');
+if (!index.includes('const progress=Math.round((qi+1)/questions.length*100);gameBar.style.width=progress+"%";gameProgress.setAttribute("aria-valuenow",String(progress))')) fail.push('mission-progress-must-include-current-question');
+if (!index.includes('progressLabel:"Avanzamento della missione"') || !index.includes('progressLabel:"Postęp misji"') || !index.includes('progressLabel:"Mission progress"') || !index.includes('gameProgress.setAttribute("aria-valuetext",l.progressLabel')) fail.push('mission-progress-localization-missing');
+
 if (!index.includes('id="feedback" class="feedback hidden" role="status" aria-live="polite"')) fail.push('feedback-live-announcement-missing');
 if (!index.includes('alt="Foto di Verde"')) fail.push('verde-photo-alt-text-missing');
 if (!index.includes('formatVersion:1')) fail.push('versioned-backup-export-missing');
