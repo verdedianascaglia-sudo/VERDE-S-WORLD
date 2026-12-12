@@ -157,6 +157,25 @@ for(const area of areas){
  startQuickChallenge();
  if(questions.some(q=>firstIds.includes(q.id)))throw new Error('Quick challenge repeated a recent question in '+area);
 }
+// Special adventure regression: five unique questions, topic variety, localization and no immediate replay.
+for(const area of areas){
+ state.errors={};state.recent={};openWorld(area);startSpecialChallenge();
+ if(questions.length!==5||new Set(questions.map(q=>q.id)).size!==5)throw new Error('Special challenge must contain five distinct questions in '+area);
+ const categorySet=new Set(questions.map(q=>topicCategory(q,area)));
+ if(categorySet.size<Math.min(5,TOPICS[area].length))throw new Error('Special challenge should mix as many categories as available in '+area);
+ const labels=UI[area]||UI.it;
+ if(specialChallengeBtn.textContent!==labels.specialChallenge)throw new Error('Special challenge button is not localized in '+area);
+ if(lesson!==labels.specialChallenge||gameTopic.textContent!==labels.specialChallenge)throw new Error('Special challenge label is not localized in '+area);
+ const firstIds=questions.map(q=>q.id),before=state.sessions||0;
+ for(let i=0;i<firstIds.length;i++){
+  const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
+  if(!correctButton)throw new Error('Special challenge correct answer missing in '+area+'/'+i);
+  correctButton.onclick();checkAnswer();nextQuestion();
+ }
+ if((state.sessions||0)!==before+1||qi!==5)throw new Error('Special challenge did not complete exactly once in '+area);
+ startSpecialChallenge();
+ if(questions.some(q=>firstIds.includes(q.id)))throw new Error('Special challenge repeated a recent question in '+area);
+}
 // Regression: a complete Italian vocabulary mission must advance through every distinct item and finish.
 state.errors={};state.recent={};
 openWorld('it');
