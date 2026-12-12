@@ -126,6 +126,7 @@ for(const area of areas){
  const categorySet=new Set(questions.map(q=>topicCategory(q,area)));
  if(categorySet.size<Math.min(6,TOPICS[area].length))throw new Error('Rainbow challenge should mix as many categories as available in '+area);
  const labels=UI[area]||UI.it;
+ if(mixedChallengeBtn.textContent!==labels.mixedChallenge)throw new Error('Rainbow challenge button is not localized in '+area);
  if(lesson!==labels.mixedChallenge||gameTopic.textContent!==labels.mixedChallenge)throw new Error('Rainbow challenge label is not localized in '+area);
  const firstIds=questions.map(q=>q.id),before=state.sessions||0;
  for(let i=0;i<firstIds.length;i++){
