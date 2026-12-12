@@ -170,7 +170,7 @@ function updateAchievements(){
   const title=document.createElement("strong");title.textContent=name;
   const detail=document.createElement("small");detail.textContent=desc;
   const progress=document.createElement("span");progress.className="achievement-progress";progress.textContent=earned?(lang==="pl"?"Odblokowano":lang==="en"?"Unlocked":"Sbloccata"):value+"/"+target;
-  card.append(mark,title,detail,progress);grid.appendChild(card);
+  card.appendChild(mark);card.appendChild(title);card.appendChild(detail);card.appendChild(progress);grid.appendChild(card);
  });
 }
 function screen(id){["home","world","game","result","parent","how","stories","storyReader"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
