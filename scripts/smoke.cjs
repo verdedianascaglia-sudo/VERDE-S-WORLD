@@ -138,6 +138,25 @@ for(const area of areas){
  startMixedChallenge();
  if(questions.some(q=>firstIds.includes(q.id)))throw new Error('Rainbow challenge repeated a recent question in '+area);
 }
+// Quick challenge regression: three distinct questions, mixed topics, localization and no immediate replay.
+for(const area of areas){
+ state.errors={};state.recent={};openWorld(area);startQuickChallenge();
+ if(questions.length!==3||new Set(questions.map(q=>q.id)).size!==3)throw new Error('Quick challenge must contain three distinct questions in '+area);
+ const categorySet=new Set(questions.map(q=>topicCategory(q,area)));
+ if(categorySet.size<Math.min(3,TOPICS[area].length))throw new Error('Quick challenge should mix as many categories as available in '+area);
+ const labels=UI[area]||UI.it;
+ if(quickChallengeBtn.textContent!==labels.quickChallenge)throw new Error('Quick challenge button is not localized in '+area);
+ if(lesson!==labels.quickChallenge||gameTopic.textContent!==labels.quickChallenge)throw new Error('Quick challenge label is not localized in '+area);
+ const firstIds=questions.map(q=>q.id),before=state.sessions||0;
+ for(let i=0;i<firstIds.length;i++){
+  const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
+  if(!correctButton)throw new Error('Quick challenge correct answer missing in '+area+'/'+i);
+  correctButton.onclick();checkAnswer();nextQuestion();
+ }
+ if((state.sessions||0)!==before+1||qi!==3)throw new Error('Quick challenge did not complete exactly once in '+area);
+ startQuickChallenge();
+ if(questions.some(q=>firstIds.includes(q.id)))throw new Error('Quick challenge repeated a recent question in '+area);
+}
 // Regression: a complete Italian vocabulary mission must advance through every distinct item and finish.
 state.errors={};state.recent={};
 openWorld('it');
