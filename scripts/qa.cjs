@@ -331,8 +331,8 @@ function parseCsv(source) {
     if (ch === '"' && quoted && source[i + 1] === '"') { field += '"'; i++; }
     else if (ch === '"') quoted = !quoted;
     else if (ch === ',' && !quoted) { record.push(field); field = ''; }
-    else if ((ch === '\\n' || ch === '\\r') && !quoted) {
-      if (ch === '\\r' && source[i + 1] === '\\n') i++;
+    else if ((ch === '\n' || ch === '\r') && !quoted) {
+      if (ch === '\r' && source[i + 1] === '\n') i++;
       record.push(field);
       if (record.some(value => value !== '')) records.push(record);
       record = []; field = '';
