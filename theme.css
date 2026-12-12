@@ -262,3 +262,23 @@ button,.secondary,.primary,.option{min-height:48px}
  .hero{min-height:120px}
  .world{min-height:150px}
 }
+
+
+/* Clear answer-state feedback: tactile selection and gentle success/error motion. */
+.option{transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.option.selected{background:#eee5ff;border-color:#9271c8;box-shadow:0 0 0 3px #9271c822;transform:translateY(-1px)}
+.option.correct{animation:answer-correct .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 3px #55b88725}
+.option.wrong{animation:answer-wrong .28s ease-in-out}
+.feedback.good,.feedback.bad{animation:feedback-arrive .26s ease-out}
+@keyframes answer-correct{0%{transform:scale(.97)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes answer-wrong{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes feedback-arrive{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.question{text-wrap:balance}
+@media(min-width:600px) and (max-width:1100px){
+ .option{min-height:68px;border-radius:19px}
+ .feedback{font-size:clamp(16px,1.8vw,18px);padding:17px 19px}
+ #checkBtn,#nextBtn,#listenBtn,#hintBtn{min-height:58px;padding-inline:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .option,.option.correct,.option.wrong,.feedback.good,.feedback.bad{animation:none;transition:none;transform:none}
+}
