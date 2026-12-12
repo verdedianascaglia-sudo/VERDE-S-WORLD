@@ -54,6 +54,16 @@ Per l'inglese dichiarare la varietà di riferimento (preferibilmente British Eng
 - Esito: **IN ATTESA DI REVISIONE UMANA**
 - Firma/approvazione del revisore: **DA COMPILARE**
 
+## Pacchetto operativo per i revisori
+
+Il repository contiene `docs/NATIVE-LANGUAGE-REVIEW-PACK.csv`, preparato per la revisione riga per riga. Comprende:
+- 400 esercizi polacchi e 400 inglesi, con domanda, opzioni, risposta e spiegazione;
+- 5 storie per lingua, testo completo e 3 domande di comprensione per storia;
+- 126 etichette e messaggi d'interfaccia rilevati automaticamente;
+- colonne per stato della revisione, correzione proposta e note del revisore.
+
+Ogni riga parte con stato `PENDING`. Il revisore deve esaminare tutte le righe della propria lingua, aggiornare lo stato e documentare le correzioni. Il pacchetto facilita e rende tracciabile il lavoro, ma la sua generazione non costituisce una revisione né una firma.
+
 ## Baseline automatica attuale
 
 I controlli automatici correnti verificano struttura, ID, duplicati esatti, opzioni, risposte, alcuni casi editoriali, contaminazioni linguistiche note, coerenza aritmetica e funzionamento. Nell'ultima esecuzione completa disponibile: 400 esercizi per area, zero duplicati esatti di domande e spiegazioni, zero marcatori di contaminazione linguistica rilevati e zero errori nei 107 controlli aritmetici. Questi risultati sono un filtro preliminare, non un parere madrelingua né una certificazione didattica.
