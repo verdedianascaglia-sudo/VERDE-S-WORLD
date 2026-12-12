@@ -217,7 +217,6 @@ for (const s of stories) {
   storyIds.add(s.id);
   for (const q of s.quiz || []) if (!q.q || !q.a || !Array.isArray(q.o) || !q.o.includes(q.a) || !q.ex) fail.push('story-quiz-invalid:' + s.id);
 }
-const storyLanguageCounts = Object.fromEntries(['it','pl','en'].map(lang => [lang, stories.filter(s => s.lang === lang).length]));
 if (stories.length !== 15 || Object.values(storyLanguageCounts).some(count => count !== 5)) fail.push('story-library-count-or-language-balance');
 if (!index.includes('Storie lette 0/15') || !index.includes('window.STORIES.length:15')) fail.push('story-progress-total-does-not-match-library');
 const logicEditorialExpected = {
