@@ -157,3 +157,22 @@ button,.secondary,.primary,.option{min-height:48px}
  .muted,.world small{color:#263d35}
  .chip{border-width:2px}
 }
+
+
+/* Distinct success/error cues: help young learners read feedback at a glance. */
+@keyframes correctAnswerCelebrate{
+  0%{transform:scale(.97)}
+  55%{transform:scale(1.035);box-shadow:0 0 0 5px #69b98224}
+  100%{transform:scale(1);box-shadow:0 0 0 0 #69b98200}
+}
+@keyframes wrongAnswerNudge{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  50%{transform:translateX(4px)}
+  75%{transform:translateX(-2px)}
+}
+#answerArea .option.correct{animation:correctAnswerCelebrate .42s ease both}
+#answerArea .option.wrong{animation:wrongAnswerNudge .28s ease both}
+@media(prefers-reduced-motion:reduce){
+  #answerArea .option.correct,#answerArea .option.wrong{animation:none!important}
+}
