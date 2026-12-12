@@ -240,3 +240,25 @@ button,.secondary,.primary,.option{min-height:48px}
 
 /* Three-stage adventure route: clear unlock states, touch targets and gentle celebration. */
 .adventure-panel{margin:14px 0;background:linear-gradient(145deg,#f5f2ff,#fff9e8);border:1px solid #e3d8f3}.adventure-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.adventure-stage{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:132px;padding:13px 12px;border:1px solid #d8c9ec;border-radius:16px;background:#fff;box-shadow:0 3px 0 #e5dced;color:#3e3155;text-align:left;transition:transform .18s,box-shadow .18s,border-color .18s}.adventure-stage:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #e5dced}.adventure-stage:focus-visible{outline:3px solid #7653a6;outline-offset:3px}.adventure-stage strong{font-size:13px;line-height:1.25}.adventure-stage small{font-size:11px;line-height:1.35;color:#675a78}.adventure-stage-icon{font-size:24px}.adventure-stage-count{margin-top:auto;font-size:10px;font-weight:800;color:#6b5b82}.adventure-stage.earned{background:linear-gradient(145deg,#fff5c9,#ffedac);border-color:#e4c15c;box-shadow:0 3px 0 #e8d49a}.adventure-stage.earned .adventure-stage-icon{animation:adventure-medal .45s ease-out}.adventure-stage.locked{background:#f2f0f4;color:#817a88;border-color:#e2dee7;box-shadow:none;opacity:.82}.adventure-stage.locked small{color:#817a88}@keyframes adventure-medal{0%{transform:scale(.7) rotate(-12deg)}70%{transform:scale(1.16) rotate(5deg)}100%{transform:scale(1)}}@media(max-width:620px){.adventure-stages{grid-template-columns:1fr}.adventure-stage{min-height:82px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px}.adventure-stage-icon{grid-row:span 2}.adventure-stage-count{grid-column:2;margin-top:0}}@media(prefers-reduced-motion:reduce){.adventure-stage{transition:none}.adventure-stage.earned .adventure-stage-icon{animation:none}}
+
+
+/* Tablet-first touch ergonomics and focused consolidation challenge. */
+.consolidation-challenge{width:100%;margin-top:10px;min-height:58px;padding:14px 18px;border:2px solid #d5e8bd;border-radius:18px;background:linear-gradient(110deg,#eaf6d9,#fff1ca);color:#36563a;font-weight:850;box-shadow:0 4px 0 #c6d9a8}
+.consolidation-challenge:focus-visible{outline:4px solid #c18b2f;outline-offset:3px}
+@media(min-width:600px) and (max-width:1100px){
+ .app{max-width:100%;padding:22px clamp(22px,4vw,48px) 48px}
+ .worlds{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .world{min-height:205px;padding:24px}
+ .lesson,.adventure-stage,.option,.mixed-challenge,.quick-challenge,.special-challenge,.daily-challenge,.consolidation-challenge{min-height:64px}
+ .lesson{padding:20px 22px}
+ .options{gap:14px}
+ .option{font-size:clamp(17px,2vw,20px);padding:16px 20px}
+ .question{font-size:clamp(22px,3vw,30px);line-height:1.4;padding:22px 12px}
+ #game>section{padding:clamp(22px,3vw,34px)}
+}
+@media(orientation:landscape) and (min-width:700px) and (max-height:650px){
+ .app{padding-top:12px}
+ header{padding-bottom:12px}
+ .hero{min-height:120px}
+ .world{min-height:150px}
+}
