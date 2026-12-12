@@ -17,6 +17,7 @@ on:
       - 'scripts/build-android-web.cjs'
       - 'scripts/ensure-android-launcher.cjs'
       - 'scripts/android-emulator-smoke.sh'
+      - 'scripts/gradle-mirror.init.gradle'
       - '.github/workflows/android-debug.yml'
 permissions:
   contents: read
@@ -57,15 +58,16 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: |
+          INIT_SCRIPT="$GITHUB_WORKSPACE/scripts/gradle-mirror.init.gradle"
           for attempt in 1 2 3 4 5; do
-            if ./gradlew --no-daemon --stacktrace assembleDebug; then exit 0; fi
+            if ./gradlew --no-daemon --init-script "$INIT_SCRIPT" --stacktrace assembleDebug; then exit 0; fi
             if [ "$attempt" -lt 5 ]; then
               delay=$((attempt * 45))
-              echo "Gradle build failed (attempt $attempt/5); waiting ${delay}s before retrying after a Maven repository rate limit or transient dependency outage."
+              echo "Gradle build failed (attempt $attempt/5); retrying with the Maven Central mirror after ${delay}s."
               sleep "$delay"
             fi
           done
-          echo "Android build failed after five attempts; inspect dependency repository availability and Gradle logs."
+          echo "Android build failed after five attempts with the configured Maven mirror; inspect dependency repository availability and Gradle logs."
           exit 1
       - name: Upload debug APK for device testing
         uses: actions/upload-artifact@v7
