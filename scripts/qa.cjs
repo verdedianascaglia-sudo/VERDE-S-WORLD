@@ -293,3 +293,9 @@ const polishBellStory = stories.find(s => s.id === 'st_pl_4');
 if (!polishBellStory?.paragraphs?.some(p => p.includes('Wstążka od dzwonka zaplątała się w gałązki')) || !polishBellStory?.quiz?.[2]?.a.includes('Wstążka od dzwonka')) fail.push('polish-bell-story-continuity-regression');
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
+
+assert(html.includes('id="achievementGrid"'),"achievement-collection-ui-missing");
+assert(html.includes("function updateAchievements()"),"achievement-renderer-missing");
+assert(html.includes("First adventure")&&html.includes("Pierwsza przygoda")&&html.includes("Prima avventura"),"achievement-localization-missing");
+assert(html.includes("state.bestCombo")&&html.includes("state.readStories")&&html.includes("state.sessions"),"achievement-progress-source-missing");
+assert(css.includes(".achievement-grid")&&css.includes("prefers-reduced-motion:reduce"),"achievement-responsive-or-reduced-motion-style-missing");
