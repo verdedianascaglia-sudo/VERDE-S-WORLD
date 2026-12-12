@@ -66,6 +66,6 @@ Ogni riga parte con stato `PENDING`. Il revisore deve esaminare tutte le righe d
 
 ## Baseline automatica attuale
 
-I controlli automatici correnti verificano struttura, ID, duplicati esatti, opzioni, risposte, alcuni casi editoriali, contaminazioni linguistiche note, coerenza aritmetica e funzionamento. Nell'ultima esecuzione completa disponibile: 400 esercizi per area, zero duplicati esatti di domande e spiegazioni, zero marcatori di contaminazione linguistica rilevati e zero errori nei 107 controlli aritmetici. Questi risultati sono un filtro preliminare, non un parere madrelingua né una certificazione didattica.
+I controlli automatici correnti verificano struttura, ID, duplicati esatti, opzioni, risposte, alcuni casi editoriali, contaminazioni linguistiche note, coerenza aritmetica e funzionamento. Nell'ultima esecuzione completa disponibile: 400 esercizi per area, zero duplicati esatti di domande e spiegazioni, zero marcatori di contaminazione linguistica rilevati e zero errori nei 37 controlli aritmetici. Questi risultati sono un filtro preliminare, non un parere madrelingua né una certificazione didattica.
 
 **Regola di pubblicazione:** la dicitura “certificato madrelingua” è consentita soltanto dopo la compilazione e l'approvazione indipendente del verbale della lingua interessata.
