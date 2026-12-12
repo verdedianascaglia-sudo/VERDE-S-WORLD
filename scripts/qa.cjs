@@ -320,6 +320,47 @@ if(Math.max(0,...logicPromptFamilies.values())>8)fail.push("logic-prompt-templat
 if (!index.includes('consolidationChallenge:"🎯 Consolida un argomento · 6 domande"') || !index.includes('consolidationChallenge:"🎯 Utrwal wybrany temat · 6 pytań"') || !index.includes('consolidationChallenge:"🎯 Strengthen a topic · 6 questions"')) fail.push("consolidation-game-localization-missing");
 if (!index.includes('const attempted=stats.filter(x=>x.total>0)') || !index.includes('const priority=shuffle(fresh.filter(q=>missed.has(q.id)))')) fail.push("consolidation-weak-topic-or-error-priority-missing");
 if (!index.includes('const contiguous=[];for(let stage=1;stage<=3;stage++)')) fail.push("adventure-contiguous-progress-sanitizer-missing");
+
+// The native-language handoff is a multiline CSV (story paragraphs contain newlines).
+// Parse quoted fields correctly and guard the complete review scope before release.
+function parseCsv(source) {
+  const records = [];
+  let record = [], field = '', quoted = false;
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i];
+    if (ch === '"' && quoted && source[i + 1] === '"') { field += '"'; i++; }
+    else if (ch === '"') quoted = !quoted;
+    else if (ch === ',' && !quoted) { record.push(field); field = ''; }
+    else if ((ch === '\\n' || ch === '\\r') && !quoted) {
+      if (ch === '\\r' && source[i + 1] === '\\n') i++;
+      record.push(field);
+      if (record.some(value => value !== '')) records.push(record);
+      record = []; field = '';
+    } else field += ch;
+  }
+  if (field !== '' || record.length) { record.push(field); records.push(record); }
+  return records;
+}
+const nativePack = parseCsv(read('docs/NATIVE-LANGUAGE-REVIEW-PACK.csv'));
+const nativeHeader = ['language','content_type','item_id','topic_or_key','level','title_or_context','question_or_text','options','approved_answer','explanation_or_story_context','review_status','reviewer_correction','reviewer_notes'];
+if (JSON.stringify(nativePack[0]) !== JSON.stringify(nativeHeader)) fail.push('native-review-pack-header-invalid');
+const nativeCounts = new Map();
+const nativeIds = new Set();
+for (const row of nativePack.slice(1)) {
+  if (row.length !== nativeHeader.length) { fail.push('native-review-pack-column-count-invalid'); continue; }
+  const key = row[0] + '/' + row[1];
+  nativeCounts.set(key, (nativeCounts.get(key) || 0) + 1);
+  const idKey = row[0] + '/' + row[1] + '/' + row[2];
+  if (!row[0] || !row[1] || !row[2] || nativeIds.has(idKey)) fail.push('native-review-pack-missing-or-duplicate-id');
+  nativeIds.add(idKey);
+  if (row[10] !== 'PENDING') fail.push('native-review-pack-review-status-unexpected');
+}
+for (const [key, count] of Object.entries({
+  'pl/exercise':400,'en/exercise':400,'pl/story':5,'en/story':5,
+  'pl/story_quiz':15,'en/story_quiz':15,'pl/interface':65,'en/interface':65
+})) if (nativeCounts.get(key) !== count) fail.push('native-review-pack-scope:' + key);
+if (nativePack.length !== 971) fail.push('native-review-pack-total-record-count');
+
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
 
