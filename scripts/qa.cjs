@@ -214,7 +214,7 @@ if (!index.includes('bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests)
 if (!index.includes('id="comboStatus"') || !read('theme.css').includes('.combo-chip.combo-hot') || !read('theme.css').includes('@media(prefers-reduced-motion:reduce){.combo-chip,.combo-chip.combo-hot{animation:none;transition:none;transform:none}}')) fail.push('combo-visual-accessibility-missing');
 
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v66")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v67")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(labels.speechUnavailable)') || !index.includes('alert(labels.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await caches.match('./index.html')) || Response.error();")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
@@ -301,7 +301,7 @@ if (!index.includes('id="dailyChallengeBtn"') || !index.includes('function start
 if (!index.includes('id="adventureStages"') || !index.includes('function startAdventureStage(stage)') || !index.includes('function renderAdventurePath()')) fail.push("three-stage-adventure-route-missing");
 if (!index.includes('adventureStageNames:["Il sentiero della scoperta","Il ponte delle idee","La vetta dei campioni"]') || !index.includes('adventureStageNames:["Szlak odkrywców","Most pomysłów","Szczyt mistrzów"]') || !index.includes('adventureStageNames:["Discovery trail","Bridge of ideas","Champions’ summit"]')) fail.push("adventure-stage-localization-missing");
 if (!index.includes('right>=4') || !index.includes('adventureReward=3') || !index.includes('state.adventureProgress[world].includes(adventureStage)')) fail.push("adventure-mastery-gate-or-one-time-reward-missing");
-if (!index.includes('adventureProgress,stars:safeCount(s.stars)') || !index.includes('adventureProgress[area]=[...new Set(values.filter(n=>Number.isInteger(n)&&n>=1&&n<=3))]')) fail.push("adventure-progress-persistence-sanitizer-missing");
+if (!index.includes('adventureProgress,stars:safeCount(s.stars)') || !index.includes('const contiguous=[];for(let stage=1;stage<=3;stage++){if(clean.includes(stage))contiguous.push(stage);else break}adventureProgress[area]=contiguous')) fail.push("adventure-progress-persistence-sanitizer-missing");
 if (!read("theme.css").includes(".adventure-stage.locked") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("adventure-stage-accessibility-styles-missing");
 if (!index.includes('id="hintBtn"') || !index.includes('function useHint()') || !index.includes('hintUsed=false;hintBtn.disabled=false')) fail.push("50-50-hint-control-or-reset-missing");
 if (!index.includes('hint:"💡 Aiuto 50:50"') || !index.includes('hint:"💡 Podpowiedź 50:50"') || !index.includes('hint:"💡 50:50 hint"')) fail.push("50-50-hint-localization-missing");
