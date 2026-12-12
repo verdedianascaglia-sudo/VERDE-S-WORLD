@@ -159,6 +159,7 @@ if ((index.match(/class=\"verde-portrait\"/g) || []).length !== 2 || (index.matc
 if (!fs.existsSync(path.join(root, 'assets/verde-photo.webp')) || !fs.existsSync(path.join(root, 'icons/icon-192.webp')) || !fs.existsSync(path.join(root, 'icons/icon-512.webp'))) fail.push('verde-photo-or-install-icons-missing');
 if (!fs.existsSync(path.join(root, 'assets/verde-avatar.svg')) || !fs.existsSync(path.join(root, 'icons/icon.svg'))) fail.push('privacy-safe-svg-assets-missing');
 if (!index.includes('connectionStatus')) fail.push('connection-status-ui-missing');
+if (!index.includes('connectionOnline:') || !index.includes('connectionOffline:') || !index.includes('l.saveFailed') || !index.includes('setConnectionStatus();')) fail.push('connection-status-language-localization-missing');
 const theme = read('theme.css');
 if (!theme.includes('@media(prefers-reduced-motion:reduce)')) fail.push('reduced-motion-support-missing');
 if (!theme.includes(':focus-visible')) fail.push('keyboard-focus-indicator-missing');
