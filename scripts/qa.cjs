@@ -162,6 +162,8 @@ if (!index.includes('connectionStatus')) fail.push('connection-status-ui-missing
 const theme = read('theme.css');
 if (!theme.includes('@media(prefers-reduced-motion:reduce)')) fail.push('reduced-motion-support-missing');
 if (!theme.includes(':focus-visible')) fail.push('keyboard-focus-indicator-missing');
+if (!theme.includes('@keyframes correctAnswerCelebrate') || !theme.includes('@keyframes wrongAnswerNudge') || !theme.includes('#answerArea .option.correct{animation:correctAnswerCelebrate') || !theme.includes('#answerArea .option.wrong{animation:wrongAnswerNudge')) fail.push('distinct-answer-feedback-animation-missing');
+if (!theme.includes('@media(prefers-reduced-motion:reduce)') || !theme.includes('#answerArea .option.correct,#answerArea .option.wrong{animation:none!important}')) fail.push('answer-animation-reduced-motion-override-missing');
 if (!/<label[^>]*for=["']pinInput["']/.test(index)) fail.push('parent-pin-label-missing');
 if (!index.includes('id="pinSetup"') || !index.includes('id="setupPinConfirm"') || !index.includes('function setupParentPin()')) fail.push('first-use-parent-pin-setup-missing');
 if (index.includes('PIN iniziale: 1234') || index.includes('entra con PIN 1234') || index.includes('state.pin||"1234"')) fail.push('known-default-parent-pin-exposed');
@@ -215,6 +217,9 @@ for (const s of stories) {
   storyIds.add(s.id);
   for (const q of s.quiz || []) if (!q.q || !q.a || !Array.isArray(q.o) || !q.o.includes(q.a) || !q.ex) fail.push('story-quiz-invalid:' + s.id);
 }
+const storyLanguageCounts = Object.fromEntries(['it','pl','en'].map(lang => [lang, stories.filter(s => s.lang === lang).length]));
+if (stories.length !== 15 || Object.values(storyLanguageCounts).some(count => count !== 5)) fail.push('story-library-count-or-language-balance');
+if (!index.includes('Storie lette 0/15') || !index.includes('window.STORIES.length:15')) fail.push('story-progress-total-does-not-match-library');
 const logicEditorialExpected = {
   'brain-0067': 'transparent', 'brain-0068': 'magnet', 'brain-0069': 'dark cupboard',
   'brain-0070': 'crossing a road', 'brain-0072': 'sunny days', 'brain-0073': 'mammal',
