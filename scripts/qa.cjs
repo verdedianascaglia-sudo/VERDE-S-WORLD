@@ -313,6 +313,7 @@ if (!index.includes('activeChallengeMode==="daily"') || !index.includes('state.r
 if (!read("theme.css").includes(".daily-challenge") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("daily-challenge-accessibility-style-missing");
 if (!read("sw.js").includes("verdes-world-shell-v68")) fail.push("consolidation-offline-cache-version-missing");
 if (!index.includes('id="consolidationChallengeBtn"') || !index.includes('function startConsolidationChallenge()')) fail.push("targeted-consolidation-game-missing");
+if ((bank.brain||[]).filter(q=>/bags with .* marbles in each bag/i.test(q.q)).length>0) fail.push("logic-word-problem-context-overrepeated");
 if (!index.includes('consolidationChallenge:"🎯 Consolida un argomento · 6 domande"') || !index.includes('consolidationChallenge:"🎯 Utrwal wybrany temat · 6 pytań"') || !index.includes('consolidationChallenge:"🎯 Strengthen a topic · 6 questions"')) fail.push("consolidation-game-localization-missing");
 if (!index.includes('const attempted=stats.filter(x=>x.total>0)') || !index.includes('const priority=shuffle(fresh.filter(q=>missed.has(q.id)))')) fail.push("consolidation-weak-topic-or-error-priority-missing");
 if (!index.includes('const contiguous=[];for(let stage=1;stage<=3;stage++)')) fail.push("adventure-contiguous-progress-sanitizer-missing");
