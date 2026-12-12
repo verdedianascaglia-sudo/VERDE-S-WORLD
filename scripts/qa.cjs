@@ -210,7 +210,7 @@ if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missi
 if (!index.includes('comboLabel:"🔥 Serie: {n}"') || !index.includes('comboLabel:"🔥 Seria: {n}"') || !index.includes('comboLabel:"🔥 Streak: {n}"')) fail.push('combo-labels-not-localized');
 if (!index.includes('function updateComboStatus()') || !index.includes('combo++;bestCombo=Math.max(bestCombo,combo)')) fail.push('combo-streak-tracking-missing');
 if (!index.includes('combo%3===0') || !index.includes('state.chests=(state.chests||0)+1') || !index.includes('bonusStars+=2')) fail.push('treasure-reward-economy-missing');
-if (!index.includes('bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests)') || !index.includes('const STATE_VERSION=5;')) fail.push('combo-progress-persistence-missing');
+if (!index.includes('bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests)') || !index.includes('const STATE_VERSION=6;')) fail.push('combo-progress-persistence-missing');
 if (!index.includes('id="comboStatus"') || !read('theme.css').includes('.combo-chip.combo-hot') || !read('theme.css').includes('@media(prefers-reduced-motion:reduce){.combo-chip,.combo-chip.combo-hot{animation:none;transition:none;transform:none}}')) fail.push('combo-visual-accessibility-missing');
 
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
