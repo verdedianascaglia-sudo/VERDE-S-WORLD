@@ -138,3 +138,22 @@ button,.secondary,.primary,.option{min-height:48px}
  #question,#answerArea .option.correct,#answerArea .option.wrong,.feedback,#earnedStars{animation:none!important}
  #answerArea .option,.progress span{transition:none!important}
 }
+
+
+/* Tablet-first interaction polish: large tap targets and tactile press feedback. */
+.option,.primary,.secondary,.back{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.option{min-height:54px;padding:13px 16px;line-height:1.3}
+.primary,.secondary,.back{min-height:48px}
+@media(hover:none){
+ .option:active:not(:disabled),.primary:active:not(:disabled),.secondary:active:not(:disabled){transform:scale(.985);filter:brightness(.97)}
+ .world:active{transform:scale(.99)}
+}
+@media(min-width:700px) and (pointer:coarse){
+ .option{min-height:60px;font-size:clamp(16px,1.8vw,19px)}
+ .primary,.secondary{padding:14px 22px}
+}
+@media(prefers-contrast:more){
+ .option{border-width:2px}
+ .muted,.world small{color:#263d35}
+ .chip{border-width:2px}
+}
