@@ -121,9 +121,10 @@ if (!index.includes('quickChallenge:"⚡ Allenamento lampo · 3 domande"') || !i
 if (!index.includes('quickChallengeBtn.textContent=l.quickChallenge') || !index.includes('lesson=mode==="quick"?l.quickChallenge:mode==="special"?l.specialChallenge:l.mixedChallenge')) fail.push('quick-challenge-localization-or-mode-missing');
 if (!index.includes('function startSpecialChallenge(){startChallenge(5,"special")}') || !index.includes('id="specialChallengeBtn"') || !index.includes('onclick="startSpecialChallenge()"')) fail.push('special-five-question-challenge-missing');
 if (!index.includes('specialChallenge:"✨ Missione speciale · 5 domande"') || !index.includes('specialChallenge:"✨ Misja specjalna · 5 pytań"') || !index.includes('specialChallenge:"✨ Special mission · 5 questions"')) fail.push('special-challenge-language-labels-missing');
-if (!index.includes('specialChallengeBtn.textContent=l.specialChallenge') || !index.includes('.special-challenge:focus-visible')) fail.push('special-challenge-localization-or-accessibility-missing');
+if (!index.includes('specialChallengeBtn.textContent=l.specialChallenge') || !read('theme.css').includes('.special-challenge:focus-visible')) fail.push('special-challenge-localization-or-accessibility-missing');
 if (!read('theme.css').includes('.quick-challenge{display:block;width:100%') || !read('theme.css').includes('@media(prefers-reduced-motion:reduce){.quick-challenge{transition:none}}')) fail.push('quick-challenge-visual-or-reduced-motion-style-missing');
 if (!read('theme.css').includes('.mixed-challenge{display:block;width:100%')) fail.push('rainbow-challenge-visual-style-missing');
+if (!read('theme.css').includes('.special-challenge{display:block;width:100%') || !read('theme.css').includes('@media(prefers-reduced-motion:reduce){.special-challenge{transition:none}}')) fail.push('special-challenge-visual-or-reduced-motion-style-missing');
 const playable = {};
 for (const area of areas) {
   const rows = bank[area] || [];
@@ -207,7 +208,7 @@ if (!storySpeechBody.includes('speakText(activeStory.paragraphs.join(" "),lang,.
 if (!index.includes('const firstCompletion=!state.readStories.includes(activeStory.id);if(firstCompletion){state.readStories.push(activeStory.id);state.stars+=Math.max(1,storyScore)}save();')) fail.push('story-replay-must-not-award-stars-again');
 if (!index.includes('function normalizeState')) fail.push('state-sanitizer-missing');
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v60")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v61")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(labels.speechUnavailable)') || !index.includes('alert(labels.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await caches.match('./index.html')) || Response.error();")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
