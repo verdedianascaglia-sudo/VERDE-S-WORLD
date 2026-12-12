@@ -233,3 +233,7 @@ button,.secondary,.primary,.option{min-height:48px}
 
 /* Daily quest: prominent but compact, touch-friendly and readable. */
 .daily-challenge{display:block;width:100%;margin-top:9px;padding:14px 16px;border:2px solid #e6b84f;border-radius:16px;background:linear-gradient(110deg,#fff1b8,#ffe2a0);color:#553b12;font:800 15px inherit;text-align:left;box-shadow:0 4px 0 #e7c77f;transition:transform .16s,box-shadow .16s}.daily-challenge:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #e7c77f}.daily-challenge:disabled{opacity:.72;filter:saturate(.65);cursor:default}.daily-challenge:focus-visible{outline:3px solid #7351a6;outline-offset:3px}@media(prefers-reduced-motion:reduce){.daily-challenge{transition:none}}
+
+
+/* Optional 50:50 scaffold: removes two distractors without revealing the answer. */
+.hint-button{background:linear-gradient(120deg,#fff1c8,#f4e5ff);color:#4b3471;border:1px solid #d9c6ed;border-radius:13px;padding:10px 13px;font-weight:850;min-height:48px;box-shadow:0 3px 0 #d9c6ed;transition:transform .16s,opacity .16s}.hint-button:active:not(:disabled){transform:translateY(2px)}.hint-button:disabled{opacity:.6;cursor:default;box-shadow:none}.hint-button:focus-visible{outline:3px solid #7550a4;outline-offset:3px}.option.hint-removed{display:none}.hint-note{margin:8px 0;padding:9px 12px;border-radius:12px;background:#f3edff;color:#4b3471;font-size:13px;font-weight:700}@media(max-width:520px){.hint-button{padding:9px 10px;font-size:13px}}@media(prefers-reduced-motion:reduce){.hint-button{transition:none}}
