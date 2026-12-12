@@ -203,3 +203,10 @@ button,.secondary,.primary,.option{min-height:48px}
 .mixed-challenge:focus-visible{outline:4px solid #9a6ac2;outline-offset:3px}
 @media(hover:none){.mixed-challenge:active{transform:scale(.99)}}
 @media(prefers-reduced-motion:reduce){.mixed-challenge{transition:none}}
+
+/* Short, low-pressure practice for a quick confidence-building win. */
+.quick-challenge{display:block;width:100%;margin-top:9px;padding:14px 18px;min-height:52px;border:2px solid #fff;border-radius:17px;background:linear-gradient(100deg,#e4efff 0%,#e7f7e9 55%,#fff0cf 100%);color:#315344;font-weight:900;text-align:left;box-shadow:0 4px 0 #c6d5bd,0 8px 18px #3b55331a;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.quick-challenge:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 6px 0 #c6d5bd,0 12px 20px #3b553322}
+.quick-challenge:focus-visible{outline:4px solid #648dc2;outline-offset:3px}
+@media(hover:none){.quick-challenge:active{transform:scale(.99)}}
+@media(prefers-reduced-motion:reduce){.quick-challenge{transition:none}}
