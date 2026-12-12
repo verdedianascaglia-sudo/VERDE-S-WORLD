@@ -189,7 +189,7 @@ if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progr
 if (!sw.includes("verdes-world-shell-v50")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(l.speechUnavailable)') || !index.includes('alert(l.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
-if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await cache.match(request)) || Response.error();")) fail.push('service-worker-network-first-cache-fallback-missing');
+if (!sw.includes("const response = await fetch(request);") || !sw.includes("return (await caches.match('./index.html')) || Response.error();")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
 if (!sw.includes('const cached = await cache.match(request);') || !sw.includes('if (cached) return cached;')) fail.push('service-worker-static-assets-not-cache-first');
 
 if (!index.includes('serviceWorker')) warn.push('service-worker-registration-not-detected');
