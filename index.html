@@ -129,7 +129,7 @@ function normalizeState(x){
   }
  }
  const recent={};if(s.recent&&typeof s.recent==="object"&&!Array.isArray(s.recent)){for(const [k,v] of Object.entries(s.recent).slice(0,100)){if(/^(it|pl|en|brain)::.{1,100}$/.test(k)&&Array.isArray(v))recent[k]=[...new Set(v.filter(id=>typeof id==="string"&&/^[\w-]{1,80}$/.test(id)))].slice(-40)}}
- return {version:STATE_VERSION,stars:safeCount(s.stars),sessions:safeCount(s.sessions),bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests),dailyRewardDate:/^\\d{4}-\\d{2}-\\d{2}$/.test(String(s.dailyRewardDate||""))?String(s.dailyRewardDate):"",pin:/^\d{4,8}$/.test(String(s.pin||""))&&String(s.pin)!=="1234"?String(s.pin):null,mastery,errors,recent,readStories:Array.isArray(s.readStories)?[...new Set(s.readStories.filter(x=>typeof x==="string"&&x.length<=100))].slice(0,500):[],lastSaved:typeof s.lastSaved==="string"?s.lastSaved:null};
+ return {version:STATE_VERSION,stars:safeCount(s.stars),sessions:safeCount(s.sessions),bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests),dailyRewardDate:/^\d{4}-\d{2}-\d{2}$/.test(String(s.dailyRewardDate||""))?String(s.dailyRewardDate):"",pin:/^\d{4,8}$/.test(String(s.pin||""))&&String(s.pin)!=="1234"?String(s.pin):null,mastery,errors,recent,readStories:Array.isArray(s.readStories)?[...new Set(s.readStories.filter(x=>typeof x==="string"&&x.length<=100))].slice(0,500):[],lastSaved:typeof s.lastSaved==="string"?s.lastSaved:null};
 }
 function loadState(){try{localStorage.removeItem("verdeWorldV1");return normalizeState(JSON.parse(localStorage.getItem("verdeWorldV2")||"{}"))}catch(e){return normalizeState({})}}
 function save(){
