@@ -1,0 +1,38 @@
+// Prefer Google's mirror of Maven Central when the primary endpoint rate-limits CI.
+def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+settingsEvaluated { settings ->
+  def pluginRepos = settings.pluginManagement.repositories
+  pluginRepos.removeIf { it.name == 'MavenRepo' || it.name == 'Maven Central' }
+  pluginRepos.maven {
+    name = 'GoogleMavenCentralMirror'
+    url = uri(mirrorUrl)
+  }
+  try {
+    def dependencyRepos = settings.dependencyResolutionManagement.repositories
+    dependencyRepos.removeIf { it.name == 'MavenRepo' || it.name == 'Maven Central' }
+    dependencyRepos.maven {
+      name = 'GoogleMavenCentralMirror'
+      url = uri(mirrorUrl)
+    }
+  } catch (Exception ignored) {
+    // Older Gradle settings may not expose dependencyResolutionManagement.
+  }
+}
+
+allprojects {
+  buildscript.repositories {
+    removeIf { it.name == 'MavenRepo' || it.name == 'Maven Central' }
+    maven {
+      name = 'GoogleMavenCentralMirror'
+      url = uri(mirrorUrl)
+    }
+  }
+  repositories {
+    removeIf { it.name == 'MavenRepo' || it.name == 'Maven Central' }
+    maven {
+      name = 'GoogleMavenCentralMirror'
+      url = uri(mirrorUrl)
+    }
+  }
+}
