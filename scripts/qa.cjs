@@ -379,6 +379,25 @@ for (const row of nativeExerciseRows) {
 }
 if (nativeExerciseRows.length !== 800) fail.push('native-review-pack-exercise-sync-scope');
 
+const nativeStoryRows = nativePack.slice(1).filter(row => row[1] === 'story');
+const nativeStoryQuizRows = nativePack.slice(1).filter(row => row[1] === 'story_quiz');
+for (const story of stories) {
+  const storyRow = nativeStoryRows.find(row => row[0] === story.lang && row[2] === story.id);
+  if (!storyRow || storyRow[5] !== story.title || storyRow[6] !== story.paragraphs.join('\n')) {
+    fail.push('native-review-pack-story-out-of-sync:' + story.id);
+  }
+  for (let i = 0; i < (story.quiz || []).length; i++) {
+    const quiz = story.quiz[i];
+    const quizId = story.id + '_q' + (i + 1);
+    const quizRow = nativeStoryQuizRows.find(row => row[0] === story.lang && row[2] === quizId);
+    if (!quizRow || quizRow[5] !== story.title || quizRow[6] !== quiz.q || quizRow[7] !== quiz.o.join(' | ') || quizRow[8] !== quiz.a || quizRow[9] !== quiz.ex) {
+      fail.push('native-review-pack-story-quiz-out-of-sync:' + quizId);
+    }
+  }
+}
+if (nativeStoryRows.length !== 10 || nativeStoryQuizRows.length !== 30) fail.push('native-review-pack-story-sync-scope');
+
+
 
 if (!index.includes('id="comboPips"') || !index.includes('pips.querySelectorAll("span")') || !read("theme.css").includes(".combo-pips span.filled")) fail.push("three-step-treasure-progress-meter-missing");
 
