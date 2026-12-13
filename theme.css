@@ -282,3 +282,7 @@ button,.secondary,.primary,.option{min-height:48px}
 @media(prefers-reduced-motion:reduce){
  .option,.option.correct,.option.wrong,.feedback.good,.feedback.bad{animation:none;transition:none;transform:none}
 }
+
+
+/* A small visual meter makes the three-answer treasure goal understandable before it is earned. */
+.combo-pips{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin:8px 2px 2px;height:12px}.combo-pips span{display:block;width:24px;height:7px;border-radius:99px;background:#eee7f5;border:1px solid #d8cce8;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}.combo-pips span.filled{background:linear-gradient(90deg,#6ac99d,#e8bd54);border-color:#b8c98e;transform:scaleY(1.25);box-shadow:0 1px 5px #b58b3b33}.combo-pips span.complete{background:linear-gradient(90deg,#f3ce68,#f6a94f);border-color:#e1b34f;animation:treasure-pip .45s ease-out}@keyframes treasure-pip{0%{transform:scale(.8)}60%{transform:scale(1.35)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.combo-pips span{transition:none}.combo-pips span.complete{animation:none}}
