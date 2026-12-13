@@ -400,9 +400,9 @@ for (const row of nativePack.slice(1)) {
 }
 for (const [key, count] of Object.entries({
   'pl/exercise':400,'en/exercise':400,'pl/story':5,'en/story':5,
-  'pl/story_quiz':15,'en/story_quiz':15,'pl/interface':68,'en/interface':68
+  'pl/story_quiz':15,'en/story_quiz':15,'pl/interface':92,'en/interface':92
 })) if (nativeCounts.get(key) !== count) fail.push('native-review-pack-scope:' + key);
-if (nativePack.length !== 977) fail.push('native-review-pack-total-record-count');
+if (nativePack.length !== 1025) fail.push('native-review-pack-total-record-count');
 
 const bankByLanguage = { pl: bank.pl || [], en: bank.en || [] };
 const nativeExerciseRows = nativePack.slice(1).filter(row => row[1] === 'exercise');
