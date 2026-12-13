@@ -313,7 +313,7 @@ if (!index.includes('dailyChallenge:"🌞 Misja dnia · 5 pytań"') || !index.in
 if (!index.includes('state.dailyRewardDate===localDayKey()') || !index.includes('dailyReward=5')) fail.push("daily-reward-once-per-local-day-missing");
 if (!index.includes('activeChallengeMode==="daily"') || !index.includes('state.recent?.[key]')) fail.push("daily-challenge-repeat-avoidance-missing");
 if (!read("theme.css").includes(".daily-challenge") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("daily-challenge-accessibility-style-missing");
-if (!read("sw.js").includes("verdes-world-shell-v72")) fail.push("consolidation-offline-cache-version-missing");
+if (!read("sw.js").includes("verdes-world-shell-v73")) fail.push("consolidation-offline-cache-version-missing");
 if (!index.includes('id="consolidationChallengeBtn"') || !index.includes('function startConsolidationChallenge()')) fail.push("targeted-consolidation-game-missing");
 if ((bank.brain||[]).filter(q=>/bags with .* marbles in each bag/i.test(q.q)).length>0) fail.push("logic-word-problem-context-overrepeated");
 const logicPromptFamilies=new Map();for(const q of bank.brain||[]){const key=normalize(q.q).replace(/[0-9]+(?:[.,][0-9]+)?/g,"#");logicPromptFamilies.set(key,(logicPromptFamilies.get(key)||0)+1)}
