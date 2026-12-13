@@ -362,8 +362,7 @@ for (const [key, count] of Object.entries({
 })) if (nativeCounts.get(key) !== count) fail.push('native-review-pack-scope:' + key);
 if (nativePack.length !== 971) fail.push('native-review-pack-total-record-count');
 
+if (!index.includes('id="comboPips"') || !index.includes('pips.querySelectorAll("span")') || !read("theme.css").includes(".combo-pips span.filled")) fail.push("three-step-treasure-progress-meter-missing");
+
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
 if (fail.length) process.exitCode = 1;
-
-
-if (!index.includes('id="comboPips"') || !index.includes('pips.querySelectorAll("span")') || !read("theme.css").includes(".combo-pips span.filled")) fail.push("three-step-treasure-progress-meter-missing");
