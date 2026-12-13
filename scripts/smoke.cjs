@@ -48,6 +48,18 @@ vm.createContext(context);
 if(context.gameProgress) context.gameProgress.role='progressbar'; // The fake DOM does not parse static HTML attributes.
 vm.runInContext(read('bank.js')+'\n'+read('stories.js')+'\nglobalThis.STORIES=window.STORIES;\n'+scripts[0]+String.raw`
 const areas=['it','pl','en','brain'];
+// The home screen must be fully usable in all three languages, not only after entering a world.
+for(const [lang,expected] of [
+ ['it',{welcome:'Ciao, Verde! Benvenuta nella tua avventura! 🌟',worlds:'🌈 I quattro mondi',journey:'📚 Il tuo viaggio',stories:'📖 Storie magiche',how:'ℹ️ Come si gioca'}],
+ ['pl',{welcome:'Cześć, Verde! Witaj w swojej przygodzie! 🌟',worlds:'🌈 Cztery światy',journey:'📚 Twoja podróż',stories:'📖 Magiczne opowieści',how:'ℹ️ Jak grać'}],
+ ['en',{welcome:'Hello, Verde! Welcome to your adventure! 🌟',worlds:'🌈 The four worlds',journey:'📚 Your journey',stories:'📖 Magical stories',how:'ℹ️ How to play'}]
+]){
+ setHomeLanguage(lang);
+ if(document.documentElement.lang!==lang||homeWelcome.textContent!==expected.welcome||homeWorldsHeading.textContent!==expected.worlds||homeJourneyTitle.textContent!==expected.journey||homeStoriesBtn.textContent!==expected.stories||homeHowBtn.textContent!==expected.how) throw new Error('Home screen is not fully localized in '+lang);
+ for(const [id,selected] of [['homeLangIt',lang==='it'],['homeLangPl',lang==='pl'],['homeLangEn',lang==='en']])if(document.getElementById(id).getAttribute('aria-pressed')!==String(selected))throw new Error('Home language selector state is not accessible for '+lang);
+}
+setHomeLanguage('it');
+
 const originalMastery=state.mastery;
 state.mastery={'it::Grammatica':{right:30,total:30}};
 if(recommendedTopicLevel('it','Grammatica')!==3) throw new Error('A mastered mission did not advance its own difficulty');
