@@ -90,6 +90,34 @@ for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icon
   if (imageBytes.length < 6000 || imageBytes.toString('ascii', 0, 4) !== 'RIFF' || imageBytes.toString('ascii', 8, 12) !== 'WEBP' || imageBytes.readUInt32LE(4) + 8 !== imageBytes.length) fail.push('webp-missing-or-truncated:' + imagePath);
 }
 const index = read('index.html');
+
+const uiStart = index.indexOf('const UI=');
+const uiEnd = index.indexOf('\\n};', uiStart);
+if (uiStart < 0 || uiEnd < 0) fail.push('localized-ui-object-not-found');
+else {
+  const uiSandbox = {};
+  vm.runInNewContext(index.slice(uiStart, uiEnd + 3) + '\\nglobalThis.__UI = UI;', uiSandbox);
+  const ui = uiSandbox.__UI;
+  const checks = [
+    [ui.it.storyResult(1, 5).includes('1 stella'), 'it-story-singular-star'],
+    [ui.it.storyResult(2, 5).includes('2 stelle'), 'it-story-plural-stars'],
+    [ui.pl.storyResult(1, 5).includes('1 gwiazdkę'), 'pl-story-singular-star'],
+    [ui.pl.storyResult(2, 5).includes('2 gwiazdki'), 'pl-story-few-stars'],
+    [ui.pl.storyResult(5, 5).includes('5 gwiazdek'), 'pl-story-many-stars'],
+    [ui.pl.storyResult(22, 22).includes('22 gwiazdki'), 'pl-story-compound-number-stars'],
+    [ui.en.storyResult(1, 5).includes('1 star.'), 'en-story-singular-star'],
+    [ui.en.storyResult(2, 5).includes('2 stars.'), 'en-story-plural-stars'],
+    [ui.it.treasureCount(1) === '1 scrigno bonus', 'it-treasure-singular'],
+    [ui.pl.treasureCount(1) === '1 skrzynia bonusowa', 'pl-treasure-singular'],
+    [ui.pl.treasureCount(2) === '2 skrzynie bonusowe', 'pl-treasure-few'],
+    [ui.pl.treasureCount(5) === '5 skrzyń bonusowych', 'pl-treasure-many'],
+    [ui.pl.treasureCount(22) === '22 skrzynie bonusowe', 'pl-treasure-compound-number'],
+    [ui.en.treasureCount(1) === '1 bonus chest', 'en-treasure-singular'],
+    [ui.en.treasureCount(2) === '2 bonus chests', 'en-treasure-plural']
+  ];
+  for (const [passed, name] of checks) if (!passed) fail.push('localized-pluralization:' + name);
+}
+
 if (index.indexOf('const STATE_VERSION=6;') < 0 || index.indexOf('const STATE_VERSION=2;') > index.indexOf('let state=loadState()')) fail.push('state-version-must-initialize-before-load');
 if (!index.includes('verdeWorldV2') || !index.includes('localStorage.getItem("verdeWorldV2")') || !index.includes('localStorage.removeItem("verdeWorldV2")')) fail.push('fresh-progress-storage-key-missing');
 if (!index.includes('localStorage.removeItem("verdeWorldV1")')) fail.push('legacy-trial-progress-not-cleared');
