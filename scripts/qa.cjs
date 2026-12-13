@@ -113,7 +113,14 @@ else {
     [ui.pl.treasureCount(5) === '5 skrzyń bonusowych', 'pl-treasure-many'],
     [ui.pl.treasureCount(22) === '22 skrzynie bonusowe', 'pl-treasure-compound-number'],
     [ui.en.treasureCount(1) === '1 bonus chest', 'en-treasure-singular'],
-    [ui.en.treasureCount(2) === '2 bonus chests', 'en-treasure-plural']
+    [ui.en.treasureCount(2) === '2 bonus chests', 'en-treasure-plural'],
+    [ui.it.sessionCount(1) === '1 missione' && ui.it.sessionCount(2) === '2 missioni', 'it-session-count'],
+    [ui.pl.sessionCount(1) === '1 misja' && ui.pl.sessionCount(2) === '2 misje' && ui.pl.sessionCount(5) === '5 misji' && ui.pl.sessionCount(22) === '22 misje', 'pl-session-count'],
+    [ui.en.sessionCount(1) === '1 mission' && ui.en.sessionCount(2) === '2 missions', 'en-session-count'],
+    [ui.it.storiesProgress(2, 15) === '📖 Storie lette 2/15', 'it-story-progress-label'],
+    [ui.pl.storiesProgress(2, 15) === '📖 Przeczytane opowieści 2/15', 'pl-story-progress-label'],
+    [ui.en.storiesProgress(2, 15) === '📖 Stories read 2/15', 'en-story-progress-label'],
+    [ui.it.libraryUnavailable !== ui.pl.libraryUnavailable && ui.pl.libraryUnavailable !== ui.en.libraryUnavailable, 'library-unavailable-localized']
   ];
   for (const [passed, name] of checks) if (!passed) fail.push('localized-pluralization:' + name);
 }
