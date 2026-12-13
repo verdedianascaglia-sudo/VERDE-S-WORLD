@@ -48,3 +48,11 @@ Le risposte corrette e le spiegazioni didattiche esistenti sono state mantenute 
 - `en-0289`: replaced `Light`, which also rhymes with `bright`, with `Leaf`; `Night` is now the only rhyming option.
 - `pl-0321`: replaced an explanation that merely repeated the story and question with a direct explanation of the evidence for the answer.
 - The reviewer pack was synchronized for all four entries. Their statuses remain `PENDING`.
+
+
+## Localized reward grammar — 13 December 2026
+
+- Updated the Italian, Polish, and English story-completion messages so a single earned star is grammatically singular (`1 stella`, `1 gwiazdkę`, `1 star`) and larger counts use the correct plural forms.
+- Updated bonus-chest count labels for singular/plural forms. Polish uses the correct 1 / 2–4 / 5+ pattern, including compound numbers such as 22.
+- Added regression checks for star and chest counts (1, 2, 5 and 22 where relevant) to the automated release gate.
+- The native-language review pack now includes examples of the corrected Polish and English forms. All entries remain `PENDING`; this is an AI editorial correction, not independent native-speaker certification.
