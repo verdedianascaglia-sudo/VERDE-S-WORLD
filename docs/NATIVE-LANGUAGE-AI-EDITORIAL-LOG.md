@@ -27,3 +27,9 @@ Le risposte corrette e le spiegazioni didattiche esistenti sono state mantenute 
 
 - `pl-0058`: changed the prompt from displaying the word already split into syllables (`ko-lo-ro-wy`) to asking about the unsplit word (`kolorowy`). The explanation retains the syllable breakdown (`ko-lo-ro-wy`) so it teaches the method without giving away the answer in the question.
 - The review-pack row was synchronized. Its status remains `PENDING`; this is an AI editorial refinement, not independent native-speaker sign-off.
+
+
+## Polish grammar distractor correction — 13 December 2026
+
+- `pl-0091`: the previous task asked for the correct word order, but Polish allows several valid word orders, including fronting the object for emphasis. The prompt now asks which sentence says Ola reads one book, and the distractors test subject–verb agreement, infinitive use, and singular versus plural. The answer remains `Ola czyta książkę.`.
+- The review pack was synchronized. Review status remains `PENDING` pending independent native-speaker validation.
