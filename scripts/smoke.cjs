@@ -284,6 +284,7 @@ for(const story of STORIES){
   completedStories.push(story.id);
 }
 globalThis.__smokeResult.stories={count:completedStories.length,allCompleted:true,languages:[...new Set(STORIES.map(story=>story.lang))]};
+goHome();
 if(storiesProgress.textContent!=='📖 Storie lette '+STORIES.length+'/'+STORIES.length) throw new Error('Home reading progress did not update after completing all stories');
 `, context, {filename:'app-smoke.js'});
 
