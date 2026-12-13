@@ -39,3 +39,12 @@ Le risposte corrette e le spiegazioni didattiche esistenti sono state mantenute 
 
 - `pl-0138`: the original prompt asked which mark ends the sentence, although the intended answer depended on reading it as an expression of admiration. The prompt now explicitly asks which mark best expresses admiration. The answer remains the exclamation mark.
 - The review pack was synchronized; review status remains `PENDING`.
+
+
+## Additional ambiguity and explanation fixes — 13 December 2026
+
+- `pl-0198`: replaced the broad claim about which animal hibernates with a specific clue about spending winter in a bear's den (`gawra`), avoiding a second plausible answer (the frog).
+- `pl-0215`: changed the spelling prompt from asking which word contains `rz` to asking which begins with `rz`; both `rzeka` and `morze` contain that letter pair, but only `rzeka` begins with it.
+- `en-0289`: replaced `Light`, which also rhymes with `bright`, with `Leaf`; `Night` is now the only rhyming option.
+- `pl-0321`: replaced an explanation that merely repeated the story and question with a direct explanation of the evidence for the answer.
+- The reviewer pack was synchronized for all four entries. Their statuses remain `PENDING`.
