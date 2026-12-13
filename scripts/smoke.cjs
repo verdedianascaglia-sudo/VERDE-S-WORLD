@@ -59,6 +59,11 @@ for(const [lang,expected] of [
  for(const [id,selected] of [['homeLangIt',lang==='it'],['homeLangPl',lang==='pl'],['homeLangEn',lang==='en']])if(document.getElementById(id).getAttribute('aria-pressed')!==String(selected))throw new Error('Home language selector state is not accessible for '+lang);
 }
 setHomeLanguage('it');
+setHomeLanguage('pl');openWorld('pl');goHome();
+if(document.documentElement.lang!=='pl'||homeWelcome.textContent!=='Cześć, Verde! Witaj w swojej przygodzie! 🌟')throw new Error('Returning from the Polish world did not preserve the Polish home language');
+setHomeLanguage('en');openWorld('en');goHome();
+if(document.documentElement.lang!=='en'||homeWelcome.textContent!=='Hello, Verde! Welcome to your adventure! 🌟')throw new Error('Returning from the English world did not preserve the English home language');
+setHomeLanguage('it');
 
 const originalMastery=state.mastery;
 state.mastery={'it::Grammatica':{right:30,total:30}};
