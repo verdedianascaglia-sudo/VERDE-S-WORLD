@@ -36,6 +36,7 @@ const document = {
   createElement(tagName='div'){ const el=element(); el.tagName=String(tagName).toUpperCase(); el.click=()=>{}; return el; }, addEventListener(){}, 
 };
 const context = {
+  alerts,
   __getLastBlob(){return lastBlob;},
   __setStorageFailure(value){failStorageWrites=!!value;},
   console, document, navigator:{onLine:true}, localStorage:{
