@@ -55,7 +55,7 @@ for(const [lang,expected] of [
  ['en',{welcome:'Hello, Verde! Welcome to your adventure! 🌟',worlds:'🌈 The four worlds',journey:'📚 Your journey',stories:'📖 Magical stories',storyLabel:'Stories read',how:'ℹ️ How to play'}]
 ]){
  setHomeLanguage(lang);
- if(document.documentElement.lang!==lang||homeWelcome.textContent!==expected.welcome||homeWorldsHeading.textContent!==expected.worlds||homeJourneyTitle.textContent!==expected.journey||homeStoriesBtn.textContent!==expected.stories||homeStoriesLabel.textContent!==expected.storyLabel||homeHowBtn.textContent!==expected.how) throw new Error('Home screen is not fully localized in '+lang);
+ if(document.documentElement.lang!==lang||localStorage.getItem('verdeHomeLanguage')!==lang||homeWelcome.textContent!==expected.welcome||homeWorldsHeading.textContent!==expected.worlds||homeJourneyTitle.textContent!==expected.journey||homeStoriesBtn.textContent!==expected.stories||homeStoriesLabel.textContent!==expected.storyLabel||homeHowBtn.textContent!==expected.how) throw new Error('Home screen is not fully localized in '+lang);
  for(const [id,selected] of [['homeLangIt',lang==='it'],['homeLangPl',lang==='pl'],['homeLangEn',lang==='en']])if(document.getElementById(id).getAttribute('aria-pressed')!==String(selected))throw new Error('Home language selector state is not accessible for '+lang);
  showHow();
  const howExpected=lang==='pl'?'✨ Jak grać':lang==='en'?'✨ How to play':'✨ Come si gioca';
