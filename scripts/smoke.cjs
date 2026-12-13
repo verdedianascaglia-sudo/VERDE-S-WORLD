@@ -25,6 +25,7 @@ function element() {
   return el;
 }
 const local = new Map();
+const alerts=[];
 let failStorageWrites=false;
 let lastBlob=null;
 class FakeBlob { constructor(parts, options={}) { this.parts=parts; this.type=options.type||''; } }
@@ -40,7 +41,7 @@ const context = {
   console, document, navigator:{onLine:true}, localStorage:{
     getItem(k){return local.get(k)||null;}, setItem(k,v){if(failStorageWrites)throw new Error('simulated quota exceeded');local.set(k,String(v));}, removeItem(k){local.delete(k);}
   },
-  window:{addEventListener(){}}, URL:{createObjectURL(blob){lastBlob=blob;return 'blob:smoke';},revokeObjectURL(){}}, Blob:FakeBlob, FileReader:FakeFileReader, setTimeout(){}, alert(){}, confirm(){return true;}, location:{reload(){}}, Date, Math, JSON, Object, Array, String, Number, Set,
+  window:{addEventListener(){}}, URL:{createObjectURL(blob){lastBlob=blob;return 'blob:smoke';},revokeObjectURL(){}}, Blob:FakeBlob, FileReader:FakeFileReader, setTimeout(){}, alert(message){alerts.push(String(message));}, confirm(){return true;}, location:{reload(){}}, Date, Math, JSON, Object, Array, String, Number, Set,
 };
 context.window.addEventListener = () => {}; 
 for (const match of index.matchAll(/\bid=[\"']([^\"']+)[\"']/g)) context[match[1]] = document.getElementById(match[1]);
@@ -50,13 +51,15 @@ vm.runInContext(read('bank.js')+'\n'+read('stories.js')+'\nglobalThis.STORIES=wi
 const areas=['it','pl','en','brain'];
 // The home screen must be fully usable in all three languages, not only after entering a world.
 for(const [lang,expected] of [
- ['it',{welcome:'Ciao, Verde! Benvenuta nella tua avventura! 🌟',worlds:'🌈 I quattro mondi',journey:'📚 Il tuo viaggio',stories:'📖 Storie magiche',storyLabel:'Storie lette',how:'ℹ️ Come si gioca'}],
- ['pl',{welcome:'Cześć, Verde! Witaj w swojej przygodzie! 🌟',worlds:'🌈 Cztery światy',journey:'📚 Twoja podróż',stories:'📖 Magiczne opowieści',storyLabel:'Przeczytane opowieści',how:'ℹ️ Jak grać'}],
- ['en',{welcome:'Hello, Verde! Welcome to your adventure! 🌟',worlds:'🌈 The four worlds',journey:'📚 Your journey',stories:'📖 Magical stories',storyLabel:'Stories read',how:'ℹ️ How to play'}]
+ ['it',{welcome:'Ciao, Verde! Benvenuta nella tua avventura! 🌟',worlds:'🌈 I quattro mondi',journey:'📚 Il tuo viaggio',stories:'📖 Storie magiche',storyLabel:'Storie lette',how:'ℹ️ Come si gioca',install:'⬇️ Installa app',installHelp:'Per installare:'}],
+ ['pl',{welcome:'Cześć, Verde! Witaj w swojej przygodzie! 🌟',worlds:'🌈 Cztery światy',journey:'📚 Twoja podróż',stories:'📖 Magiczne opowieści',storyLabel:'Przeczytane opowieści',how:'ℹ️ Jak grać',install:'⬇️ Zainstaluj aplikację',installHelp:'Aby zainstalować:'}],
+ ['en',{welcome:'Hello, Verde! Welcome to your adventure! 🌟',worlds:'🌈 The four worlds',journey:'📚 Your journey',stories:'📖 Magical stories',storyLabel:'Stories read',how:'ℹ️ How to play',install:'⬇️ Install app',installHelp:'To install:'}]
 ]){
  setHomeLanguage(lang);
- if(document.documentElement.lang!==lang||localStorage.getItem('verdeHomeLanguage')!==lang||homeWelcome.textContent!==expected.welcome||homeWorldsHeading.textContent!==expected.worlds||homeJourneyTitle.textContent!==expected.journey||homeStoriesBtn.textContent!==expected.stories||homeStoriesLabel.textContent!==expected.storyLabel||homeHowBtn.textContent!==expected.how) throw new Error('Home screen is not fully localized in '+lang);
+ if(document.documentElement.lang!==lang||localStorage.getItem('verdeHomeLanguage')!==lang||homeWelcome.textContent!==expected.welcome||homeWorldsHeading.textContent!==expected.worlds||homeJourneyTitle.textContent!==expected.journey||homeStoriesBtn.textContent!==expected.stories||homeStoriesLabel.textContent!==expected.storyLabel||homeHowBtn.textContent!==expected.how||homeInstallBtn.textContent!==expected.install) throw new Error('Home screen is not fully localized in '+lang);
  for(const [id,selected] of [['homeLangIt',lang==='it'],['homeLangPl',lang==='pl'],['homeLangEn',lang==='en']])if(document.getElementById(id).getAttribute('aria-pressed')!==String(selected))throw new Error('Home language selector state is not accessible for '+lang);
+ installApp();
+ if(!alerts.at(-1)?.startsWith(expected.installHelp))throw new Error('PWA install fallback guidance is not localized in '+lang);
  showHow();
  const howExpected=lang==='pl'?'✨ Jak grać':lang==='en'?'✨ How to play':'✨ Come si gioca';
  if(howTitle.textContent!==howExpected||!howIntro.textContent||!howAudioText.textContent||!howProgressText.textContent||!howOfflineText.textContent||!howParentText.textContent)throw new Error('How-to guide is incomplete or untranslated in '+lang);
@@ -408,6 +411,7 @@ async function verifyOfflineNavigation() {
     async delete(name){deletedCaches.push(name);return true;},
     async match(request){const key=keyOf(request);return store.get(key)||[...store.entries()].find(([k])=>k.endsWith(new URL(key,'https://app.test/').pathname))?.[1]||null;}
   };
+  if(!read('sw.js').includes('verdes-world-shell-v82'))throw new Error('Service worker cache version was not bumped for the new release');
   vm.runInNewContext(read('sw.js'),{self,caches,fetch:async()=>{throw new Error('simulated offline');},URL,Response:{error:()=>({offlineError:true})},Promise});
   let pending;
   handlers.install({waitUntil(p){pending=p;}});

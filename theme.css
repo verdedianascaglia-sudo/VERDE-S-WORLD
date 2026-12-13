@@ -299,3 +299,8 @@ button:disabled{cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* A visible, localized path to install the PWA from Chrome on the tablet. */
+.install-app{background:linear-gradient(120deg,#e4f4df,#fff0c8);color:#31583d;border:1px solid #c9dfbd;box-shadow:0 3px 0 #c5d8b8;font-weight:850}
+.install-app:focus-visible{outline:3px solid #c18b2f;outline-offset:3px}
