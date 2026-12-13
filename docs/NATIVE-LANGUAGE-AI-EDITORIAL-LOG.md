@@ -21,3 +21,9 @@ Le risposte corrette e le spiegazioni didattiche esistenti sono state mantenute 
 - Verificare che ogni domanda abbia una sola risposta difendibile, inclusi i casi in cui cambia soltanto la punteggiatura.
 - Completare la revisione del 100% di tutti gli esercizi, delle storie, dei quiz e delle stringhe d'interfaccia in polacco e inglese.
 - Ottenere approvazione e firma di revisori madrelingua indipendenti prima di usare la dicitura «certificato».
+
+
+## Additional Polish editorial pass — 13 December 2026
+
+- `pl-0058`: changed the prompt from displaying the word already split into syllables (`ko-lo-ro-wy`) to asking about the unsplit word (`kolorowy`). The explanation retains the syllable breakdown (`ko-lo-ro-wy`) so it teaches the method without giving away the answer in the question.
+- The review-pack row was synchronized. Its status remains `PENDING`; this is an AI editorial refinement, not independent native-speaker sign-off.
