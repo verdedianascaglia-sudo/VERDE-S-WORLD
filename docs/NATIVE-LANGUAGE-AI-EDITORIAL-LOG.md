@@ -56,3 +56,13 @@ Le risposte corrette e le spiegazioni didattiche esistenti sono state mantenute 
 - Updated bonus-chest count labels for singular/plural forms. Polish uses the correct 1 / 2–4 / 5+ pattern, including compound numbers such as 22.
 - Added regression checks for star and chest counts (1, 2, 5 and 22 where relevant) to the automated release gate.
 - The native-language review pack now includes examples of the corrected Polish and English forms. All entries remain `PENDING`; this is an AI editorial correction, not independent native-speaker certification.
+
+
+## Home-screen and help localization — 13 December 2026
+
+- Added a persistent IT / PL / EN language selector to the home screen. The welcome panel, world cards, journey and achievement panels, progress labels, and primary home buttons now change with the selected language.
+- The selected language is retained when returning from Polish and English worlds to the home screen.
+- Localized the how-to guide, story-library badge, and application footer in Italian, Polish, and English. Clarified the reading counter label to say “Stories read” / “Storie lette” rather than implying the whole library is complete.
+- Expanded the Polish and English native-review pack with the home and help interface copy. The pack now contains 1,050 review entries (excluding the header); all reviewer statuses remain `PENDING`. This is prepared for independent review, not a native-speaker certification.
+- Added smoke tests for the three home languages, accessible selected-state announcements, language persistence when returning from worlds, and the localized help guide and story-library labels.
+- Bumped the offline shell cache to `v78` so installed browsers fetch the new interface.
