@@ -92,11 +92,11 @@ for (const imagePath of ['assets/verde-photo.webp', 'icons/icon-192.webp', 'icon
 const index = read('index.html');
 
 const uiStart = index.indexOf('const UI={');
-const uiEnd = index.indexOf('\\n};', uiStart);
+const uiEnd = index.indexOf('\n};', uiStart);
 if (uiStart < 0 || uiEnd < 0) fail.push('localized-ui-object-not-found');
 else {
   const uiSandbox = {};
-  vm.runInNewContext(index.slice(uiStart, uiEnd + 3) + '\nglobalThis.__UI = UI;', uiSandbox);
+    vm.runInNewContext(index.slice(uiStart, uiEnd + 3) + '\nglobalThis.__UI = UI;', uiSandbox);
   const ui = uiSandbox.__UI;
   const checks = [
     [ui.it.storyResult(1, 5).includes('1 stella'), 'it-story-singular-star'],
