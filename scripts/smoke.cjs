@@ -77,6 +77,13 @@ const balancedSample=selectBalancedQuestions([
 if(balancedSample.length!==7||new Set(balancedSample.map(q=>q.id)).size!==7)throw new Error('Balanced lesson selection returned missing or repeated exercises');
 for(let i=1;i<balancedSample.length;i++)if(balancedSample[i].topic===balancedSample[i-1].topic)throw new Error('Balanced lesson selection placed the same subtopic back-to-back');
 
+const reviewSample=insertReviewQuestions([
+ {id:'a1',topic:'Words'},{id:'b1',topic:'Numbers'},{id:'a2',topic:'Words'},{id:'c1',topic:'Patterns'}
+],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}],2);
+if(reviewSample.length!==4||new Set(reviewSample.map(q=>q.id)).size!==4)throw new Error('Review insertion duplicated or removed an exercise');
+for(let i=1;i<reviewSample.length;i++)if(reviewSample[i].topic===reviewSample[i-1].topic)throw new Error('Review insertion broke adjacent topic balance');
+const repeatedReview=insertReviewQuestions([{id:'x1',topic:'Words'},{id:'x2',topic:'Numbers'}],[{id:'x1',topic:'Words'}],2);
+if(repeatedReview.some(q=>q.id==='x1')&&repeatedReview.filter(q=>q.id==='x1').length!==1)throw new Error('Review insertion duplicated an existing exercise');
 const originalMastery=state.mastery;
 state.mastery={'it::Grammatica':{right:30,total:30}};
 if(recommendedTopicLevel('it','Grammatica')!==3) throw new Error('A mastered mission did not advance its own difficulty');
