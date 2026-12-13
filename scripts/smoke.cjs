@@ -57,6 +57,11 @@ for(const [lang,expected] of [
  setHomeLanguage(lang);
  if(document.documentElement.lang!==lang||homeWelcome.textContent!==expected.welcome||homeWorldsHeading.textContent!==expected.worlds||homeJourneyTitle.textContent!==expected.journey||homeStoriesBtn.textContent!==expected.stories||homeStoriesLabel.textContent!==expected.storyLabel||homeHowBtn.textContent!==expected.how) throw new Error('Home screen is not fully localized in '+lang);
  for(const [id,selected] of [['homeLangIt',lang==='it'],['homeLangPl',lang==='pl'],['homeLangEn',lang==='en']])if(document.getElementById(id).getAttribute('aria-pressed')!==String(selected))throw new Error('Home language selector state is not accessible for '+lang);
+ showHow();
+ const howExpected=lang==='pl'?'✨ Jak grać':lang==='en'?'✨ How to play':'✨ Come si gioca';
+ if(howTitle.textContent!==howExpected||!howIntro.textContent||!howAudioText.textContent||!howProgressText.textContent||!howOfflineText.textContent||!howParentText.textContent)throw new Error('How-to guide is incomplete or untranslated in '+lang);
+ const badgeExpected=lang==='pl'?'📚 MAGICZNA BIBLIOTEKA':lang==='en'?'📚 MAGIC STORY LIBRARY':'📚 BIBLIOTECA MAGICA';
+ if(storyLibraryBadge.textContent!==badgeExpected||!appFooter.textContent)throw new Error('Story-library badge or footer is not localized in '+lang);
 }
 setHomeLanguage('it');
 setHomeLanguage('pl');openWorld('pl');goHome();
