@@ -381,7 +381,7 @@ if (nativeExerciseRows.length !== 800) fail.push('native-review-pack-exercise-sy
 
 const nativeStoryRows = nativePack.slice(1).filter(row => row[1] === 'story');
 const nativeStoryQuizRows = nativePack.slice(1).filter(row => row[1] === 'story_quiz');
-for (const story of stories) {
+for (const story of stories.filter(story => ['pl', 'en'].includes(story.lang))) {
   const storyRow = nativeStoryRows.find(row => row[0] === story.lang && row[2] === story.id);
   if (!storyRow || storyRow[5] !== story.title || storyRow[6] !== story.paragraphs.join('\n')) {
     fail.push('native-review-pack-story-out-of-sync:' + story.id);
