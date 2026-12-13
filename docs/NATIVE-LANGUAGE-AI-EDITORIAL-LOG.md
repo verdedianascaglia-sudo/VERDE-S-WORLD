@@ -66,3 +66,6 @@ Le risposte corrette e le spiegazioni didattiche esistenti sono state mantenute 
 - Expanded the Polish and English native-review pack with the home and help interface copy. The pack now contains 1,050 review entries (excluding the header); all reviewer statuses remain `PENDING`. This is prepared for independent review, not a native-speaker certification.
 - Added smoke tests for the three home languages, accessible selected-state announcements, language persistence when returning from worlds, and the localized help guide and story-library labels.
 - Bumped the offline shell cache to `v78` so installed browsers fetch the new interface.
+
+
+- Follow-up: the selected home language is now also saved locally and restored on the next visit. The automated smoke test checks this preference. The offline shell cache was advanced again to `v79` for this change.
