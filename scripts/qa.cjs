@@ -362,6 +362,17 @@ for (const [key, count] of Object.entries({
 })) if (nativeCounts.get(key) !== count) fail.push('native-review-pack-scope:' + key);
 if (nativePack.length !== 971) fail.push('native-review-pack-total-record-count');
 
+const bankByLanguage = { pl: bank.pl || [], en: bank.en || [] };
+const nativeExerciseRows = nativePack.slice(1).filter(row => row[1] === 'exercise');
+for (const row of nativeExerciseRows) {
+  const source = bankByLanguage[row[0]]?.find(q => q.id === row[2]);
+  if (!source || row[6] !== source.q || row[7] !== source.opts.join(' | ') || row[8] !== source.a || row[9] !== source.why) {
+    fail.push('native-review-pack-exercise-out-of-sync:' + row[2]);
+  }
+}
+if (nativeExerciseRows.length !== 800) fail.push('native-review-pack-exercise-sync-scope');
+
+
 if (!index.includes('id="comboPips"') || !index.includes('pips.querySelectorAll("span")') || !read("theme.css").includes(".combo-pips span.filled")) fail.push("three-step-treasure-progress-meter-missing");
 
 console.log(JSON.stringify({ database: report, playable, stories: { count: stories.length, languages: [...new Set(stories.map(s => s.lang))] }, inlineScripts: inlineScripts.length, precacheFiles: cachePaths.length, warnings: warn, failedChecks: fail }, null, 2));
