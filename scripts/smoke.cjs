@@ -407,6 +407,7 @@ globalThis.__smokeResult.persistenceFailure={failureVisible:true,noFalseSavedTim
 `, context);
 
 
+if(!index.includes('renderAnimalStickerAlbum();\n}\nfunction setHomeLanguage'))throw new Error('Animal album does not refresh when the home language changes');
 if(!index.includes('id="animalStickerReward"')||!index.includes('id="animalStickerAlbum"'))throw new Error('Animal sticker reward or album UI is missing');
 if(!index.includes('animalStickerNew:')||!index.includes('animalStickerAlready:')||!index.includes('name:{it:')||!index.includes('pl:"')||!index.includes('en:"'))throw new Error('Animal sticker copy is not localized in all three languages');
 if(!read('theme.css').includes('@keyframes sticker-reveal')||!read('theme.css').includes('prefers-reduced-motion:reduce'))throw new Error('Animated sticker reveal or reduced-motion support is missing');
