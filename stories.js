@@ -189,7 +189,7 @@ window.STORIES = [
     quiz: [
       { q: 'Czego brakowało przy furtce?', a: 'Małego mosiężnego dzwonka', o: ['Małego mosiężnego dzwonka', 'Czerwonej doniczki', 'Drewnianej ławki'], ex: 'Zosia zauważyła, że przy furtce nie ma małego mosiężnego dzwonka.' },
       { q: 'Gdzie Zosia usłyszała brzęczenie?', a: 'Wśród liści porzeczki', o: ['Wśród liści porzeczki', 'Pod ławką', 'Na dachu domu'], ex: 'Na końcu usłyszała delikatne brzęczenie wśród liści porzeczki.' },
-      { q: 'Dlaczego dzwonek znalazł się przy kosie?', a: 'Wstążka od dzwonka zaplątała się w gałązki', o: ['Kos schował go w gnieździe', 'Wstążka od dzwonka zaplątała się w gałązki', 'Wiatr strącił go z furtki'], ex: 'Wstążka od dzwonka zaplątała się w gałązki, które kos zbierał do gniazda.' }
+      { q: 'Co sprawiło, że wstążka od dzwonka zaplątała się w gałązki?', a: 'Kos zbierał gałązki do gniazda', o: ['Zosia położyła dzwonek pod ławką', 'Kos zbierał gałązki do gniazda', 'Silny wiatr złamał krzew'], ex: 'Kos zbierał gałązki do gniazda, a wstążka od dzwonka zaplątała się w nie.' }
     ]
   },
   {
