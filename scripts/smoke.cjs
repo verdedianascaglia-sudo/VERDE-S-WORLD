@@ -442,7 +442,7 @@ async function verifyOfflineNavigation() {
     async delete(name){deletedCaches.push(name);return true;},
     async match(request){const key=keyOf(request);return store.get(key)||[...store.entries()].find(([k])=>k.endsWith(new URL(key,'https://app.test/').pathname))?.[1]||null;}
   };
-  if(!read('sw.js').includes('verdes-world-shell-v84'))throw new Error('Service worker cache version was not bumped for the new release');
+  if(!read('sw.js').includes('verdes-world-shell-v85'))throw new Error('Service worker cache version was not bumped for the new release');
   vm.runInNewContext(read('sw.js'),{self,caches,fetch:async()=>{throw new Error('simulated offline');},URL,Response:{error:()=>({offlineError:true})},Promise});
   let pending;
   handlers.install({waitUntil(p){pending=p;}});
