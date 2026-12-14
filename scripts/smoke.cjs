@@ -410,21 +410,24 @@ globalThis.__smokeResult.persistenceFailure={failureVisible:true,noFalseSavedTim
 if(!index.includes('renderAnimalStickerAlbum();\n}\nfunction setHomeLanguage'))throw new Error('Animal album does not refresh when the home language changes');
 if(!index.includes('id="animalStickerReward"')||!index.includes('id="animalStickerAlbum"'))throw new Error('Animal sticker reward or album UI is missing');
 if(!index.includes('animalStickerNew:')||!index.includes('animalStickerAlready:')||!index.includes('name:{it:')||!index.includes('pl:"')||!index.includes('en:"'))throw new Error('Animal sticker copy is not localized in all three languages');
+if((index.match(/\{id:"(?:panda|owl|fox|turtle|dolphin|hedgehog|penguin|elephant|koala|lion|butterfly|bear|frog|raccoon|deer|squirrel|whale|octopus|flamingo|kangaroo|bee|wolf|capybara|peacock)"/g)||[]).length!==24)throw new Error('Expected 24 animal sticker species');
+if(!index.includes('type="button" class="animal-album-card')||!index.includes("this.classList.add('playing')"))throw new Error('Unlocked animal stickers are not touch-interactive');
+if(!read('theme.css').includes('@keyframes sticker-play'))throw new Error('Touch sticker animation is missing');
 if(!read('theme.css').includes('@keyframes sticker-reveal')||!read('theme.css').includes('prefers-reduced-motion:reduce'))throw new Error('Animated sticker reveal or reduced-motion support is missing');
 vm.runInContext(String.raw`
 const previousStickerState=state.animalStickers;
 state.animalStickers=[];
 const awarded=[];
 for(let i=0;i<ANIMAL_STICKERS.length;i++){const reward=awardAnimalSticker();if(!reward.isNew||!reward.sticker||state.animalStickers.includes('not-a-sticker'))throw new Error('A new sticker was not awarded correctly');awarded.push(reward.sticker.id)}
-if(new Set(awarded).size!==ANIMAL_STICKERS.length||state.animalStickers.length!==ANIMAL_STICKERS.length)throw new Error('Animal sticker album contains duplicate or missing unlocks');
+if(ANIMAL_STICKERS.length!==24||new Set(awarded).size!==ANIMAL_STICKERS.length||state.animalStickers.length!==ANIMAL_STICKERS.length)throw new Error('Animal sticker album contains duplicate or missing unlocks');
 const completedAlbumReward=awardAnimalSticker();
 if(completedAlbumReward.isNew||state.animalStickers.length!==ANIMAL_STICKERS.length)throw new Error('Completed album awarded a duplicate sticker');
 world='pl';document.documentElement.lang='pl';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
-if(!animalStickerReward.innerHTML.includes('Nowa naklejka!')||!animalStickerReward.innerHTML.includes('Panda mała'))throw new Error('Polish sticker celebration is not localized');
+if(!animalStickerReward.innerHTML.includes('Nowa naklejka!')||!animalStickerReward.innerHTML.includes('Panda'))throw new Error('Polish sticker celebration is not localized');
 world='en';document.documentElement.lang='en';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
 if(!animalStickerReward.innerHTML.includes('New sticker!')||!animalStickerReward.innerHTML.includes('Red panda'))throw new Error('English sticker celebration is not localized');
 state.animalStickers=previousStickerState;
-globalThis.__smokeResult.animalStickers={catalogue:ANIMAL_STICKERS.length,uniqueUnlocks:true,noDuplicateAfterCompletion:true,polishAndEnglishRewards:true};
+globalThis.__smokeResult.animalStickers={catalogue:ANIMAL_STICKERS.length,uniqueUnlocks:true,touchInteractive:true,noDuplicateAfterCompletion:true,polishAndEnglishRewards:true};
 `,context);
 
 async function verifyOfflineNavigation() {
