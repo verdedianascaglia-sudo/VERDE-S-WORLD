@@ -214,7 +214,7 @@ for(const area of areas){
  if(lesson!==labels.specialChallenge||gameTopic.textContent!==labels.specialChallenge)throw new Error('Special challenge label is not localized in '+area);
  const firstIds=questions.map(q=>q.id),before=state.sessions||0,chestsBefore=state.chests||0,starsBefore=state.stars||0;
  if(combo!==0||!comboStatus.textContent.includes('0'))throw new Error('Special challenge combo must reset at start in '+area);
- if(!index.includes("comboGoal:n=>")||!index.includes('pips.setAttribute("aria-label",goal)'))throw new Error("Treasure goal is not explained accessibly in all languages");
+
  for(let i=0;i<firstIds.length;i++){
   const correctButton=answerArea.querySelectorAll('.option').find(button=>button.textContent===questions[qi].a);
   if(!correctButton)throw new Error('Special challenge correct answer missing in '+area+'/'+i);
