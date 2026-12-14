@@ -333,7 +333,7 @@ for (const [id, expected] of Object.entries(englishEditorialExpected)) {
   if (!q || q.q !== expected || !q.opts?.includes(q.a)) fail.push('english-editorial-regression:' + id);
 }
 const polishBellStory = stories.find(s => s.id === 'st_pl_4');
-if (!polishBellStory?.paragraphs?.some(p => p.includes('Wstążka od dzwonka zaplątała się w gałązki')) || !polishBellStory?.quiz?.[2]?.a.includes('Wstążka od dzwonka')) fail.push('polish-bell-story-continuity-regression');
+if (!polishBellStory?.paragraphs?.some(p => p.includes('Wstążka od dzwonka zaplątała się w gałązki')) || polishBellStory?.quiz?.[2]?.q !== 'Co sprawiło, że wstążka od dzwonka zaplątała się w gałązki?' || polishBellStory?.quiz?.[2]?.a !== 'Kos zbierał gałązki do gniazda' || !polishBellStory?.quiz?.[2]?.ex.includes('wstążka od dzwonka zaplątała się w nie')) fail.push('polish-bell-story-continuity-regression');
 if (!index.includes('id="achievementGrid"')) fail.push("achievement-collection-ui-missing");
 if (!index.includes("function updateAchievements()")) fail.push("achievement-renderer-missing");
 if (!(index.includes("First adventure") && index.includes("Pierwsza przygoda") && index.includes("Prima avventura"))) fail.push("achievement-localization-missing");
@@ -443,3 +443,6 @@ if (fail.length) process.exitCode = 1;
 if (!index.includes('id="homeInstallBtn"') || !index.includes('function installApp()') || !index.includes('beforeinstallprompt')) fail.push('pwa-install-entry-or-prompt-missing');
 for (const phrase of ['installHelp:', 'Zainstaluj aplikację', 'Install app', 'Installa app']) if (!index.includes(phrase)) fail.push('pwa-install-localization-missing:' + phrase);
 if (!read("theme.css").includes(".install-app")) fail.push("pwa-install-button-style-missing");
+
+if (!index.includes("class='story-quiz-progress'") || !index.includes('aria-valuenow=') || !read("theme.css").includes(".story-quiz-progress span")) fail.push("story-quiz-progress-indicator-missing");
+if (!index.includes('Pytanie "+current+" z "+total') || !index.includes('Question "+current+" of "+total') || !index.includes('Domanda "+current+" di "+total')) fail.push("story-quiz-progress-language-missing");
