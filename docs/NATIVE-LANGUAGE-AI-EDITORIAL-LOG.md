@@ -69,3 +69,11 @@ Le risposte corrette e le spiegazioni didattiche esistenti sono state mantenute 
 
 
 - Follow-up: the selected home language is now also saved locally and restored on the next visit. The automated smoke test checks this preference. The offline shell cache was advanced again to `v79` for this change.
+
+
+## Polish story quiz clarification — 14 December 2026
+
+- Clarified the third comprehension question in `st_pl_4` (`Tajemnica małego dzwonka`). The earlier wording could be read as referring ambiguously to the bird or to a scythe; the revised question asks what caused the bell ribbon to become tangled in the twigs, and the answer explicitly identifies the blackbird collecting nesting material.
+- Synchronized the Polish native-review CSV row and added a regression check so the story, quiz, and reviewer handoff cannot silently diverge.
+- The entry remains `PENDING`: this is an AI editorial clarification, not independent Polish native-speaker validation.
+- Added a localized, accessible progress indicator to each story quiz in Italian, Polish, and English; smoke tests advance it through all questions in all 15 stories.
