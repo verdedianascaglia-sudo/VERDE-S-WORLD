@@ -270,7 +270,9 @@ function selectBalancedQuestions(pool,count){
   if(!available.length)break;
   const alternatives=available.filter(topic=>topic!==lastTopic);
   if(alternatives.length)available=alternatives;
-  const topic=available[Math.floor(Math.random()*available.length)];
+  const highestCount=Math.max(...available.map(topic=>groups.get(topic).length));
+  const best=available.filter(topic=>groups.get(topic).length===highestCount);
+  const topic=best[Math.floor(Math.random()*best.length)];
   selected.push(groups.get(topic).shift());lastTopic=topic;
  }
  return selected;
