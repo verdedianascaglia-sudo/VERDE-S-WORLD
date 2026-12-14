@@ -311,6 +311,7 @@ for(const story of STORIES){
   openStory(story.id);
   startStoryQuiz();
   for(let i=0;i<story.quiz.length;i++){
+    if(!storyQuiz.innerHTML.includes("story-quiz-progress")||!storyQuiz.innerHTML.includes("aria-valuenow='"+(i+1)+"'")) throw new Error('Localized story quiz progress did not advance for '+story.id+'/'+i);
     const storyQuestion=story.quiz[i];
     const optionsGroup=storyQuiz.children.find(node=>node.className==='options story-options');
     if(!optionsGroup||optionsGroup.role!=='group'||!optionsGroup['aria-label']) throw new Error('Story quiz options are not grouped accessibly for '+story.id);
