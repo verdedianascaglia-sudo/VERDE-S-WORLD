@@ -406,6 +406,26 @@ globalThis.__smokeResult.persistenceFailure={failureVisible:true,noFalseSavedTim
 
 `, context);
 
+
+if(!index.includes('id="animalStickerReward"')||!index.includes('id="animalStickerAlbum"'))throw new Error('Animal sticker reward or album UI is missing');
+if(!index.includes('animalStickerNew:')||!index.includes('animalStickerAlready:')||!index.includes('name:{it:')||!index.includes('name:{pl:')||!index.includes('name:{en:'))throw new Error('Animal sticker copy is not localized in all three languages');
+if(!read('theme.css').includes('@keyframes sticker-reveal')||!read('theme.css').includes('prefers-reduced-motion:reduce'))throw new Error('Animated sticker reveal or reduced-motion support is missing');
+vm.runInContext(String.raw`
+const previousStickerState=state.animalStickers;
+state.animalStickers=[];
+const awarded=[];
+for(let i=0;i<ANIMAL_STICKERS.length;i++){const reward=awardAnimalSticker();if(!reward.isNew||!reward.sticker||state.animalStickers.includes('not-a-sticker'))throw new Error('A new sticker was not awarded correctly');awarded.push(reward.sticker.id)}
+if(new Set(awarded).size!==ANIMAL_STICKERS.length||state.animalStickers.length!==ANIMAL_STICKERS.length)throw new Error('Animal sticker album contains duplicate or missing unlocks');
+const completedAlbumReward=awardAnimalSticker();
+if(completedAlbumReward.isNew||state.animalStickers.length!==ANIMAL_STICKERS.length)throw new Error('Completed album awarded a duplicate sticker');
+world='pl';document.documentElement.lang='pl';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
+if(!animalStickerReward.innerHTML.includes('Nowa naklejka!')||!animalStickerReward.innerHTML.includes('Panda rudy'))throw new Error('Polish sticker celebration is not localized');
+world='en';document.documentElement.lang='en';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
+if(!animalStickerReward.innerHTML.includes('New sticker!')||!animalStickerReward.innerHTML.includes('Red panda'))throw new Error('English sticker celebration is not localized');
+state.animalStickers=previousStickerState;
+globalThis.__smokeResult.animalStickers={catalogue:ANIMAL_STICKERS.length,uniqueUnlocks:true,noDuplicateAfterCompletion:true,polishAndEnglishRewards:true};
+`,context);
+
 async function verifyOfflineNavigation() {
   const handlers={};
   const store=new Map();
@@ -418,7 +438,7 @@ async function verifyOfflineNavigation() {
     async delete(name){deletedCaches.push(name);return true;},
     async match(request){const key=keyOf(request);return store.get(key)||[...store.entries()].find(([k])=>k.endsWith(new URL(key,'https://app.test/').pathname))?.[1]||null;}
   };
-  if(!read('sw.js').includes('verdes-world-shell-v83'))throw new Error('Service worker cache version was not bumped for the new release');
+  if(!read('sw.js').includes('verdes-world-shell-v84'))throw new Error('Service worker cache version was not bumped for the new release');
   vm.runInNewContext(read('sw.js'),{self,caches,fetch:async()=>{throw new Error('simulated offline');},URL,Response:{error:()=>({offlineError:true})},Promise});
   let pending;
   handlers.install({waitUntil(p){pending=p;}});
