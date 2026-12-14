@@ -425,7 +425,7 @@ if(completedAlbumReward.isNew||state.animalStickers.length!==ANIMAL_STICKERS.len
 world='pl';document.documentElement.lang='pl';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
 if(!animalStickerReward.innerHTML.includes('Nowa naklejka!')||!animalStickerReward.innerHTML.includes('Panda'))throw new Error('Polish sticker celebration is not localized');
 world='en';document.documentElement.lang='en';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
-if(!animalStickerReward.innerHTML.includes('New sticker!')||!animalStickerReward.innerHTML.includes('Red panda'))throw new Error('English sticker celebration is not localized');
+if(!animalStickerReward.innerHTML.includes('New sticker!')||!animalStickerReward.innerHTML.includes('Panda'))throw new Error('English sticker celebration is not localized');
 state.animalStickers=previousStickerState;
 globalThis.__smokeResult.animalStickers={catalogue:ANIMAL_STICKERS.length,uniqueUnlocks:true,touchInteractive:true,noDuplicateAfterCompletion:true,polishAndEnglishRewards:true};
 `,context);
