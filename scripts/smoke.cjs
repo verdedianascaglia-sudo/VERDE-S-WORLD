@@ -83,8 +83,10 @@ for(let run=0;run<100;run++){const sample=selectBalancedQuestions([{id:'a1',topi
 
 for(let i=1;i<balancedSample.length;i++)if(balancedSample[i].topic===balancedSample[i-1].topic)throw new Error('Balanced lesson selection placed the same subtopic back-to-back');
 
-const recentMistakeCandidates=selectReviewCandidates(['r1'],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}]);
-if(recentMistakeCandidates.length!==1||recentMistakeCandidates[0].id!=='r1')throw new Error('A recently answered incorrect exercise was incorrectly excluded from the review queue');
+const recentMistakeCandidates=selectReviewCandidates(['r1'],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}],['r1']);
+if(recentMistakeCandidates.length!==0)throw new Error('A just-answered incorrect exercise was repeated before its cooldown');
+const cooledMistakeCandidates=selectReviewCandidates(['r1'],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}],['r2']);
+if(cooledMistakeCandidates.length!==1||cooledMistakeCandidates[0].id!=='r1')throw new Error('An older incorrect exercise did not return to spaced review after its cooldown');
 const reviewSample=insertReviewQuestions([
  {id:'a1',topic:'Words'},{id:'b1',topic:'Numbers'},{id:'a2',topic:'Words'},{id:'c1',topic:'Patterns'}
 ],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}],2);
