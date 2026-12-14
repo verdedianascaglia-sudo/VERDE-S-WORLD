@@ -419,7 +419,7 @@ if(new Set(awarded).size!==ANIMAL_STICKERS.length||state.animalStickers.length!=
 const completedAlbumReward=awardAnimalSticker();
 if(completedAlbumReward.isNew||state.animalStickers.length!==ANIMAL_STICKERS.length)throw new Error('Completed album awarded a duplicate sticker');
 world='pl';document.documentElement.lang='pl';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
-if(!animalStickerReward.innerHTML.includes('Nowa naklejka!')||!animalStickerReward.innerHTML.includes('Panda rudy'))throw new Error('Polish sticker celebration is not localized');
+if(!animalStickerReward.innerHTML.includes('Nowa naklejka!')||!animalStickerReward.innerHTML.includes('Panda mała'))throw new Error('Polish sticker celebration is not localized');
 world='en';document.documentElement.lang='en';showAnimalStickerReward({sticker:ANIMAL_STICKERS[0],isNew:true});
 if(!animalStickerReward.innerHTML.includes('New sticker!')||!animalStickerReward.innerHTML.includes('Red panda'))throw new Error('English sticker celebration is not localized');
 state.animalStickers=previousStickerState;
