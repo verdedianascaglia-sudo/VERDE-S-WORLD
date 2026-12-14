@@ -411,7 +411,7 @@ if(!index.includes('renderAnimalStickerAlbum();\n}\nfunction setHomeLanguage'))t
 if(!index.includes('id="animalStickerReward"')||!index.includes('id="animalStickerAlbum"'))throw new Error('Animal sticker reward or album UI is missing');
 if(!index.includes('animalStickerNew:')||!index.includes('animalStickerAlready:')||!index.includes('name:{it:')||!index.includes('pl:"')||!index.includes('en:"'))throw new Error('Animal sticker copy is not localized in all three languages');
 if((index.match(/\{id:"(?:panda|owl|fox|turtle|dolphin|hedgehog|penguin|elephant|koala|lion|butterfly|bear|frog|raccoon|deer|squirrel|whale|octopus|flamingo|kangaroo|bee|wolf|capybara|peacock)"/g)||[]).length!==24)throw new Error('Expected 24 animal sticker species');
-if(!index.includes('type="button" class="animal-album-card')||!index.includes("this.classList.add('playing')"))throw new Error('Unlocked animal stickers are not touch-interactive');
+if(!index.includes('type="button" class="animal-album-card')||!index.includes("onclick=\"this.classList.toggle(\'playing\')\""))throw new Error('Unlocked animal stickers are not touch-interactive');
 if(!read('theme.css').includes('@keyframes sticker-play'))throw new Error('Touch sticker animation is missing');
 if(!read('theme.css').includes('@keyframes sticker-reveal')||!read('theme.css').includes('prefers-reduced-motion:reduce'))throw new Error('Animated sticker reveal or reduced-motion support is missing');
 vm.runInContext(String.raw`
