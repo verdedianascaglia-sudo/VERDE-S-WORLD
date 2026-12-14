@@ -79,6 +79,8 @@ const balancedSample=selectBalancedQuestions([
  {id:'b1',topic:'Numbers'},{id:'b2',topic:'Numbers'},{id:'c1',topic:'Patterns'},{id:'c2',topic:'Patterns'}
 ],7);
 if(balancedSample.length!==7||new Set(balancedSample.map(q=>q.id)).size!==7)throw new Error('Balanced lesson selection returned missing or repeated exercises');
+for(let run=0;run<100;run++){const sample=selectBalancedQuestions([{id:'a1',topic:'Words'},{id:'a2',topic:'Words'},{id:'a3',topic:'Words'},{id:'b1',topic:'Numbers'},{id:'b2',topic:'Numbers'},{id:'c1',topic:'Patterns'},{id:'c2',topic:'Patterns'}],7);for(let i=1;i<sample.length;i++)if(sample[i].topic===sample[i-1].topic)throw new Error('Balanced selection produced adjacent topics on randomized run '+run);}
+
 for(let i=1;i<balancedSample.length;i++)if(balancedSample[i].topic===balancedSample[i-1].topic)throw new Error('Balanced lesson selection placed the same subtopic back-to-back');
 
 const recentMistakeCandidates=selectReviewCandidates(['r1'],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}]);
