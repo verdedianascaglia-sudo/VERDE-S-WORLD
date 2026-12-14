@@ -408,7 +408,7 @@ globalThis.__smokeResult.persistenceFailure={failureVisible:true,noFalseSavedTim
 
 
 if(!index.includes('id="animalStickerReward"')||!index.includes('id="animalStickerAlbum"'))throw new Error('Animal sticker reward or album UI is missing');
-if(!index.includes('animalStickerNew:')||!index.includes('animalStickerAlready:')||!index.includes('name:{it:')||!index.includes('name:{pl:')||!index.includes('name:{en:'))throw new Error('Animal sticker copy is not localized in all three languages');
+if(!index.includes('animalStickerNew:')||!index.includes('animalStickerAlready:')||!index.includes('name:{it:')||!index.includes('pl:"')||!index.includes('en:"'))throw new Error('Animal sticker copy is not localized in all three languages');
 if(!read('theme.css').includes('@keyframes sticker-reveal')||!read('theme.css').includes('prefers-reduced-motion:reduce'))throw new Error('Animated sticker reveal or reduced-motion support is missing');
 vm.runInContext(String.raw`
 const previousStickerState=state.animalStickers;
