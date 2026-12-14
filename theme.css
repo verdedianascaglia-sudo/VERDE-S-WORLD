@@ -333,3 +333,12 @@ button:disabled{cursor:not-allowed}
 @keyframes sticker-wiggle{0%,88%,100%{transform:rotate(0) scale(1)}92%{transform:rotate(-7deg) scale(1.08)}96%{transform:rotate(7deg) scale(1.08)}}
 @media(max-width:480px){.animal-album{grid-template-columns:repeat(3,minmax(0,1fr))}.animal-album-card{min-height:104px}}
 @media(prefers-reduced-motion:reduce){.animal-reward-creature,.animal-reward-card,.animal-reward-confetti,.animal-album-card.unlocked .animal-album-art{animation:none!important;transform:none!important;translate:none!important;rotate:none!important}}
+
+/* Expanded touch-friendly sticker album. */
+.animal-album-card{width:100%;font:inherit;color:var(--ink);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.animal-album-card.unlocked:active{transform:scale(.96)}
+.animal-album-card.unlocked:hover{transform:translateY(-3px);box-shadow:0 6px 14px #4b326622}
+.animal-album-card:focus-visible{outline:3px solid #7b68b2;outline-offset:3px}
+.animal-album-card:disabled{cursor:default;opacity:.78}
+.animal-album-card.playing .animal-album-art{animation:sticker-play .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes sticker-play{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.35) rotate(-13deg)}65%{transform:scale(1.18) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
