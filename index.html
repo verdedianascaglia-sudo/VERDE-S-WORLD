@@ -58,6 +58,7 @@ function applyHomeLanguage(){
  for(const [id,lang] of [["homeLangIt","it"],["homeLangPl","pl"],["homeLangEn","en"]]){const button=document.getElementById(id);if(button){const selected=lang===homeLanguage;button.classList.toggle("active",selected);button.setAttribute("aria-pressed",String(selected))}}
  updateStars();
  setConnectionStatus();
+ renderAnimalStickerAlbum();
 }
 function setHomeLanguage(id){if(!HOME_COPY[id])return;homeLanguage=id;world=id;try{localStorage.setItem("verdeHomeLanguage",id)}catch(_){}applyHomeLanguage();}
 let deferredInstallPrompt=null;
