@@ -340,6 +340,7 @@ button:disabled{cursor:not-allowed}
 .animal-album-card.unlocked:hover{transform:translateY(-3px);box-shadow:0 6px 14px #4b326622}
 .animal-album-card:focus-visible{outline:3px solid #7b68b2;outline-offset:3px}
 .animal-album-card:disabled{cursor:default;opacity:.78}
+.animal-album-card.unlocked .animal-album-art{filter:none;opacity:1;animation:none}
 .animal-album-card.playing .animal-album-art{animation:sticker-play .75s cubic-bezier(.2,.8,.2,1)}
 @keyframes sticker-play{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.35) rotate(-13deg)}65%{transform:scale(1.18) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
 
