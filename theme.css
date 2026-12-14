@@ -304,3 +304,32 @@ button:disabled{cursor:not-allowed}
 /* A visible, localized path to install the PWA from Chrome on the tablet. */
 .install-app{background:linear-gradient(120deg,#e4f4df,#fff0c8);color:#31583d;border:1px solid #c9dfbd;box-shadow:0 3px 0 #c5d8b8;font-weight:850}
 .install-app:focus-visible{outline:3px solid #c18b2f;outline-offset:3px}
+
+
+/* Animated animal sticker rewards and the collectible album. */
+.animal-album-panel{background:linear-gradient(145deg,#fffaf0,#f1f8ff);border:1px solid #e8dfce}
+.animal-album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}
+.animal-album-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:112px;padding:10px 6px;border:1px solid #e6deed;border-radius:17px;background:#fff;text-align:center}
+.animal-album-card strong{font-size:11px;line-height:1.2}
+.animal-album-card small{font-size:9px;line-height:1.25;color:#766b88}
+.animal-album-art{font-size:30px;line-height:1.2;filter:grayscale(1);opacity:.38}
+.animal-album-card.unlocked{background:linear-gradient(145deg,#fff8d8,#fff);border-color:#e8d18c;box-shadow:0 3px 0 #e9dcb5}
+.animal-album-card.unlocked .animal-album-art{filter:none;opacity:1;animation:sticker-wiggle 2.8s ease-in-out infinite}
+.animal-reward{position:relative;margin:20px auto 22px;max-width:390px;padding:10px;border-radius:26px;overflow:hidden}
+.animal-reward.is-new{background:radial-gradient(circle at 50% 35%,#fff8d8,#ffe3ec 58%,#e9e1ff)}
+.animal-reward.album-complete{background:linear-gradient(135deg,#edf8ff,#f4edff)}
+.animal-reward-card{position:relative;z-index:1;padding:18px 14px 20px;border:2px solid #fff;border-radius:22px;background:#ffffffd9;box-shadow:0 8px 22px #4b326622}
+.animal-reward-ribbon{display:inline-block;padding:7px 12px;border-radius:99px;background:#fff0bd;color:#624315;font-size:12px;font-weight:900}
+.animal-reward-creature{font-size:clamp(76px,16vw,108px);line-height:1.25;margin:7px auto;text-shadow:0 7px 0 #e9d8bd66;transform-origin:50% 85%;animation:sticker-reveal .9s cubic-bezier(.18,.85,.25,1.2) both,sticker-float 2.8s ease-in-out .9s infinite}
+.animal-reward-card h3{margin:4px 0;font-size:21px;color:#473366}
+.animal-reward-card p{margin:5px 0 10px;color:#6b5b78;font-size:13px}
+.animal-reward-card strong{display:block;color:#624782;font-size:14px}
+.animal-reward-confetti{position:absolute;inset:8px 0 auto;z-index:0;display:flex;justify-content:space-around;font-size:22px;animation:sticker-sparkle 1.8s ease-in-out infinite alternate}
+.animal-reward.is-new .animal-reward-card{animation:sticker-card-in .55s ease-out both}
+@keyframes sticker-reveal{0%{opacity:0;transform:translateY(38px) scale(.25) rotate(-22deg)}65%{opacity:1;transform:translateY(-8px) scale(1.16) rotate(7deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes sticker-float{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -8px;rotate:2deg}}
+@keyframes sticker-card-in{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sticker-sparkle{from{opacity:.35;transform:translateY(5px) scale(.9)}to{opacity:1;transform:translateY(-4px) scale(1.08)}}
+@keyframes sticker-wiggle{0%,88%,100%{transform:rotate(0) scale(1)}92%{transform:rotate(-7deg) scale(1.08)}96%{transform:rotate(7deg) scale(1.08)}}
+@media(max-width:480px){.animal-album{grid-template-columns:repeat(3,minmax(0,1fr))}.animal-album-card{min-height:104px}}
+@media(prefers-reduced-motion:reduce){.animal-reward-creature,.animal-reward-card,.animal-reward-confetti,.animal-album-card.unlocked .animal-album-art{animation:none!important;transform:none!important;translate:none!important;rotate:none!important}}
