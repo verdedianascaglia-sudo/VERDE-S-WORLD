@@ -81,6 +81,8 @@ const balancedSample=selectBalancedQuestions([
 if(balancedSample.length!==7||new Set(balancedSample.map(q=>q.id)).size!==7)throw new Error('Balanced lesson selection returned missing or repeated exercises');
 for(let i=1;i<balancedSample.length;i++)if(balancedSample[i].topic===balancedSample[i-1].topic)throw new Error('Balanced lesson selection placed the same subtopic back-to-back');
 
+const recentMistakeCandidates=selectReviewCandidates(['r1'],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}]);
+if(recentMistakeCandidates.length!==1||recentMistakeCandidates[0].id!=='r1')throw new Error('A recently answered incorrect exercise was incorrectly excluded from the review queue');
 const reviewSample=insertReviewQuestions([
  {id:'a1',topic:'Words'},{id:'b1',topic:'Numbers'},{id:'a2',topic:'Words'},{id:'c1',topic:'Patterns'}
 ],[{id:'r1',topic:'Numbers'},{id:'r2',topic:'Words'}],2);
