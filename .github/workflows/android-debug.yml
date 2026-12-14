@@ -84,8 +84,9 @@ jobs:
         with:
           api-level: 34
           emulator-boot-timeout: 900
-          emulator-options: -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot
-          target: google_apis
+          emulator-options: -no-window -gpu swiftshader -no-audio -no-boot-anim -no-snapshot
+          target: aosp_atd
+          disable-animations: true
           arch: x86_64
           profile: pixel_2
           script: bash "$GITHUB_WORKSPACE/scripts/android-emulator-smoke.sh"
