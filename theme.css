@@ -314,7 +314,7 @@ button:disabled{cursor:not-allowed}
 .animal-album-card small{font-size:9px;line-height:1.25;color:#766b88}
 .animal-album-art{font-size:30px;line-height:1.2;filter:grayscale(1);opacity:.38}
 .animal-album-card.unlocked{background:linear-gradient(145deg,#fff8d8,#fff);border-color:#e8d18c;box-shadow:0 3px 0 #e9dcb5}
-.animal-album-card.unlocked .animal-album-art{filter:none;opacity:1;animation:sticker-wiggle 2.8s ease-in-out infinite}
+.animal-album-card.unlocked .animal-album-art{filter:none;opacity:1;animation:none}
 .animal-reward{position:relative;margin:20px auto 22px;max-width:390px;padding:10px;border-radius:26px;overflow:hidden}
 .animal-reward.is-new{background:radial-gradient(circle at 50% 35%,#fff8d8,#ffe3ec 58%,#e9e1ff)}
 .animal-reward.album-complete{background:linear-gradient(135deg,#edf8ff,#f4edff)}
