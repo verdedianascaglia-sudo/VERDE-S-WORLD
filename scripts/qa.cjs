@@ -249,7 +249,7 @@ if (!index.includes('bestCombo:safeCount(s.bestCombo),chests:safeCount(s.chests)
 if (!index.includes('id="comboStatus"') || !read('theme.css').includes('.combo-chip.combo-hot') || !read('theme.css').includes('@media(prefers-reduced-motion:reduce){.combo-chip,.combo-chip.combo-hot{animation:none;transition:none;transform:none}}')) fail.push('combo-visual-accessibility-missing');
 
 if (!index.includes('recommendedLevel(id)+" / 3"')) fail.push('three-level-progression-missing');
-if (!sw.includes("verdes-world-shell-v90")) fail.push('service-worker-cache-version-not-bumped');
+if (!sw.includes("verdes-world-shell-v91")) fail.push('service-worker-cache-version-not-bumped');
 if (!index.includes('speechUnavailable:') || !index.includes('voiceUnavailable:') || !index.includes('alert(labels.speechUnavailable)') || !index.includes('alert(labels.voiceUnavailable)')) fail.push('story-text-to-speech-errors-must-be-localized');
 if (!sw.includes("const CACHE_PREFIX = 'verdes-world-shell-';") || !sw.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME')) fail.push('service-worker-must-only-delete-its-own-old-caches');
 if (!sw.includes("const response = await fetch(request);") || !sw.includes("return cachedHome || Response.error();") || !sw.includes("return cachedHome || response;")) fail.push('service-worker-navigation-network-first-cache-fallback-missing');
@@ -355,7 +355,7 @@ if (!index.includes('dailyChallenge:"🌞 Misja dnia · 5 pytań"') || !index.in
 if (!index.includes('state.dailyRewardDate===localDayKey()') || !index.includes('dailyReward=5')) fail.push("daily-reward-once-per-local-day-missing");
 if (!index.includes('activeChallengeMode==="daily"') || !index.includes('state.recent?.[key]')) fail.push("daily-challenge-repeat-avoidance-missing");
 if (!read("theme.css").includes(".daily-challenge") || !read("theme.css").includes("prefers-reduced-motion:reduce")) fail.push("daily-challenge-accessibility-style-missing");
-if (!read("sw.js").includes("verdes-world-shell-v90")) fail.push("consolidation-offline-cache-version-missing");
+if (!read("sw.js").includes("verdes-world-shell-v91")) fail.push("consolidation-offline-cache-version-missing");
 if (!index.includes('id="consolidationChallengeBtn"') || !index.includes('function startConsolidationChallenge()')) fail.push("targeted-consolidation-game-missing");
 if ((bank.brain||[]).filter(q=>/bags with .* marbles in each bag/i.test(q.q)).length>0) fail.push("logic-word-problem-context-overrepeated");
 const logicPromptFamilies=new Map();for(const q of bank.brain||[]){const key=normalize(q.q).replace(/[0-9]+(?:[.,][0-9]+)?/g,"#");logicPromptFamilies.set(key,(logicPromptFamilies.get(key)||0)+1)}
