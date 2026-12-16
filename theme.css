@@ -349,3 +349,10 @@ button:disabled{cursor:not-allowed}
 .story-quiz-progress{height:12px;margin:12px 0 16px;overflow:hidden;border:1px solid #d8e6d3;border-radius:999px;background:#edf2e8;box-shadow:inset 0 1px 2px #315b5018}
 .story-quiz-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#67b985,#f0c45e);transition:width .32s cubic-bezier(.2,.7,.2,1);box-shadow:0 1px 4px #4e8d6540}
 #storyQuiz h3{margin-top:8px}
+
+
+/* Language-neutral answer symbols make checked feedback easier to scan at a glance. */
+#answerArea .option.correct::after,#answerArea .option.wrong::after{display:inline-grid;place-items:center;float:right;width:1.55em;height:1.55em;margin-inline-start:.55em;border-radius:50%;font-weight:950;line-height:1}
+#answerArea .option.correct::after{content:"✓";background:#c5efd4;color:#17633b}
+#answerArea .option.wrong::after{content:"↻";background:#ffe0e4;color:#8d3042}
+@media(prefers-contrast:more){#answerArea .option.correct::after,#answerArea .option.wrong::after{outline:2px solid currentColor}}
