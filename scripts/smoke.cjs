@@ -445,7 +445,7 @@ async function verifyOfflineNavigation() {
     async delete(name){deletedCaches.push(name);return true;},
     async match(request){const key=keyOf(request);return store.get(key)||[...store.entries()].find(([k])=>k.endsWith(new URL(key,'https://app.test/').pathname))?.[1]||null;}
   };
-  if(!read('sw.js').includes('verdes-world-shell-v91'))throw new Error('Service worker cache version was not bumped for the new release');
+  if(!read('sw.js').includes('verdes-world-shell-v92'))throw new Error('Service worker cache version was not bumped for the new release');
   vm.runInNewContext(read('sw.js'),{self,caches,fetch:(...args)=>networkFetch(...args),URL,Response:{error:()=>({offlineError:true})},Promise});
   let pending;
   handlers.install({waitUntil(p){pending=p;}});
@@ -477,4 +477,5 @@ async function verifyOfflineNavigation() {
   if(intercepted)throw new Error('Service worker intercepted cross-origin navigation');
   context.__smokeResult.offline={shellPrecached:true,navigationFallback:true,httpErrorFallback:true,staticAssetsCacheFirst:true,crossOriginIgnored:true,unrelatedCachesPreserved:true};
 }
+if(!read('theme.css').includes('#answerArea .option.correct::after')||!read('theme.css').includes('#answerArea .option.wrong::after'))throw new Error('Answer feedback symbols are missing');
 verifyOfflineNavigation().then(()=>console.log(JSON.stringify(context.__smokeResult,null,2))).catch(error=>{console.error(error);process.exitCode=1;});
